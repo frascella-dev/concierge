@@ -94,6 +94,8 @@ final class Proposals
             update_post_meta($original_id, (string) $key, wp_slash($value));
         }
         ChangeSet::record('post', $original_id, $before, Snapshot::post($original_id), 'Applied proposal ' . $proposal_id . ' to "' . $original->post_title . '"');
+        /** A proposal was applied: integrations copy what the generic apply does not (page-builder data). */
+        do_action('concierge_proposal_applied', $proposal_id, $original_id);
         wp_delete_post($proposal_id, true);
         return ['applied' => $proposal_id, 'post' => $original_id];
     }

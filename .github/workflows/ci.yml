@@ -87,3 +87,46 @@ jobs:
           fi
       - name: PHPUnit
         run: vendor/bin/phpunit
+
+  integrations:
+    runs-on: ubuntu-latest
+    name: Integrations (WooCommerce, Elementor, SEO, ACF, Polylang)
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_CORE_DIR: /tmp/wordpress
+      WP_TESTS_DB_HOST: 127.0.0.1:3306
+      WP_TESTS_DB_USER: root
+      WP_TESTS_DB_PASSWORD: root
+      WP_TESTS_DB_NAME: wordpress_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, dom, mbstring, intl
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: WordPress, its test library and the plugins
+        run: |
+          curl -sSL "https://wordpress.org/wordpress-7.1.tar.gz" | tar xz -C /tmp
+          composer require --dev "wp-phpunit/wp-phpunit:7.1.*" --no-interaction -W
+          for slug in woocommerce elementor wordpress-seo seo-by-rank-math advanced-custom-fields polylang redirection; do
+            curl -sSL "https://downloads.wordpress.org/plugin/${slug}.latest-stable.zip" -o "/tmp/${slug}.zip"
+            unzip -q "/tmp/${slug}.zip" -d /tmp/wordpress/wp-content/plugins
+          done
+      - name: WooCommerce, Elementor, ACF, Polylang, Yoast SEO
+        env:
+          CONCIERGE_TEST_PLUGINS: woocommerce/woocommerce.php,elementor/elementor.php,advanced-custom-fields/acf.php,polylang/polylang.php,wordpress-seo/wp-seo.php
+        run: vendor/bin/phpunit --group integrations
+      - name: Rank Math, Redirection
+        env:
+          CONCIERGE_TEST_PLUGINS: seo-by-rank-math/rank-math.php,redirection/redirection.php
+        run: vendor/bin/phpunit --group integrations

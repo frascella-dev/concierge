@@ -206,6 +206,10 @@ final class CoreToolsTest extends TestCase
             if (!$tool->readonly) {
                 $this->assertNotSame('content:read', $tool->scope, $tool->mcp_name() . ' writes, so it needs a write scope');
             }
+            // WordPress's schema validation needs a type on every property.
+            foreach ((array) ($tool->input['properties'] ?? []) as $name => $property) {
+                $this->assertArrayHasKey('type', (array) $property, $tool->mcp_name() . '.' . $name . ' has no type');
+            }
         }
         $this->assertGreaterThan(60, count(\Concierge\Abilities\Registry::all()));
         Settings::flush();

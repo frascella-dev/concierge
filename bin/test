@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 # Runs the PHPUnit suite inside the workspace's dev Docker (../../dev), against a test
 # database of its own. Arguments go to PHPUnit: bin/test --filter Markdown
+#
+#   CONCIERGE_TEST_PLUGINS="woocommerce/woocommerce.php,…"  plugins to load (integration tests)
+#   CONCIERGE_TEST_DB=name                                 another test database (parallel runs)
 set -euo pipefail
 cd "$(dirname "$0")/../../../dev"
+db="${CONCIERGE_TEST_DB:-wordpress_test}"
 docker compose up -d db >/dev/null 2>&1
-docker compose exec -T db mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS wordpress_test; GRANT ALL ON wordpress_test.* TO 'wordpress'@'%';" >/dev/null
-exec docker compose run --rm -T --entrypoint php -w /var/www/html/wp-content/plugins/concierge cli \
+docker compose exec -T db mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS \`$db\`; GRANT ALL ON \`$db\`.* TO 'wordpress'@'%';" >/dev/null
+exec docker compose run --rm -T --entrypoint php \
+    -e WP_TESTS_DB_NAME="$db" -e CONCIERGE_TEST_PLUGINS="${CONCIERGE_TEST_PLUGINS:-}" \
+    -w /var/www/html/wp-content/plugins/concierge cli \
     vendor/bin/phpunit "$@"

@@ -19,15 +19,80 @@ use WP_Error;
 
 final class Handlers
 {
+    /** @var array<string,array{snapshot:callable(string):mixed,revert:callable(string,mixed):(bool|WP_Error)}> */
+    private static array $extra = [];
+
+    /**
+     * Teaches undo a new kind of object (integrations call this at boot, so it works on every
+     * request and survives the test suite's hook resets).
+     *
+     * @param callable(string):mixed $snapshot the object's state now (null: it does not exist)
+     * @param callable(string,mixed):(bool|WP_Error) $revert puts a snapshot back
+     */
+    public static function extend(string $type, callable $snapshot, callable $revert): void
+    {
+        self::$extra[$type] = ['snapshot' => $snapshot, 'revert' => $revert];
+    }
+
     /** Whether this class knows the type. */
     public static function handles(string $type): bool
     {
-        return in_array($type, ['media', 'menu', 'template', 'global_styles', 'custom_css', 'plugin', 'theme'], true);
+        return isset(self::$extra[$type]) || in_array($type, ['media', 'menu', 'template', 'global_styles', 'custom_css', 'plugin', 'theme', 'meta'], true);
+    }
+
+    /**
+     * Some fields of an object's metadata, for changes stored outside the object itself
+     * (SEO fields, page-builder data). The id is "post:42:key1,key2" (or term, user).
+     *
+     * @return array{0:string,1:int,2:list<string>}
+     */
+    public static function parse_meta_ref(string $ref): array
+    {
+        [$kind, $object, $keys] = array_pad(explode(':', $ref, 3), 3, '');
+        return [$kind, (int) $object, array_values(array_filter(explode(',', $keys)))];
+    }
+
+    /** @param list<string> $keys */
+    public static function meta_ref(string $kind, int $object_id, array $keys): string
+    {
+        return $kind . ':' . $object_id . ':' . implode(',', $keys);
+    }
+
+    /**
+     * The current values of some meta keys (null for a missing key).
+     *
+     * @param list<string> $keys
+     * @return array<string,mixed>
+     */
+    public static function meta_values(string $kind, int $object_id, array $keys): array
+    {
+        $out = [];
+        foreach ($keys as $key) {
+            $values = get_metadata_raw($kind, $object_id, $key, false);
+            $out[$key] = is_array($values) && $values !== [] ? maybe_unserialize($values[0]) : null;
+        }
+        return $out;
+    }
+
+    private static function can_edit_meta(string $kind, int $object_id): bool
+    {
+        return match ($kind) {
+            'post' => current_user_can('edit_post', $object_id),
+            'term' => current_user_can('edit_term', $object_id),
+            'user' => current_user_can('edit_user', $object_id),
+            default => false,
+        };
     }
 
     public static function snapshot(string $type, string $id): mixed
     {
+        if (isset(self::$extra[$type])) {
+            return (self::$extra[$type]['snapshot'])($id);
+        }
         switch ($type) {
+            case 'meta':
+                [$kind, $object, $keys] = self::parse_meta_ref($id);
+                return in_array($kind, ['post', 'term', 'user'], true) ? self::meta_values($kind, $object, $keys) : null;
             case 'media':
                 return get_post((int) $id) ? self::media((int) $id) : null;
             case 'menu':
@@ -63,7 +128,27 @@ final class Handlers
 
     public static function revert(string $type, string $id, mixed $before): bool|WP_Error
     {
+        if (isset(self::$extra[$type])) {
+            return (self::$extra[$type]['revert'])($id, $before);
+        }
         switch ($type) {
+            case 'meta':
+                [$kind, $object, $keys] = self::parse_meta_ref($id);
+                if (!self::can_edit_meta($kind, $object)) {
+                    return new WP_Error('forbidden', 'Your account cannot edit this item.');
+                }
+                foreach ($keys as $key) {
+                    $value = is_array($before) ? ($before[$key] ?? null) : null;
+                    if ($value === null) {
+                        delete_metadata($kind, $object, $key);
+                    } else {
+                        update_metadata($kind, $object, $key, wp_slash($value));
+                    }
+                }
+                if ($kind === 'post') {
+                    clean_post_cache($object);
+                }
+                return true;
             case 'media':
                 if (!is_array($before) || !current_user_can('edit_post', (int) $id)) {
                     return new WP_Error('forbidden', 'This file\'s details cannot be restored.');

@@ -25,6 +25,8 @@ final class Plugin
 
         // The maintenance page, when an AI (or a person) turns it on.
         Site\Maintenance::boot();
+        // WooCommerce, SEO, Elementor, ACF, languages: content_get sections and undo.
+        Integrations\Integrations::boot();
 
         // Housekeeping: old log rows, expired tokens, forgotten clients.
         add_action('concierge_daily', [Audit\Logger::class, 'prune']);

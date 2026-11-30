@@ -46,7 +46,7 @@ final class Registry
             'extensions' => [__('Plugins and themes', 'concierge'), __('Install, activate safely, update and remove plugins and themes.', 'concierge'), 'extensions.php', 'core', true],
             'maintenance' => [__('Maintenance', 'concierge'), __('Caches, cron, rewrite rules, maintenance mode.', 'concierge'), 'maintenance.php', 'core', true],
             'woocommerce' => ['WooCommerce', __('Products, stock, orders, customers, coupons, reports.', 'concierge'), 'integrations/woocommerce.php', 'integration', class_exists('WooCommerce')],
-            'seo' => [__('SEO', 'concierge'), __('Titles, descriptions, audits and redirects with Yoast SEO or Rank Math.', 'concierge'), 'integrations/seo.php', 'integration', defined('WPSEO_VERSION') || class_exists('RankMath')],
+            'seo' => [__('SEO', 'concierge'), __('Titles, descriptions, audits and redirects with Yoast SEO or Rank Math.', 'concierge'), 'integrations/seo.php', 'integration', defined('WPSEO_VERSION') || class_exists('RankMath') || defined('REDIRECTION_VERSION')],
             'elementor' => ['Elementor', __('Edit Elementor pages element by element, templates, global kit.', 'concierge'), 'integrations/elementor.php', 'integration', defined('ELEMENTOR_VERSION')],
             'acf' => ['ACF', __('Advanced Custom Fields: field groups and values.', 'concierge'), 'integrations/acf.php', 'integration', function_exists('acf_get_field_groups')],
             'languages' => [__('Languages', 'concierge'), __('Translations with Polylang or WPML.', 'concierge'), 'integrations/languages.php', 'integration', function_exists('pll_languages_list') || defined('ICL_SITEPRESS_VERSION')],

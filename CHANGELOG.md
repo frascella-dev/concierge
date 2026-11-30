@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.5.0 — 2026-11-30
+
+Integrations: tools for the plugins a site runs on, loaded only when they are active.
+
+- **WooCommerce** (HPOS and posts storage): shop overview; products list, details, create,
+  update (Markdown descriptions, categories and tags by name, images by URL, global or local
+  attributes), trash; variations list and save in one call, with generate-all-combinations;
+  stock updates by id or SKU, set or adjust; orders list and details, status changes and
+  notes; refunds by amount or line items (gateway refund optional); customers; coupons;
+  sales reports (gross/net, per day, best sellers, coupons, low and out of stock). Names,
+  addresses and emails appear only with the `woocommerce:customers` permission. Product,
+  variation, coupon and order-status changes can be undone.
+- **SEO** with Yoast SEO or Rank Math behind one set of tools: `seo_get` and `seo_update`
+  (title, description, keywords, canonical, noindex/nofollow, Open Graph and Twitter fields,
+  cornerstone, primary category) for posts and terms, with the effective title search engines
+  see and length warnings; `seo_audit`, built in, for one page or the recent ones (keyword
+  placement, headings, alt text, links, duplicates, noindex); `sitemap_info`; redirects
+  through Rank Math or the Redirection plugin. `content_get` takes `include: ["seo"]`.
+- **Elementor**: `elementor_get` (the page as an element tree, or one element in full),
+  `elementor_edit` (update, insert, remove, move, duplicate in one save, with layout rules
+  checked; a plain page can be converted), `elementor_widget_schema`, templates list and
+  apply, global colors and fonts. One `elementor_edit` replaces the separate insert/update/
+  remove tools of the plan, so several changes are one revision. Elementor 4 atomic elements
+  are supported. Undo restores the layout and its CSS; drafts-only proposals carry it.
+- **ACF**: field groups with each field's expected value format, values of posts, terms,
+  users and options pages, and writes validated as ACF validates its forms (nothing saved if
+  one value fails). `content_get` takes `include: ["acf"]`. Undoable.
+- **Languages** with Polylang or WPML: languages, translations of posts and terms, setting a
+  language, creating a linked translation (terms swapped for their translations, parent and
+  featured image matched, the AI's translated title and content), translating terms.
+- Undo learned new kinds of objects (`Handlers::extend`), and a generic one for metadata.
+- `bin/test-integrations` and a CI job run the integration tests against the real plugins.
+
 ## 0.4.0 — 2026-11-30
 
 Rules, review and undo, from an admin screen.

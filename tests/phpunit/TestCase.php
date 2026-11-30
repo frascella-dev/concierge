@@ -32,6 +32,11 @@ abstract class TestCase extends \WP_UnitTestCase
         delete_option(CONCIERGE_OPTION);
         Settings::flush();
         Settings::update(['rate_limit' => 0, 'roles' => ['administrator', 'editor', 'author']]);
+        // Elementor (integration runs) expects its kit: without one it throws on option changes.
+        if (class_exists('Elementor\\Core\\Kits\\Manager') && !get_post((int) get_option('elementor_active_kit'))) {
+            delete_option('elementor_active_kit');
+            \Elementor\Core\Kits\Manager::create_default_kit();
+        }
         wp_set_current_user(self::$admin);
     }
 

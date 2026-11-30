@@ -4,10 +4,10 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.4**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site
-> (content, blocks, media, menus, templates, settings, plugins and themes), and an admin screen
-> for the rules, the activity log with one-click undo, and proposals to review. See the
-> [roadmap](#roadmap).
+> Status: **0.5**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site,
+> integrations with WooCommerce, Yoast SEO, Rank Math, Elementor, ACF, Polylang and WPML, and an
+> admin screen for the rules, the activity log with one-click undo, and proposals to review.
+> See the [roadmap](#roadmap).
 
 ## What it does
 
@@ -68,6 +68,16 @@ Application Password. Details and troubleshooting: [docs/connecting.md](docs/con
 | Plugins and themes | list, install, activate with health check and rollback, update, delete |
 | Maintenance | caches, cron, rewrite rules, transients, maintenance page |
 
+Integrations load only when their plugin is active:
+
+| Integration | What the AI can do |
+|---|---|
+| WooCommerce | shop overview, products and variations (create, edit, generate), stock by id or SKU, orders and status, refunds, customers (with the `woocommerce:customers` permission only), coupons, sales reports |
+| SEO (Yoast SEO, Rank Math) | titles, descriptions, keywords, canonical, robots and social fields for posts and terms; a built-in SEO audit; sitemaps; redirects (Rank Math or Redirection) |
+| Elementor | the page as an element tree, edit/insert/move/duplicate/remove elements in one save, widget controls, templates, global colors and fonts |
+| ACF | field groups with the expected value formats, values of posts, terms, users and options pages, validated writes |
+| Languages (Polylang, WPML) | languages, translations of posts and terms, linked translations with translated categories, parent and image |
+
 The full reference, with every argument, is in [docs/tools.md](docs/tools.md). Resources
 (`concierge://site/overview`, `concierge://content/{id}`) and prompts (write a post, SEO audit,
 translate, editorial calendar, accessibility review) are included.
@@ -100,7 +110,6 @@ wp concierge pause | resume              # the kill switch
 
 ## Roadmap
 
-- **0.5** WooCommerce, SEO (Yoast, Rank Math), Elementor, ACF, Polylang and WPML.
 - **0.6** Developer tools (files, database, debug log, WP-CLI), off by default.
 - **1.0** Hardening, documentation, translations.
 
@@ -109,6 +118,7 @@ wp concierge pause | resume              # the kill switch
 ```sh
 composer install
 bin/test              # PHPUnit inside the workspace's dev Docker
+bin/test-integrations # the integration tests, with WooCommerce, Elementor, SEO, ACF, Polylang
 vendor/bin/phpcs      # WordPress security rules
 vendor/bin/phpstan analyse
 bin/build-zip.sh      # dist/concierge-<version>.zip

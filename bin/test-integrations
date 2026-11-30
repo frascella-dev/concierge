@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# The integration tests, with the plugins they need (installed in the dev site, not active
+# there). Yoast SEO and Rank Math run in separate passes: a site uses one or the other.
+set -euo pipefail
+cd "$(dirname "$0")"
+common="woocommerce/woocommerce.php,elementor/elementor.php,advanced-custom-fields/acf.php,polylang/polylang.php"
+echo "== WooCommerce, Elementor, ACF, Polylang, Yoast SEO"
+CONCIERGE_TEST_PLUGINS="$common,wordpress-seo/wp-seo.php" ./test --group integrations "$@"
+echo "== Rank Math, Redirection"
+CONCIERGE_TEST_PLUGINS="seo-by-rank-math/rank-math.php,redirection/redirection.php" ./test --group integrations "$@"

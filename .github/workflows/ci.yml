@@ -130,3 +130,46 @@ jobs:
         env:
           CONCIERGE_TEST_PLUGINS: seo-by-rank-math/rank-math.php,redirection/redirection.php
         run: vendor/bin/phpunit --group integrations
+
+  e2e:
+    runs-on: ubuntu-latest
+    name: End to end (HTTP, OAuth flows)
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: concierge
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, dom, mbstring, intl
+          tools: wp-cli
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: WordPress with Concierge
+        run: |
+          mkdir /tmp/site && cd /tmp/site
+          wp core download --version=7.1 --quiet
+          wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1:3306 --quiet
+          wp config set WP_ENVIRONMENT_TYPE local
+          wp core install --url=http://localhost:8090 --title=E2E --admin_user=admin --admin_password=admin --admin_email=admin@example.org --skip-email --quiet
+          wp rewrite structure '/%postname%/' --quiet
+          cp -r "$GITHUB_WORKSPACE/concierge" wp-content/plugins/concierge
+          wp plugin activate concierge --quiet
+          echo "WP_APP_PASSWORD=admin:$(wp user application-password create admin e2e --porcelain)" >> "$GITHUB_ENV"
+          PHP_CLI_SERVER_WORKERS=4 nohup wp server --host=localhost --port=8090 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:8090/wp-json/ > /dev/null && break; sleep 1; done
+      - name: HTTP and OAuth end-to-end tests
+        working-directory: concierge
+        run: npm run test:e2e
+      - if: failure()
+        run: tail -50 /tmp/server.log

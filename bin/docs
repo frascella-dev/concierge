@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Rewrites docs/tools.md with every module and integration loaded (in the test Docker).
+set -euo pipefail
+cd "$(dirname "$0")"
+CONCIERGE_WRITE_DOCS=1 CONCIERGE_TEST_PLUGINS="woocommerce/woocommerce.php,elementor/elementor.php,advanced-custom-fields/acf.php,polylang/polylang.php,wordpress-seo/wp-seo.php,redirection/redirection.php" \
+    ./test --filter DocsTest

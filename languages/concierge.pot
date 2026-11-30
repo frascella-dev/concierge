@@ -1,0 +1,1417 @@
+# Copyright (C) 2026 Emanuele Frascella
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Concierge 0.6.0\n"
+"Report-Msgid-Bugs-To: https://github.com/frascella-dev/concierge/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T11:54:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: concierge\n"
+
+#. Plugin Name of the plugin
+#: concierge.php
+msgid "Concierge"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: concierge.php
+msgid "https://github.com/frascella-dev/concierge"
+msgstr ""
+
+#. Description of the plugin
+#: concierge.php
+msgid "The MCP server for WordPress. Connect Claude and ChatGPT to your site with one URL and a consent screen: they manage content, media, SEO, WooCommerce and more, as a WordPress user, within the rules you set, with every change logged and reversible."
+msgstr ""
+
+#. Author of the plugin
+#: concierge.php
+msgid "Emanuele Frascella"
+msgstr ""
+
+#: includes/Abilities/Executor.php:88
+msgid "Sign in first."
+msgstr ""
+
+#: includes/Abilities/Registry.php:37
+msgid "Site"
+msgstr ""
+
+#: includes/Abilities/Registry.php:37
+msgid "Site overview, health, search, activity and undo."
+msgstr ""
+
+#: includes/Abilities/Registry.php:38
+#: build/admin.js:1
+msgid "Content"
+msgstr ""
+
+#: includes/Abilities/Registry.php:38
+msgid "Posts, pages and custom post types: read, write, revisions, bulk edits."
+msgstr ""
+
+#: includes/Abilities/Registry.php:39
+msgid "Blocks"
+msgstr ""
+
+#: includes/Abilities/Registry.php:39
+msgid "Block-level editing, block types and patterns."
+msgstr ""
+
+#: includes/Abilities/Registry.php:40
+msgid "Media"
+msgstr ""
+
+#: includes/Abilities/Registry.php:40
+msgid "Media library: upload, describe, edit images."
+msgstr ""
+
+#: includes/Abilities/Registry.php:41
+msgid "Categories and tags"
+msgstr ""
+
+#: includes/Abilities/Registry.php:41
+msgid "Taxonomies and their terms."
+msgstr ""
+
+#: includes/Abilities/Registry.php:42
+msgid "Comments"
+msgstr ""
+
+#: includes/Abilities/Registry.php:42
+msgid "Read, reply to and moderate comments."
+msgstr ""
+
+#: includes/Abilities/Registry.php:43
+msgid "Users"
+msgstr ""
+
+#: includes/Abilities/Registry.php:43
+msgid "List, create and edit users and roles."
+msgstr ""
+
+#: includes/Abilities/Registry.php:44
+msgid "Appearance"
+msgstr ""
+
+#: includes/Abilities/Registry.php:44
+msgid "Menus, navigation, templates, global styles, widgets, custom CSS."
+msgstr ""
+
+#: includes/Abilities/Registry.php:45
+#: includes/Admin/Admin.php:22
+#: build/admin.js:1
+msgid "Settings"
+msgstr ""
+
+#: includes/Abilities/Registry.php:45
+msgid "Site settings, permalinks, reading."
+msgstr ""
+
+#: includes/Abilities/Registry.php:46
+msgid "Plugins and themes"
+msgstr ""
+
+#: includes/Abilities/Registry.php:46
+msgid "Install, activate safely, update and remove plugins and themes."
+msgstr ""
+
+#: includes/Abilities/Registry.php:47
+msgid "Maintenance"
+msgstr ""
+
+#: includes/Abilities/Registry.php:47
+msgid "Caches, cron, rewrite rules, maintenance mode."
+msgstr ""
+
+#: includes/Abilities/Registry.php:48
+msgid "Products, stock, orders, customers, coupons, reports."
+msgstr ""
+
+#: includes/Abilities/Registry.php:49
+msgid "SEO"
+msgstr ""
+
+#: includes/Abilities/Registry.php:49
+msgid "Titles, descriptions, audits and redirects with Yoast SEO or Rank Math."
+msgstr ""
+
+#: includes/Abilities/Registry.php:50
+msgid "Edit Elementor pages element by element, templates, global kit."
+msgstr ""
+
+#: includes/Abilities/Registry.php:51
+msgid "Advanced Custom Fields: field groups and values."
+msgstr ""
+
+#: includes/Abilities/Registry.php:52
+msgid "Languages"
+msgstr ""
+
+#: includes/Abilities/Registry.php:52
+msgid "Translations with Polylang or WPML."
+msgstr ""
+
+#: includes/Abilities/Registry.php:53
+msgid "Developer"
+msgstr ""
+
+#: includes/Abilities/Registry.php:53
+msgid "Files, database, debug log, WP-CLI, PHP. Administrators only."
+msgstr ""
+
+#: includes/Admin/Admin.php:49
+msgid "Loading…"
+msgstr ""
+
+#: includes/Admin/Admin.php:89
+msgid "This draft holds changes an AI proposed for a published page. Review it, then apply it to the original."
+msgstr ""
+
+#: includes/Admin/Admin.php:93
+msgid "Apply to the published page"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:42
+msgid "HTTPS"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:44
+msgid "The site is served over HTTPS."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:44
+msgid "Claude.ai and ChatGPT only connect to HTTPS sites. Local tools (Claude Code, Cursor) work without it."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:51
+msgid "Discovery documents"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:54
+msgid "/.well-known/oauth-authorization-server answers."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:55
+msgid "/.well-known/ does not reach WordPress (the host may intercept it). Clients still find the documents through the 401 response, but some strict ones may not."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:56
+msgid "Ask your host to let /.well-known/oauth-* through to WordPress, or add a rewrite to index.php."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:63
+msgid "REST API open to clients"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:65
+msgid "The REST API answers without a login, as clients need."
+msgstr ""
+
+#. translators: %d: HTTP status
+#: includes/Admin/Diagnostics.php:67
+#, php-format
+msgid "The REST API answered HTTP %d without a login. A security plugin or firewall may block it."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:70
+msgid "Allow /wp-json/concierge/v1/ in your security plugin or firewall."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:77
+msgid "Authorization header"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:79
+msgid "The server passes the Authorization header to WordPress."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:79
+msgid "The server drops the Authorization header, so tokens never reach WordPress."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:88
+msgid "MCP endpoint"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:91
+msgid "It answers, but a cache reports a hit: exclude /wp-json/concierge/ from caching."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:91
+msgid "It answers and asks clients to sign in."
+msgstr ""
+
+#. translators: %d: HTTP status
+#: includes/Admin/Diagnostics.php:92
+#, php-format
+msgid "It answered HTTP %d instead of 401."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:97
+msgid "Persistent object cache"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:99
+msgid "Rate limits are counted in the object cache."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:99
+msgid "Without a persistent object cache, rate limits are counted in the database: it works, a little slower."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:154
+msgid "AI clients can connect (Concierge)"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:176
+msgid "Concierge checked whether Claude, ChatGPT and other MCP clients can sign in and call this site."
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:185
+msgid "AI clients can connect"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:185
+msgid "AI clients may not be able to connect"
+msgstr ""
+
+#: includes/Admin/Diagnostics.php:189
+msgid "Open Concierge"
+msgstr ""
+
+#: includes/Admin/Profile.php:42
+msgid "AI connections"
+msgstr ""
+
+#. translators: %s: MCP endpoint URL
+#: includes/Admin/Profile.php:46
+#, php-format
+msgid "Apps like Claude and ChatGPT connect at %s and act with this account's permissions."
+msgstr ""
+
+#: includes/Admin/Profile.php:50
+msgid "No apps are connected."
+msgstr ""
+
+#: includes/Admin/Profile.php:54
+#: build/admin.js:1
+msgid "App"
+msgstr ""
+
+#: includes/Admin/Profile.php:55
+#: includes/Admin/Profile.php:87
+#: build/admin.js:1
+msgid "Permissions"
+msgstr ""
+
+#: includes/Admin/Profile.php:56
+#: build/admin.js:1
+msgid "Last used"
+msgstr ""
+
+#: includes/Admin/Profile.php:57
+#: build/admin.js:1
+msgid "Expires"
+msgstr ""
+
+#: includes/Admin/Profile.php:65
+#: includes/OAuth/Grants.php:143
+#: build/admin.js:1
+msgid "Personal token"
+msgstr ""
+
+#: includes/Admin/Profile.php:66
+#: templates/consent.php:42
+#: build/admin.js:1
+msgid "Not verified"
+msgstr ""
+
+#. translators: %s: time ago
+#: includes/Admin/Profile.php:69
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#. translators: %s: time ago
+#: includes/Admin/Profile.php:69
+#: includes/Admin/Profile.php:70
+#: build/admin.js:1
+msgid "Never"
+msgstr ""
+
+#: includes/Admin/Profile.php:71
+#: build/admin.js:1
+msgid "Disconnect"
+msgstr ""
+
+#: includes/Admin/Profile.php:79
+msgid "New personal token"
+msgstr ""
+
+#: includes/Admin/Profile.php:80
+msgid "For apps that take a fixed header instead of signing in: send it as \"Authorization: Bearer <token>\". It is shown once."
+msgstr ""
+
+#: includes/Admin/Profile.php:83
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/Profile.php:84
+msgid "e.g. Claude Desktop on my laptop"
+msgstr ""
+
+#: includes/Admin/Profile.php:95
+msgid "Expires after"
+msgstr ""
+
+#: includes/Admin/Profile.php:101
+msgid "The token is created when you save the profile."
+msgstr ""
+
+#: includes/Admin/Profile.php:151
+msgid "Your new personal token. Copy it now: it will not be shown again."
+msgstr ""
+
+#. translators: %s: endpoint URL
+#: includes/Admin/Profile.php:153
+#, php-format
+msgid "Endpoint: %s — header: Authorization: Bearer <token>"
+msgstr ""
+
+#: includes/Admin/Profile.php:164
+msgid "That connection does not exist."
+msgstr ""
+
+#: includes/Admin/Profile.php:167
+msgid "You cannot disconnect this app."
+msgstr ""
+
+#: includes/Admin/RestAdmin.php:142
+#: includes/Policy/Scopes.php:30
+msgid "Other plugins' abilities"
+msgstr ""
+
+#: includes/Admin/RestAdmin.php:142
+msgid "Abilities other plugins publish for AI (WordPress Abilities API)."
+msgstr ""
+
+#: includes/Admin/RestAdmin.php:151
+msgid "No such tool."
+msgstr ""
+
+#: includes/Admin/RestAdmin.php:285
+msgid "Published"
+msgstr ""
+
+#: includes/Admin/RestAdmin.php:285
+msgid "Proposed"
+msgstr ""
+
+#: includes/Integrations/WooCommerce.php:43
+msgid "Status restored by Concierge (undo)."
+msgstr ""
+
+#: includes/Mcp/Protocol.php:53
+msgid "The WordPress site, its content and settings, as tools."
+msgstr ""
+
+#: includes/OAuth/Clients.php:245
+msgid "an app on this computer"
+msgstr ""
+
+#: includes/OAuth/Clients.php:261
+msgid "An unnamed app"
+msgstr ""
+
+#: includes/OAuth/Consent.php:21
+#: build/admin.js:1
+msgid "30 days"
+msgstr ""
+
+#: includes/OAuth/Consent.php:22
+#: build/admin.js:1
+msgid "90 days"
+msgstr ""
+
+#: includes/OAuth/Consent.php:23
+#: build/admin.js:1
+msgid "1 year"
+msgstr ""
+
+#: includes/OAuth/Consent.php:24
+msgid "Until I disconnect it"
+msgstr ""
+
+#: includes/OAuth/Server.php:50
+#: includes/OAuth/Server.php:58
+msgid "This app cannot connect"
+msgstr ""
+
+#: includes/OAuth/Server.php:58
+msgid "The address it wants to send you back to is not one it registered."
+msgstr ""
+
+#: includes/OAuth/Server.php:86
+msgid "Your account cannot connect AI apps"
+msgstr ""
+
+#: includes/OAuth/Server.php:86
+msgid "The site administrator has not allowed your role to use AI connections. Ask them, or sign in with another account."
+msgstr ""
+
+#: includes/OAuth/Server.php:111
+msgid "This page expired"
+msgstr ""
+
+#: includes/OAuth/Server.php:111
+msgid "Go back to your AI app and start connecting again."
+msgstr ""
+
+#: includes/Policy/Confirm.php:48
+msgid "The person did not confirm this action, so nothing was changed."
+msgstr ""
+
+#. translators: 1: tool title, 2: site name
+#: includes/Policy/Confirm.php:60
+#, php-format
+msgid "Confirm on %2$s: %1$s"
+msgstr ""
+
+#: includes/Policy/Confirm.php:69
+msgid "Go ahead"
+msgstr ""
+
+#: includes/Policy/Confirm.php:70
+msgid "This cannot always be undone."
+msgstr ""
+
+#: includes/Policy/Gate.php:27
+msgid "AI access to this site is paused by an administrator."
+msgstr ""
+
+#: includes/Policy/Gate.php:30
+msgid "Your WordPress role is not allowed to use AI connections on this site."
+msgstr ""
+
+#. translators: %s: tool name
+#: includes/Policy/Gate.php:35
+#, php-format
+msgid "The tool \"%s\" is switched off on this site. An administrator can enable it in Concierge → Tools."
+msgstr ""
+
+#. translators: %s: OAuth scope
+#: includes/Policy/Gate.php:42
+#, php-format
+msgid "This connection was not granted the \"%s\" permission. Reconnect and allow it on the consent screen."
+msgstr ""
+
+#: includes/Policy/Gate.php:52
+msgid "Developer tools are for administrators only."
+msgstr ""
+
+#. translators: %s: tool name
+#: includes/Policy/Gate.php:61
+#, php-format
+msgid "Your WordPress account does not have permission to use \"%s\"."
+msgstr ""
+
+#. translators: %s: post title
+#: includes/Policy/Guard.php:48
+#, php-format
+msgid "\"%s\" is protected: the site owner does not allow AI to change it."
+msgstr ""
+
+#. translators: %s: post type
+#: includes/Policy/Guard.php:55
+#, php-format
+msgid "AI may not edit content of type \"%s\" on this site."
+msgstr ""
+
+#. translators: 1: calls per minute, 2: seconds
+#: includes/Policy/RateLimiter.php:42
+#, php-format
+msgid "Too many calls: this site allows %1$d per minute for each connection. Try again in %2$d seconds."
+msgstr ""
+
+#: includes/Policy/Scopes.php:20
+msgid "Read content"
+msgstr ""
+
+#: includes/Policy/Scopes.php:20
+msgid "Posts, pages, media, categories, comments, menus and site details."
+msgstr ""
+
+#: includes/Policy/Scopes.php:21
+msgid "Write content"
+msgstr ""
+
+#: includes/Policy/Scopes.php:21
+msgid "Create and edit posts, pages, blocks, categories and menus."
+msgstr ""
+
+#: includes/Policy/Scopes.php:22
+msgid "Manage media"
+msgstr ""
+
+#: includes/Policy/Scopes.php:22
+msgid "Upload, edit and delete files in the media library."
+msgstr ""
+
+#: includes/Policy/Scopes.php:23
+msgid "Moderate comments"
+msgstr ""
+
+#: includes/Policy/Scopes.php:23
+msgid "Reply to, approve, spam and delete comments."
+msgstr ""
+
+#: includes/Policy/Scopes.php:24
+msgid "Manage users"
+msgstr ""
+
+#: includes/Policy/Scopes.php:24
+msgid "See users and their email addresses, create and edit users."
+msgstr ""
+
+#: includes/Policy/Scopes.php:25
+msgid "Manage the site"
+msgstr ""
+
+#: includes/Policy/Scopes.php:25
+msgid "Settings, appearance, templates, caches and maintenance."
+msgstr ""
+
+#: includes/Policy/Scopes.php:26
+msgid "Manage plugins and themes"
+msgstr ""
+
+#: includes/Policy/Scopes.php:26
+msgid "Install, activate, update and delete plugins and themes."
+msgstr ""
+
+#: includes/Policy/Scopes.php:27
+msgid "Read the shop"
+msgstr ""
+
+#: includes/Policy/Scopes.php:27
+msgid "Products, orders and reports."
+msgstr ""
+
+#: includes/Policy/Scopes.php:28
+msgid "Manage the shop"
+msgstr ""
+
+#: includes/Policy/Scopes.php:28
+msgid "Edit products, stock, coupons and orders; refunds."
+msgstr ""
+
+#: includes/Policy/Scopes.php:29
+msgid "Shop customers"
+msgstr ""
+
+#: includes/Policy/Scopes.php:29
+msgid "Customer names, addresses and order history (personal data)."
+msgstr ""
+
+#: includes/Policy/Scopes.php:30
+msgid "Run the abilities other plugins publish, where you enabled them."
+msgstr ""
+
+#: includes/Policy/Scopes.php:31
+msgid "Developer tools"
+msgstr ""
+
+#: includes/Policy/Scopes.php:31
+msgid "Files, database queries, debug log, WP-CLI. Administrators only."
+msgstr ""
+
+#: includes/Policy/Scopes.php:83
+msgid "Read only"
+msgstr ""
+
+#: includes/Policy/Scopes.php:84
+msgid "Can look at everything you can, change nothing."
+msgstr ""
+
+#: includes/Policy/Scopes.php:88
+msgid "Writer"
+msgstr ""
+
+#: includes/Policy/Scopes.php:89
+msgid "Writes and edits content and media, moderates comments."
+msgstr ""
+
+#: includes/Policy/Scopes.php:93
+msgid "Site manager"
+msgstr ""
+
+#: includes/Policy/Scopes.php:94
+msgid "Everything a writer does, plus settings, appearance and the shop."
+msgstr ""
+
+#: includes/Policy/Scopes.php:98
+msgid "Administrator"
+msgstr ""
+
+#: includes/Policy/Scopes.php:99
+msgid "Everything your account can do, except developer tools."
+msgstr ""
+
+#: includes/Site/Maintenance.php:46
+msgid "We are making some improvements. Please come back soon."
+msgstr ""
+
+#: includes/Site/Maintenance.php:49
+msgid "Back soon"
+msgstr ""
+
+#: includes/Updater/GitHub.php:145
+msgid "The MCP server for WordPress: connect Claude and ChatGPT to your site, within the rules you set, with every change logged and reversible."
+msgstr ""
+
+#: templates/consent-error.php:31
+msgid "Sign in with another account"
+msgstr ""
+
+#. translators: %s: app name
+#: templates/consent.php:25
+#, php-format
+msgid "Connect %s"
+msgstr ""
+
+#. translators: 1: app name, 2: site name
+#: templates/consent.php:38
+#, php-format
+msgid "%1$s wants to work on %2$s"
+msgstr ""
+
+#: templates/consent.php:40
+msgid "App on this computer"
+msgstr ""
+
+#. translators: %s: company
+#: templates/consent.php:40
+#, php-format
+msgid "Verified: %s"
+msgstr ""
+
+#: templates/consent.php:48
+msgid "Concierge cannot confirm who runs this app. Continue only if you started this connection yourself and you trust where it sends you."
+msgstr ""
+
+#. translators: %s: where the app sends the person back
+#: templates/consent.php:54
+#, php-format
+msgid "It will send you back to: %s"
+msgstr ""
+
+#. translators: %s: user display name
+#: templates/consent.php:60
+#, php-format
+msgid "It will act as you, %s, and can never do more than your account can."
+msgstr ""
+
+#: templates/consent.php:62
+msgid "Not you?"
+msgstr ""
+
+#: templates/consent.php:66
+msgid "Allow it to"
+msgstr ""
+
+#: templates/consent.php:77
+msgid "sensitive"
+msgstr ""
+
+#: templates/consent.php:78
+msgid "Your account cannot do this, so the app cannot either."
+msgstr ""
+
+#: templates/consent.php:84
+msgid "Keep this connection for"
+msgstr ""
+
+#: templates/consent.php:93
+msgid "Cancel"
+msgstr ""
+
+#: templates/consent.php:94
+msgid "Allow"
+msgstr ""
+
+#: templates/consent.php:97
+msgid "Every action is logged and can be undone. Disconnect any time from your profile, under AI connections."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Copied"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Copy"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Your site's MCP address"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Paste it in your AI app. Each person signs in with their own WordPress account and chooses what the app may do; you can see and end every connection under Connections."
+msgstr ""
+
+#: build/admin.js:1
+msgid "claude.ai, Claude Desktop and mobile"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Settings → Connectors → Add custom connector."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Paste the address above and choose Connect."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sign in to WordPress and choose what Claude may do."
+msgstr ""
+
+#: build/admin.js:1
+msgid "chatgpt.com"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Settings → Apps & Connectors → Advanced settings → turn on Developer mode."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Create: paste the address as MCP Server URL, authentication OAuth."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sign in to WordPress and approve."
+msgstr ""
+
+#: build/admin.js:1
+msgid "in a terminal"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Then run /mcp in Claude Code and choose Authenticate."
+msgstr ""
+
+#: build/admin.js:1
+msgid "any MCP client"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add it as a remote (HTTP) MCP server. Clients without sign-in use a personal token from your profile."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Is the site ready?"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Check again"
+msgstr ""
+
+#: build/admin.js:1
+msgid "These checks run from the server itself. Claude.ai and ChatGPT also need the site to be public, on HTTPS, and not behind a firewall that blocks their servers."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Troubleshooting"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Each connection acts as its user and can never do more than that user can. Personal tokens are created on each user's profile."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Your profile"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Disconnect every AI app and personal token of every user?"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d connections ended."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Disconnect all"
+msgstr ""
+
+#: build/admin.js:1
+msgid "No AI apps are connected yet."
+msgstr ""
+
+#: build/admin.js:1
+msgid "User"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Verified app"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Disconnect %1$s for %2$s? The app will have to sign in again."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Disconnected."
+msgstr ""
+
+#: build/admin.js:1
+msgid "read-only"
+msgstr ""
+
+#: build/admin.js:1
+msgid "destructive"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Try a tool"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Runs as you, through the same rules and log as an AI client (scopes do not apply here)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Tool"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Choose…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Arguments (JSON)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The input is not valid JSON."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Run"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Recorded as change %s in Activity."
+msgstr ""
+
+#: build/admin.js:1
+msgid "How tools are offered"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Every tool directly (best for Claude and ChatGPT)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Content tools directly, the rest through search"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Three tools that search and run the others (for clients with tool limits)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "integration"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%1$d of %2$d tools on"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Hide tools"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Show tools"
+msgstr ""
+
+#: build/admin.js:1
+msgid "On"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Off"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Reading files, the database and the debug log works now. Writing files, WP-CLI and other code tools also need define( 'CONCIERGE_DEVELOPER', true ); in wp-config.php, so nobody can switch them on from this screen alone."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Protected content"
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI clients can read these but never change or delete them: the home page, legal pages, anything that must stay as it is."
+msgstr ""
+
+#: build/admin.js:1
+msgid "(no title)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Drafts only"
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI clients never publish, and edits to published content arrive as proposals you review and apply. Deleting is refused."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Ask before destructive actions"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Clients that support it show a confirmation before deleting, emptying or overwriting. Claude and ChatGPT also ask on their side."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Content types AI clients can work on"
+msgstr ""
+
+#: build/admin.js:1
+msgid "None ticked means all of them."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Who and how much"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Roles that can connect AI clients"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A client never gets more than its person could do in WordPress."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Calls per minute, per connection"
+msgstr ""
+
+#: build/admin.js:1
+msgid "0 means no limit."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Items in one bulk action"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Network"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Allowed IP addresses"
+msgstr ""
+
+#: build/admin.js:1
+msgid "One address or range (CIDR) per line. Empty means any address."
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Add %s"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Claude.ai calls from Anthropic's published ranges. ChatGPT does not publish fixed ranges, and local tools call from your own address: add those too, or they will be refused."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Extra allowed origins"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Browsers that call the endpoint send an Origin, and unknown ones are refused. Add the origin of a web-based client here (https://app.example.com)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Sign-in"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Clients identified by URL (CIMD)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "How Claude and ChatGPT introduce themselves today: the client is a web address that describes it."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Clients that register themselves (DCR)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The older way, still used by many tools. Limited to 20 new unknown clients an hour."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Only well-known clients"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Claude, ChatGPT and local tools on this computer. Everything else is refused at sign-in."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Access tokens last"
+msgstr ""
+
+#: build/admin.js:1
+msgid "15 minutes"
+msgstr ""
+
+#: build/admin.js:1
+msgid "1 hour"
+msgstr ""
+
+#: build/admin.js:1
+msgid "4 hours"
+msgstr ""
+
+#: build/admin.js:1
+msgid "1 day"
+msgstr ""
+
+#: build/admin.js:1
+msgid "A connection unused for this long signs out"
+msgstr ""
+
+#: build/admin.js:1
+msgid "7 days"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d proposed change to review"
+msgid_plural "%d proposed changes to review"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Proposed %s"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Hide changes"
+msgstr ""
+
+#: build/admin.js:1
+msgid "See changes"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Preview"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Edit"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Proposal discarded."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Discard"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Applied to “%s”. You can undo it from the log below."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Apply"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The text is the same; only the title or settings differ."
+msgstr ""
+
+#: build/admin.js:1
+msgid "done"
+msgstr ""
+
+#: build/admin.js:1
+msgid "failed"
+msgstr ""
+
+#: build/admin.js:1
+msgid "refused"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undone. The undo is in the log too, so it can be undone as well."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undo anyway, overwriting the later changes?"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Result"
+msgstr ""
+
+#: build/admin.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Done"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Failed"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Refused"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Object"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Filter"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Export CSV"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Nothing yet. Every call an AI client makes will show up here."
+msgstr ""
+
+#: build/admin.js:1
+msgid "When"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Who"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Changes"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:1
+msgid "undone"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Less"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Details"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undo"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Undo this"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "%1$d ms · %2$s · IP %3$s"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Newer"
+msgstr ""
+
+#: build/admin.js:1
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Older"
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI clients can also undo their own changes with the change_revert tool: ask them to."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Site brief"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Tone, language, audience, house rules (\"never publish without asking\", \"British English\", \"product names in bold\"). Clients read it when they connect."
+msgstr ""
+
+#: build/admin.js:1
+msgid "We write for small business owners, in a warm and plain tone…"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Save brief"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Discard changes"
+msgstr ""
+
+#: build/admin.js:1
+msgid "What clients receive"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Your brief, plus the rules in force on this site. Updated when you save."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Activity log"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Keep the log and undo history for"
+msgstr ""
+
+#: build/admin.js:1
+msgid "180 days"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Forever"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Record what each call asked for"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Arguments are stored with passwords, keys and tokens removed. Long texts are shortened."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Abilities"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Publish Concierge's tools as WordPress abilities"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Lets WordPress's own AI features and the official MCP Adapter use them too (through /wp-json/wp-abilities/v1, with the same permissions)."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Delete everything on uninstall"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Settings, connections, the log and undo history. Off: deleting the plugin keeps them, in case you reinstall."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Switches in wp-config.php"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The most powerful tools need a line in wp-config.php as well as the switch here, so that nobody who gets into this screen can turn them on alone."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Writing files, raw options, WP-CLI."
+msgstr ""
+
+#: build/admin.js:1
+msgid "set"
+msgstr ""
+
+#: build/admin.js:1
+msgid "not set"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Running PHP code. Only on a development copy."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Concierge version"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Saved."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Connect"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Connections"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Tools"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Rules"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Activity"
+msgstr ""
+
+#: build/admin.js:1
+msgid "The MCP server for this site. AI clients act as the person who connected them, within these rules."
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI access is on"
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI access is paused"
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI access resumed."
+msgstr ""
+
+#: build/admin.js:1
+msgid "AI access paused: every call is refused until you turn it back on."
+msgstr ""

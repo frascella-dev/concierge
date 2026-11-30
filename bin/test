@@ -10,6 +10,6 @@ db="${CONCIERGE_TEST_DB:-wordpress_test}"
 docker compose up -d db >/dev/null 2>&1
 docker compose exec -T db mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS \`$db\`; GRANT ALL ON \`$db\`.* TO 'wordpress'@'%';" >/dev/null
 exec docker compose run --rm -T --entrypoint php \
-    -e WP_TESTS_DB_NAME="$db" -e CONCIERGE_TEST_PLUGINS="${CONCIERGE_TEST_PLUGINS:-}" \
+    -e WP_TESTS_DB_NAME="$db" -e CONCIERGE_TEST_PLUGINS="${CONCIERGE_TEST_PLUGINS:-}" -e CONCIERGE_WRITE_DOCS="${CONCIERGE_WRITE_DOCS:-}" \
     -w /var/www/html/wp-content/plugins/concierge cli \
     vendor/bin/phpunit "$@"

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+  What CI enforces: the WordPress rules that catch real problems — escaping, nonces,
+  sanitising input, prepared SQL, translatable strings, prefixed globals — and PHP
+  compatibility. Formatting follows the code's own style (PSR-12-like), not WordPress's.
+-->
+<ruleset name="Concierge">
+    <file>.</file>
+    <exclude-pattern>/vendor/*</exclude-pattern>
+    <exclude-pattern>/node_modules/*</exclude-pattern>
+    <exclude-pattern>/build/*</exclude-pattern>
+    <exclude-pattern>/dist/*</exclude-pattern>
+    <exclude-pattern>/lib/*</exclude-pattern>
+    <exclude-pattern>/tests/*</exclude-pattern>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+
+    <config name="testVersion" value="8.1-"/>
+    <config name="minimum_wp_version" value="6.9"/>
+
+    <rule ref="PHPCompatibilityWP"/>
+    <rule ref="WordPress.Security">
+        <!-- Exceptions here are JSON-RPC errors, encoded as JSON for a client, never printed as HTML. -->
+        <exclude name="WordPress.Security.EscapeOutput.ExceptionNotEscaped"/>
+    </rule>
+    <rule ref="WordPress.DB.PreparedSQL"/>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="concierge"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <!-- Module files are required from inside Registry::load(): their variables are not globals. -->
+        <exclude-pattern>/modules/*</exclude-pattern>
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="concierge"/>
+                <element value="Concierge"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>

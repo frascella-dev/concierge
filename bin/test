@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Runs the PHPUnit suite inside the workspace's dev Docker (../../dev), against a test
+# database of its own. Arguments go to PHPUnit: bin/test --filter Markdown
+set -euo pipefail
+cd "$(dirname "$0")/../../../dev"
+docker compose up -d db >/dev/null 2>&1
+docker compose exec -T db mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS wordpress_test; GRANT ALL ON wordpress_test.* TO 'wordpress'@'%';" >/dev/null
+exec docker compose run --rm -T --entrypoint php -w /var/www/html/wp-content/plugins/concierge cli \
+    vendor/bin/phpunit "$@"

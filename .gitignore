@@ -1,0 +1,12 @@
+node_modules/
+vendor/
+lib/
+dist/
+build/
+*.zip
+.DS_Store
+*.log
+*.po~
+.phpunit.result.cache
+tests/e2e/.auth/
+tests/e2e/results/

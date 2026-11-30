@@ -1,0 +1,26 @@
+# Static analysis: level 6 over the plugin's own code, with WordPress, WP-CLI, WooCommerce
+# and ACF stubs. Integrations with plugins that ship no stubs (Elementor, Yoast, Rank Math,
+# Polylang, WPML) are guarded at runtime with class_exists/function_exists.
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 6
+    paths:
+        - concierge.php
+        - uninstall.php
+        - includes
+        - modules
+    scanFiles:
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/acf-pro-stubs/acf-pro-stubs.php
+        - tests/phpstan/bootstrap.php
+    bootstrapFiles:
+        - tests/phpstan/constants.php
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Plugins without stubs: present only when active, always guarded.
+        - '#(Function|Constant) (pll_[a-z_]+|ICL_[A-Z_]+|ELEMENTOR_[A-Z_]+|WPSEO_[A-Z_]+|RANK_MATH_[A-Z_]+) not found#'
+        - '#(unknown class|not found|invalid type) (\\)?(Elementor|RankMath|WPSEO|Yoast|SitePress|WPML|PLL|Red_Item|Redirection)#i'
+        - identifier: missingType.iterableValue

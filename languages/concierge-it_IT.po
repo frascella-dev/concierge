@@ -1,7 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Concierge\\n"
+"Project-Id-Version: Concierge\n"
 "Language: it_IT\n"
+"Report-Msgid-Bugs-To: https://github.com/frascella-dev/concierge/issues\n"
+"POT-Creation-Date: 2026-11-30T18:59:04+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -40,8 +42,7 @@ msgstr "Sito"
 msgid "Site overview, health, search, activity and undo."
 msgstr "Panoramica del sito, salute, ricerca, attività e annullamento."
 
-#: includes/Abilities/Registry.php:38
-#: build/admin.js:1
+#: includes/Abilities/Registry.php:38 build/admin.js:3
 msgid "Content"
 msgstr "Contenuti"
 
@@ -97,9 +98,8 @@ msgstr "Aspetto"
 msgid "Menus, navigation, templates, global styles, widgets, custom CSS."
 msgstr "Menu, navigazione, template, stili globali, widget, CSS personalizzato."
 
-#: includes/Abilities/Registry.php:45
-#: includes/Admin/Admin.php:22
-#: build/admin.js:1
+#: includes/Abilities/Registry.php:45 includes/Admin/Admin.php:40
+#: includes/Admin/Admin.php:50 build/admin.js:2 build/admin.js:3
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -159,15 +159,35 @@ msgstr "Sviluppatore"
 msgid "Files, database, debug log, WP-CLI, PHP. Administrators only."
 msgstr "File, database, log di debug, WP-CLI, PHP. Solo amministratori."
 
-#: includes/Admin/Admin.php:49
-msgid "Loading…"
-msgstr "Caricamento…"
+#: includes/Admin/Admin.php:34 build/admin.js:2
+msgid "Overview"
+msgstr "Panoramica"
 
-#: includes/Admin/Admin.php:89
+#: includes/Admin/Admin.php:35 build/admin.js:2 build/admin.js:3
+msgid "Connect"
+msgstr "Connetti"
+
+#: includes/Admin/Admin.php:36 build/admin.js:2 build/admin.js:3
+msgid "Connections"
+msgstr "Connessioni"
+
+#: includes/Admin/Admin.php:37 build/admin.js:2 build/admin.js:3
+msgid "Tools"
+msgstr "Strumenti"
+
+#: includes/Admin/Admin.php:38 build/admin.js:2 build/admin.js:3
+msgid "Activity"
+msgstr "Attività"
+
+#: includes/Admin/Admin.php:39 build/admin.js:2 build/admin.js:3
+msgid "Rules"
+msgstr "Regole"
+
+#: includes/Admin/Admin.php:133
 msgid "This draft holds changes an AI proposed for a published page. Review it, then apply it to the original."
 msgstr "Questa bozza contiene modifiche proposte da un'AI per una pagina pubblicata. Controllala, poi applicala all'originale."
 
-#: includes/Admin/Admin.php:93
+#: includes/Admin/Admin.php:137
 msgid "Apply to the published page"
 msgstr "Applica alla pagina pubblicata"
 
@@ -293,36 +313,27 @@ msgstr "App come Claude e ChatGPT si connettono a %s e agiscono con i permessi d
 msgid "No apps are connected."
 msgstr "Nessuna app connessa."
 
-#: includes/Admin/Profile.php:54
-#: build/admin.js:1
+#: includes/Admin/Profile.php:54 build/admin.js:3
 msgid "App"
 msgstr "App"
 
-#: includes/Admin/Profile.php:55
-#: includes/Admin/Profile.php:87
-#: build/admin.js:1
+#: includes/Admin/Profile.php:55 includes/Admin/Profile.php:87
 msgid "Permissions"
 msgstr "Permessi"
 
-#: includes/Admin/Profile.php:56
-#: build/admin.js:1
+#: includes/Admin/Profile.php:56 build/admin.js:3
 msgid "Last used"
 msgstr "Ultimo utilizzo"
 
-#: includes/Admin/Profile.php:57
-#: build/admin.js:1
+#: includes/Admin/Profile.php:57 build/admin.js:3
 msgid "Expires"
 msgstr "Scadenza"
 
-#: includes/Admin/Profile.php:65
-#: includes/OAuth/Grants.php:143
-#: build/admin.js:1
+#: includes/Admin/Profile.php:65 includes/OAuth/Grants.php:143 build/admin.js:3
 msgid "Personal token"
 msgstr "Token personale"
 
-#: includes/Admin/Profile.php:66
-#: templates/consent.php:42
-#: build/admin.js:1
+#: includes/Admin/Profile.php:66 templates/consent.php:42 build/admin.js:3
 msgid "Not verified"
 msgstr "Non verificata"
 
@@ -333,14 +344,11 @@ msgid "%s ago"
 msgstr "%s fa"
 
 #. translators: %s: time ago
-#: includes/Admin/Profile.php:69
-#: includes/Admin/Profile.php:70
-#: build/admin.js:1
+#: includes/Admin/Profile.php:69 includes/Admin/Profile.php:70 build/admin.js:3
 msgid "Never"
 msgstr "Mai"
 
-#: includes/Admin/Profile.php:71
-#: build/admin.js:1
+#: includes/Admin/Profile.php:71 build/admin.js:3
 msgid "Disconnect"
 msgstr "Disconnetti"
 
@@ -386,24 +394,23 @@ msgstr "Questa connessione non esiste."
 msgid "You cannot disconnect this app."
 msgstr "Non puoi disconnettere questa app."
 
-#: includes/Admin/RestAdmin.php:142
-#: includes/Policy/Scopes.php:30
+#: includes/Admin/RestAdmin.php:189 includes/Policy/Scopes.php:30
 msgid "Other plugins' abilities"
 msgstr "Abilità di altri plugin"
 
-#: includes/Admin/RestAdmin.php:142
+#: includes/Admin/RestAdmin.php:189
 msgid "Abilities other plugins publish for AI (WordPress Abilities API)."
 msgstr "Abilità che altri plugin pubblicano per l'AI (WordPress Abilities API)."
 
-#: includes/Admin/RestAdmin.php:151
+#: includes/Admin/RestAdmin.php:198
 msgid "No such tool."
 msgstr "Strumento inesistente."
 
-#: includes/Admin/RestAdmin.php:287
+#: includes/Admin/RestAdmin.php:334
 msgid "Published"
 msgstr "Pubblicato"
 
-#: includes/Admin/RestAdmin.php:287
+#: includes/Admin/RestAdmin.php:334
 msgid "Proposed"
 msgstr "Proposto"
 
@@ -427,18 +434,15 @@ msgstr "un'app su questo computer"
 msgid "An unnamed app"
 msgstr "Un'app senza nome"
 
-#: includes/OAuth/Consent.php:21
-#: build/admin.js:1
+#: includes/OAuth/Consent.php:21 build/admin.js:3
 msgid "30 days"
 msgstr "30 giorni"
 
-#: includes/OAuth/Consent.php:22
-#: build/admin.js:1
+#: includes/OAuth/Consent.php:22 build/admin.js:3
 msgid "90 days"
 msgstr "90 giorni"
 
-#: includes/OAuth/Consent.php:23
-#: build/admin.js:1
+#: includes/OAuth/Consent.php:23 build/admin.js:3
 msgid "1 year"
 msgstr "1 anno"
 
@@ -446,8 +450,7 @@ msgstr "1 anno"
 msgid "Until I disconnect it"
 msgstr "Finché non la disconnetto"
 
-#: includes/OAuth/Server.php:50
-#: includes/OAuth/Server.php:58
+#: includes/OAuth/Server.php:50 includes/OAuth/Server.php:58
 #: includes/OAuth/Server.php:167
 msgid "This app cannot connect"
 msgstr "Questa app non può connettersi"
@@ -680,7 +683,7 @@ msgstr "Stiamo apportando alcuni miglioramenti. Torna a trovarci tra poco."
 msgid "Back soon"
 msgstr "Torniamo presto"
 
-#: includes/Updater/GitHub.php:145
+#: includes/Updater/GitHub.php:160
 msgid "The MCP server for WordPress: connect Claude and ChatGPT to your site, within the rules you set, with every change logged and reversible."
 msgstr "Il server MCP per WordPress: collega Claude e ChatGPT al tuo sito, entro le regole che imposti tu, con ogni modifica registrata e reversibile."
 
@@ -750,7 +753,7 @@ msgstr "Il tuo account non può farlo, quindi nemmeno l'app."
 msgid "Keep this connection for"
 msgstr "Mantieni questa connessione per"
 
-#: templates/consent.php:94
+#: templates/consent.php:94 build/admin.js:3
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -763,668 +766,821 @@ msgid "Every action is logged and can be undone. Disconnect any time from your p
 msgstr "Ogni azione viene registrata e può essere annullata. Disconnetti in qualsiasi momento dal tuo profilo, sotto Connessioni AI."
 
 #: build/admin.js:1
-msgid "Copied"
-msgstr "Copiato"
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
 
 #: build/admin.js:1
-msgid "Copy"
-msgstr "Copia"
+msgid "AI access is paused: every call from AI apps is refused until you resume it."
+msgstr "L'accesso AI è in pausa: ogni chiamata delle app AI viene rifiutata finché non lo riattivi."
 
 #: build/admin.js:1
-msgid "Your site's MCP address"
-msgstr "L'indirizzo MCP del tuo sito"
+msgid "Resume AI access"
+msgstr "Riattiva l'accesso AI"
 
-#: build/admin.js:1
-msgid "Paste it in your AI app. Each person signs in with their own WordPress account and chooses what the app may do; you can see and end every connection under Connections."
-msgstr "Incollalo nella tua app AI. Ogni persona accede con il proprio account WordPress e sceglie cosa può fare l'app; puoi vedere e terminare ogni connessione in Connessioni."
-
-#: build/admin.js:1
-msgid "claude.ai, Claude Desktop and mobile"
-msgstr "claude.ai, Claude Desktop e mobile"
-
-#: build/admin.js:1
-msgid "Settings → Connectors → Add custom connector."
-msgstr "Impostazioni → Connettori → Aggiungi connettore personalizzato."
-
-#: build/admin.js:1
-msgid "Paste the address above and choose Connect."
-msgstr "Incolla l'indirizzo qui sopra e scegli Connetti."
-
-#: build/admin.js:1
-msgid "Sign in to WordPress and choose what Claude may do."
-msgstr "Accedi a WordPress e scegli cosa può fare Claude."
-
-#: build/admin.js:1
-msgid "chatgpt.com"
-msgstr "chatgpt.com"
-
-#: build/admin.js:1
-msgid "Settings → Apps & Connectors → Advanced settings → turn on Developer mode."
-msgstr "Impostazioni → App e connettori → Impostazioni avanzate → attiva la Modalità sviluppatore."
-
-#: build/admin.js:1
-msgid "Create: paste the address as MCP Server URL, authentication OAuth."
-msgstr "Crea: incolla l'indirizzo come URL del server MCP, autenticazione OAuth."
-
-#: build/admin.js:1
-msgid "Sign in to WordPress and approve."
-msgstr "Accedi a WordPress e approva."
-
-#: build/admin.js:1
-msgid "in a terminal"
-msgstr "in un terminale"
-
-#: build/admin.js:1
-msgid "Then run /mcp in Claude Code and choose Authenticate."
-msgstr "Poi esegui /mcp in Claude Code e scegli Authenticate."
-
-#: build/admin.js:1
-msgid "any MCP client"
-msgstr "qualsiasi client MCP"
-
-#: build/admin.js:1
-msgid "Add it as a remote (HTTP) MCP server. Clients without sign-in use a personal token from your profile."
-msgstr "Aggiungilo come server MCP remoto (HTTP). I client senza accesso usano un token personale dal tuo profilo."
-
-#: build/admin.js:1
-msgid "Is the site ready?"
-msgstr "Il sito è pronto?"
-
-#: build/admin.js:1
-msgid "Check again"
-msgstr "Ricontrolla"
-
-#: build/admin.js:1
-msgid "These checks run from the server itself. Claude.ai and ChatGPT also need the site to be public, on HTTPS, and not behind a firewall that blocks their servers."
-msgstr "Questi controlli vengono eseguiti dal server stesso. Claude.ai e ChatGPT richiedono anche che il sito sia pubblico, in HTTPS e non dietro un firewall che blocca i loro server."
-
-#: build/admin.js:1
-msgid "Troubleshooting"
-msgstr "Risoluzione dei problemi"
-
-#: build/admin.js:1
-msgid "Each connection acts as its user and can never do more than that user can. Personal tokens are created on each user's profile."
-msgstr "Ogni connessione agisce come il proprio utente e non può mai fare più di quanto può fare quell'utente. I token personali si creano nel profilo di ciascun utente."
-
-#: build/admin.js:1
-msgid "Your profile"
-msgstr "Il tuo profilo"
-
-#: build/admin.js:1
-msgid "Disconnect every AI app and personal token of every user?"
-msgstr "Disconnettere ogni app AI e token personale di ogni utente?"
-
-#: build/admin.js:1
-#, js-format
-msgid "%d connections ended."
-msgstr "%d connessioni terminate."
-
-#: build/admin.js:1
-msgid "Disconnect all"
-msgstr "Disconnetti tutto"
-
-#: build/admin.js:1
-msgid "No AI apps are connected yet."
-msgstr "Nessuna app AI connessa per ora."
-
-#: build/admin.js:1
-msgid "User"
-msgstr "Utente"
-
-#: build/admin.js:1
-msgid "Verified app"
-msgstr "App verificata"
-
-#: build/admin.js:1
-#, js-format
-msgid "Disconnect %1$s for %2$s? The app will have to sign in again."
-msgstr "Disconnettere %1$s per %2$s? L'app dovrà accedere di nuovo."
-
-#: build/admin.js:1
-msgid "Disconnected."
-msgstr "Disconnesso."
-
-#: build/admin.js:1
-msgid "read-only"
-msgstr "sola lettura"
-
-#: build/admin.js:1
-msgid "destructive"
-msgstr "distruttivo"
-
-#: build/admin.js:1
-msgid "Try a tool"
-msgstr "Prova uno strumento"
-
-#: build/admin.js:1
-msgid "Runs as you, through the same rules and log as an AI client (scopes do not apply here)."
-msgstr "Viene eseguito come te, con le stesse regole e lo stesso registro di un client AI (qui i permessi non si applicano)."
-
-#: build/admin.js:1
-msgid "Tool"
-msgstr "Strumento"
-
-#: build/admin.js:1
-msgid "Choose…"
-msgstr "Scegli…"
-
-#: build/admin.js:1
-msgid "Arguments (JSON)"
-msgstr "Argomenti (JSON)"
-
-#: build/admin.js:1
-msgid "The input is not valid JSON."
-msgstr "L'input non è un JSON valido."
-
-#: build/admin.js:1
-msgid "Run"
-msgstr "Esegui"
-
-#: build/admin.js:1
-#, js-format
-msgid "Recorded as change %s in Activity."
-msgstr "Registrato come modifica %s in Attività."
-
-#: build/admin.js:1
-msgid "How tools are offered"
-msgstr "Come vengono offerti gli strumenti"
-
-#: build/admin.js:1
-msgid "Every tool directly (best for Claude and ChatGPT)"
-msgstr "Ogni strumento direttamente (ideale per Claude e ChatGPT)"
-
-#: build/admin.js:1
-msgid "Content tools directly, the rest through search"
-msgstr "Strumenti per i contenuti direttamente, il resto tramite ricerca"
-
-#: build/admin.js:1
-msgid "Three tools that search and run the others (for clients with tool limits)"
-msgstr "Tre strumenti che cercano ed eseguono gli altri (per client con limiti sugli strumenti)"
-
-#: build/admin.js:1
-msgid "integration"
-msgstr "integrazione"
-
-#: build/admin.js:1
-#, js-format
-msgid "%1$d of %2$d tools on"
-msgstr "%1$d di %2$d strumenti attivi"
-
-#: build/admin.js:1
-msgid "Hide tools"
-msgstr "Nascondi strumenti"
-
-#: build/admin.js:1
-msgid "Show tools"
-msgstr "Mostra strumenti"
-
-#: build/admin.js:1
-msgid "On"
-msgstr "Attivo"
-
-#: build/admin.js:1
-msgid "Off"
-msgstr "Disattivo"
-
-#: build/admin.js:1
-msgid "Reading files, the database and the debug log works now. Writing files, WP-CLI and other code tools also need define( 'CONCIERGE_DEVELOPER', true ); in wp-config.php, so nobody can switch them on from this screen alone."
-msgstr "Leggere file, database e log di debug funziona già. Scrivere file, WP-CLI e altri strumenti di codice richiedono anche define( 'CONCIERGE_DEVELOPER', true ); in wp-config.php, così nessuno può attivarli solo da questa schermata."
-
-#: build/admin.js:1
-msgid "Protected content"
-msgstr "Contenuti protetti"
-
-#: build/admin.js:1
-msgid "AI clients can read these but never change or delete them: the home page, legal pages, anything that must stay as it is."
-msgstr "I client AI possono leggerli ma non modificarli né eliminarli mai: la home page, le pagine legali, tutto ciò che deve restare così com'è."
-
-#: build/admin.js:1
-msgid "(no title)"
-msgstr "(senza titolo)"
-
-#: build/admin.js:1
-msgid "Remove"
-msgstr "Rimuovi"
-
-#: build/admin.js:1
-msgid "Drafts only"
-msgstr "Solo bozze"
-
-#: build/admin.js:1
-msgid "AI clients never publish, and edits to published content arrive as proposals you review and apply. Deleting is refused."
-msgstr "I client AI non pubblicano mai, e le modifiche ai contenuti pubblicati arrivano come proposte che controlli e applichi tu. L'eliminazione viene rifiutata."
-
-#: build/admin.js:1
-msgid "Ask before destructive actions"
-msgstr "Chiedi prima delle azioni distruttive"
-
-#: build/admin.js:1
-msgid "Clients that support it show a confirmation before deleting, emptying or overwriting. Claude and ChatGPT also ask on their side."
-msgstr "I client che lo supportano mostrano una conferma prima di eliminare, svuotare o sovrascrivere. Anche Claude e ChatGPT chiedono conferma da parte loro."
-
-#: build/admin.js:1
-msgid "Content types AI clients can work on"
-msgstr "Tipi di contenuto su cui possono lavorare i client AI"
-
-#: build/admin.js:1
-msgid "None ticked means all of them."
-msgstr "Se non ne selezioni nessuno, valgono tutti."
-
-#: build/admin.js:1
-msgid "Who and how much"
-msgstr "Chi e quanto"
-
-#: build/admin.js:1
-msgid "Roles that can connect AI clients"
-msgstr "Ruoli che possono connettere client AI"
-
-#: build/admin.js:1
-msgid "A client never gets more than its person could do in WordPress."
-msgstr "Un client non ottiene mai più di quanto la sua persona potrebbe fare in WordPress."
-
-#: build/admin.js:1
-msgid "Calls per minute, per connection"
-msgstr "Chiamate al minuto, per connessione"
-
-#: build/admin.js:1
-msgid "0 means no limit."
-msgstr "0 significa nessun limite."
-
-#: build/admin.js:1
-msgid "Items in one bulk action"
-msgstr "Elementi in una singola azione in blocco"
-
-#: build/admin.js:1
-msgid "Network"
-msgstr "Rete"
-
-#: build/admin.js:1
-msgid "Allowed IP addresses"
-msgstr "Indirizzi IP consentiti"
-
-#: build/admin.js:1
-msgid "One address or range (CIDR) per line. Empty means any address."
-msgstr "Un indirizzo o intervallo (CIDR) per riga. Vuoto significa qualsiasi indirizzo."
-
-#: build/admin.js:1
-#, js-format
-msgid "Add %s"
-msgstr "Aggiungi %s"
-
-#: build/admin.js:1
-msgid "Claude.ai calls from Anthropic's published ranges. ChatGPT does not publish fixed ranges, and local tools call from your own address: add those too, or they will be refused."
-msgstr "Claude.ai chiama dagli intervalli pubblicati da Anthropic. ChatGPT non pubblica intervalli fissi, e gli strumenti locali chiamano dal tuo indirizzo: aggiungi anche questi, altrimenti verranno rifiutati."
-
-#: build/admin.js:1
-msgid "Extra allowed origins"
-msgstr "Origin aggiuntivi consentiti"
-
-#: build/admin.js:1
-msgid "Browsers that call the endpoint send an Origin, and unknown ones are refused. Add the origin of a web-based client here (https://app.example.com)."
-msgstr "I browser che chiamano l'endpoint inviano un Origin, e quelli sconosciuti vengono rifiutati. Aggiungi qui l'origin di un client basato sul web (https://app.example.com)."
-
-#: build/admin.js:1
-msgid "Sign-in"
-msgstr "Accesso"
-
-#: build/admin.js:1
-msgid "Clients identified by URL (CIMD)"
-msgstr "Client identificati tramite URL (CIMD)"
-
-#: build/admin.js:1
-msgid "How Claude and ChatGPT introduce themselves today: the client is a web address that describes it."
-msgstr "Come si presentano oggi Claude e ChatGPT: il client è un indirizzo web che lo descrive."
-
-#: build/admin.js:1
-msgid "Clients that register themselves (DCR)"
-msgstr "Client che si registrano da soli (DCR)"
-
-#: build/admin.js:1
-msgid "The older way, still used by many tools. Limited to 20 new unknown clients an hour."
-msgstr "Il metodo più vecchio, ancora usato da molti strumenti. Limitato a 20 nuovi client sconosciuti all'ora."
-
-#: build/admin.js:1
-msgid "Only well-known clients"
-msgstr "Solo client noti"
+#. translators: %s: site name.
+#: build/admin.js:2
+msgid "Concierge · %s"
+msgstr "Concierge · %s"
 
-#: build/admin.js:1
-msgid "Claude, ChatGPT and local tools on this computer. Everything else is refused at sign-in."
-msgstr "Claude, ChatGPT e strumenti locali su questo computer. Tutto il resto viene rifiutato all'accesso."
-
-#: build/admin.js:1
-msgid "Access tokens last"
-msgstr "I token di accesso durano"
-
-#: build/admin.js:1
-msgid "15 minutes"
-msgstr "15 minuti"
-
-#: build/admin.js:1
-msgid "1 hour"
-msgstr "1 ora"
-
-#: build/admin.js:1
-msgid "4 hours"
-msgstr "4 ore"
-
-#: build/admin.js:1
-msgid "1 day"
-msgstr "1 giorno"
-
-#: build/admin.js:1
-msgid "A connection unused for this long signs out"
-msgstr "Una connessione non usata per questo periodo viene disconnessa"
-
-#: build/admin.js:1
-msgid "7 days"
-msgstr "7 giorni"
-
-#: build/admin.js:1
-#, js-format
-msgid "%d proposed change to review"
-msgid_plural "%d proposed changes to review"
-msgstr[0] "%d modifica proposta da controllare"
-msgstr[1] "%d modifiche proposte da controllare"
-
-#: build/admin.js:1
-#, js-format
-msgid "Proposed %s"
-msgstr "Proposta: %s"
-
-#: build/admin.js:1
-msgid "Hide changes"
-msgstr "Nascondi modifiche"
-
-#: build/admin.js:1
-msgid "See changes"
-msgstr "Vedi modifiche"
-
-#: build/admin.js:1
-msgid "Preview"
-msgstr "Anteprima"
+#: build/admin.js:2
+msgid "Concierge sections"
+msgstr "Sezioni di Concierge"
 
-#: build/admin.js:1
-msgid "Edit"
-msgstr "Modifica"
-
-#: build/admin.js:1
-msgid "Proposal discarded."
-msgstr "Proposta scartata."
-
-#: build/admin.js:1
-msgid "Discard"
-msgstr "Scarta"
-
-#: build/admin.js:1
-#, js-format
-msgid "Applied to “%s”. You can undo it from the log below."
-msgstr "Applicata a “%s”. Puoi annullarla dal registro qui sotto."
-
-#: build/admin.js:1
-msgid "Apply"
-msgstr "Applica"
-
-#: build/admin.js:1
-msgid "The text is the same; only the title or settings differ."
-msgstr "Il testo è lo stesso; cambiano solo il titolo o le impostazioni."
-
-#: build/admin.js:1
-msgid "done"
-msgstr "completata"
+#: build/admin.js:2
+msgid "Loading…"
+msgstr "Caricamento…"
 
-#: build/admin.js:1
-msgid "failed"
-msgstr "non riuscita"
-
-#: build/admin.js:1
-msgid "refused"
-msgstr "rifiutata"
-
-#: build/admin.js:1
-msgid "Undone. The undo is in the log too, so it can be undone as well."
-msgstr "Annullato. Anche l'annullamento è nel registro, quindi può essere a sua volta annullato."
-
-#: build/admin.js:1
-msgid "Undo anyway, overwriting the later changes?"
-msgstr "Annullare comunque, sovrascrivendo le modifiche successive?"
-
-#: build/admin.js:1
-msgid "Result"
-msgstr "Risultato"
-
-#: build/admin.js:1
-msgid "All"
-msgstr "Tutti"
-
-#: build/admin.js:1
+#: build/admin.js:2 build/admin.js:3
 msgid "Done"
 msgstr "Completato"
 
-#: build/admin.js:1
+#: build/admin.js:2 build/admin.js:3
 msgid "Failed"
 msgstr "Non riuscito"
 
-#: build/admin.js:1
+#: build/admin.js:2 build/admin.js:3
 msgid "Refused"
 msgstr "Rifiutato"
 
-#: build/admin.js:1
-msgid "Object"
-msgstr "Oggetto"
+#: build/admin.js:2
+msgid "Undone"
+msgstr "Annullata"
 
-#: build/admin.js:1
-msgid "Filter"
-msgstr "Filtra"
+#: build/admin.js:2
+msgid "Copied"
+msgstr "Copiato"
 
-#: build/admin.js:1
-msgid "Export CSV"
-msgstr "Esporta CSV"
+#: build/admin.js:2
+msgid "Copy"
+msgstr "Copia"
 
-#: build/admin.js:1
-msgid "Nothing yet. Every call an AI client makes will show up here."
-msgstr "Ancora niente. Ogni chiamata di un client AI comparirà qui."
+#. translators: 1: page, 2: pages.
+#: build/admin.js:2
+msgid "Page %1$d of %2$d"
+msgstr "Pagina %1$d di %2$d"
 
-#: build/admin.js:1
-msgid "When"
-msgstr "Quando"
+#: build/admin.js:2
+msgid "Newer"
+msgstr "Più recenti"
 
-#: build/admin.js:1
-msgid "Who"
-msgstr "Chi"
+#: build/admin.js:2
+msgid "Older"
+msgstr "Meno recenti"
 
-#: build/admin.js:1
-msgid "Changes"
-msgstr "Modifiche"
+#: build/admin.js:2
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
 
-#: build/admin.js:1
-#, js-format
+#: build/admin.js:2
+msgid "Save changes"
+msgstr "Salva le modifiche"
+
+#: build/admin.js:2
+msgid "Saved"
+msgstr "Salvato"
+
+#: build/admin.js:2
+msgid "Checking…"
+msgstr "Controllo in corso…"
+
+#: build/admin.js:2
+msgid "Pause AI access"
+msgstr "Metti in pausa l'accesso AI"
+
+#: build/admin.js:2
+msgid "AI access"
+msgstr "Accesso AI"
+
+#: build/admin.js:2
+msgid "On"
+msgstr "Attivo"
+
+#: build/admin.js:2
+msgid "Paused"
+msgstr "In pausa"
+
+#. translators: %s: number of tools.
+#: build/admin.js:2
+msgid "%s tool offered"
+msgid_plural "%s tools offered"
+msgstr[0] "%s strumento offerto"
+msgstr[1] "%s strumenti offerti"
+
+#. translators: 1: people, 2: when a connection was last used.
+#: build/admin.js:2
+msgid "%1$s person · last used %2$s"
+msgid_plural "%1$s people · last used %2$s"
+msgstr[0] "%1$s persona · ultimo uso %2$s"
+msgstr[1] "%1$s persone · ultimo uso %2$s"
+
+#: build/admin.js:2
+msgid "never"
+msgstr "mai"
+
+#: build/admin.js:2
+msgid "No AI app connected yet"
+msgstr "Nessuna app AI ancora collegata"
+
+#: build/admin.js:2
+msgid "Calls in the last 7 days"
+msgstr "Chiamate negli ultimi 7 giorni"
+
+#. translators: 1: changes made, 2: calls refused or failed.
+#: build/admin.js:3
+msgid "%1$s changes · %2$s refused or failed"
+msgstr "%1$s modifiche · %2$s rifiutate o non riuscite"
+
+#. translators: %s: number of proposals.
+#: build/admin.js:3
+msgid "%s proposed change to review"
+msgid_plural "%s proposed changes to review"
+msgstr[0] "%s modifica proposta da rivedere"
+msgstr[1] "%s modifiche proposte da rivedere"
+
+#: build/admin.js:3
+msgid "With “Drafts only” on, edits to published content wait for you as proposals."
+msgstr "Con “Solo bozze” attivo, le modifiche ai contenuti pubblicati ti aspettano come proposte."
+
+#: build/admin.js:3
+msgid "Review"
+msgstr "Rivedi"
+
+#: build/admin.js:3
+msgid "Latest calls"
+msgstr "Ultime chiamate"
+
+#: build/admin.js:3
+msgid "All"
+msgstr "Tutti"
+
+#: build/admin.js:3
+msgid "Nothing yet"
+msgstr "Ancora niente"
+
+#: build/admin.js:3
+msgid "Connect an app"
+msgstr "Collega un'app"
+
+#: build/admin.js:3
+msgid "Every call an AI app makes on this site shows up here, with what it changed and a button to undo it."
+msgstr "Ogni chiamata di un'app AI su questo sito compare qui, con cosa ha modificato e un pulsante per annullarla."
+
+#. translators: %d: number of changes.
+#: build/admin.js:3
 msgid "%d change"
 msgid_plural "%d changes"
 msgstr[0] "%d modifica"
 msgstr[1] "%d modifiche"
 
-#: build/admin.js:1
-msgid "undone"
-msgstr "annullata"
+#: build/admin.js:3
+msgid "Your site’s MCP address"
+msgstr "L'indirizzo MCP del tuo sito"
 
-#: build/admin.js:1
-msgid "Less"
-msgstr "Meno"
+#: build/admin.js:3
+msgid "Paste it in Claude, ChatGPT or any MCP app."
+msgstr "Incollalo in Claude, ChatGPT o in qualunque app MCP."
 
-#: build/admin.js:1
+#: build/admin.js:3
+msgid "How to connect"
+msgstr "Come collegarsi"
+
+#: build/admin.js:3
+msgid "Is the site ready?"
+msgstr "Il sito è pronto?"
+
+#: build/admin.js:3
 msgid "Details"
 msgstr "Dettagli"
 
-#: build/admin.js:1
-msgid "Undo"
-msgstr "Annulla"
+#: build/admin.js:3
+msgid "Try a tool"
+msgstr "Prova uno strumento"
 
-#: build/admin.js:1
-msgid "Undo this"
-msgstr "Annulla questa"
+#: build/admin.js:3
+msgid "Runs as you, through the same rules and log as an AI client (scopes do not apply here)."
+msgstr "Viene eseguito come te, con le stesse regole e lo stesso registro di un client AI (qui i permessi non si applicano)."
 
-#: build/admin.js:1
-#, js-format
-msgid "%1$d ms · %2$s · IP %3$s"
-msgstr "%1$d ms · %2$s · IP %3$s"
+#: build/admin.js:3
+msgid "Tool"
+msgstr "Strumento"
 
-#: build/admin.js:1
-msgid "Newer"
-msgstr "Più recenti"
+#: build/admin.js:3
+msgid "Choose…"
+msgstr "Scegli…"
 
-#: build/admin.js:1
-#, js-format
-msgid "Page %1$d of %2$d"
-msgstr "Pagina %1$d di %2$d"
+#: build/admin.js:3
+msgid "Arguments (JSON)"
+msgstr "Argomenti (JSON)"
 
-#: build/admin.js:1
-msgid "Older"
-msgstr "Meno recenti"
+#: build/admin.js:3
+msgid "The input is not valid JSON."
+msgstr "L'input non è un JSON valido."
 
-#: build/admin.js:1
-msgid "AI clients can also undo their own changes with the change_revert tool: ask them to."
-msgstr "I client AI possono anche annullare le proprie modifiche con lo strumento change_revert: chiediglielo."
+#: build/admin.js:3
+msgid "Run"
+msgstr "Esegui"
 
-#: build/admin.js:1
-msgid "Site brief"
-msgstr "Brief del sito"
+#. translators: %s: change ids.
+#: build/admin.js:3
+msgid "Recorded as change %s in Activity."
+msgstr "Registrato come modifica %s in Attività."
 
-#: build/admin.js:1
-msgid "Tone, language, audience, house rules (\"never publish without asking\", \"British English\", \"product names in bold\"). Clients read it when they connect."
-msgstr "Tono, lingua, pubblico, regole della casa (\"non pubblicare mai senza chiedere\", \"inglese britannico\", \"nomi dei prodotti in grassetto\"). I client lo leggono quando si connettono."
+#. translators: %d: number of proposals.
+#: build/admin.js:3
+msgid "%d proposed change to review"
+msgid_plural "%d proposed changes to review"
+msgstr[0] "%d modifica proposta da controllare"
+msgstr[1] "%d modifiche proposte da controllare"
 
-#: build/admin.js:1
-msgid "We write for small business owners, in a warm and plain tone…"
-msgstr "Scriviamo per i titolari di piccole imprese, con un tono caldo e semplice…"
+#: build/admin.js:3
+msgid "With “Drafts only” on, edits to published content wait here. Apply one to publish it; it can be undone like any change."
+msgstr "Con “Solo bozze” attivo, le modifiche ai contenuti pubblicati aspettano qui. Applicane una per pubblicarla: si può annullare come ogni altra modifica."
 
-#: build/admin.js:1
-msgid "Save brief"
-msgstr "Salva brief"
+#. translators: %s: when.
+#: build/admin.js:3
+msgid "Proposed %s"
+msgstr "Proposta: %s"
 
-#: build/admin.js:1
-msgid "Discard changes"
-msgstr "Scarta modifiche"
+#: build/admin.js:3
+msgid "Hide changes"
+msgstr "Nascondi modifiche"
 
-#: build/admin.js:1
-msgid "What clients receive"
-msgstr "Cosa ricevono i client"
+#: build/admin.js:3
+msgid "See changes"
+msgstr "Vedi modifiche"
 
-#: build/admin.js:1
-msgid "Your brief, plus the rules in force on this site. Updated when you save."
-msgstr "Il tuo brief, più le regole in vigore su questo sito. Si aggiorna quando salvi."
+#: build/admin.js:3
+msgid "Preview"
+msgstr "Anteprima"
 
-#: build/admin.js:1
-msgid "Activity log"
-msgstr "Registro attività"
+#: build/admin.js:3
+msgid "Edit"
+msgstr "Modifica"
 
-#: build/admin.js:1
-msgid "Keep the log and undo history for"
-msgstr "Conserva il registro e la cronologia degli annullamenti per"
+#: build/admin.js:3
+msgid "Proposal discarded."
+msgstr "Proposta scartata."
 
-#: build/admin.js:1
-msgid "180 days"
-msgstr "180 giorni"
+#: build/admin.js:3
+msgid "Discard"
+msgstr "Scarta"
 
-#: build/admin.js:1
-msgid "Forever"
-msgstr "Per sempre"
+#. translators: %s: page title.
+#: build/admin.js:3
+msgid "Applied to “%s”. You can undo it from the log below."
+msgstr "Applicata a “%s”. Puoi annullarla dal registro qui sotto."
 
-#: build/admin.js:1
-msgid "Record what each call asked for"
-msgstr "Registra cosa ha chiesto ogni chiamata"
+#: build/admin.js:3
+msgid "Apply"
+msgstr "Applica"
 
-#: build/admin.js:1
-msgid "Arguments are stored with passwords, keys and tokens removed. Long texts are shortened."
-msgstr "Gli argomenti vengono salvati senza password, chiavi e token. I testi lunghi vengono abbreviati."
+#: build/admin.js:3
+msgid "The text is the same; only the title or settings differ."
+msgstr "Il testo è lo stesso; cambiano solo il titolo o le impostazioni."
 
-#: build/admin.js:1
-msgid "Abilities"
-msgstr "Abilità"
+#: build/admin.js:3
+msgid "Protected content"
+msgstr "Contenuti protetti"
 
-#: build/admin.js:1
-msgid "Publish Concierge's tools as WordPress abilities"
-msgstr "Pubblica gli strumenti di Concierge come abilità di WordPress"
+#: build/admin.js:3
+msgid "AI clients can read these but never change or delete them: the home page, legal pages, anything that must stay as it is."
+msgstr "I client AI possono leggerli ma non modificarli né eliminarli mai: la home page, le pagine legali, tutto ciò che deve restare così com'è."
 
-#: build/admin.js:1
-msgid "Lets WordPress's own AI features and the official MCP Adapter use them too (through /wp-json/wp-abilities/v1, with the same permissions)."
-msgstr "Permette di usarli anche alle funzioni AI di WordPress e al MCP Adapter ufficiale (tramite /wp-json/wp-abilities/v1, con gli stessi permessi)."
+#: build/admin.js:3
+msgid "(no title)"
+msgstr "(senza titolo)"
 
-#: build/admin.js:1
-msgid "Delete everything on uninstall"
-msgstr "Elimina tutto alla disinstallazione"
+#: build/admin.js:3
+msgid "Remove"
+msgstr "Rimuovi"
 
-#: build/admin.js:1
-msgid "Settings, connections, the log and undo history. Off: deleting the plugin keeps them, in case you reinstall."
-msgstr "Impostazioni, connessioni, registro e cronologia degli annullamenti. Disattivo: eliminando il plugin vengono conservati, nel caso lo reinstalli."
+#: build/admin.js:3
+msgid "Paste it in your AI app. Each person signs in with their own WordPress account and chooses what the app may do; you can see and end every connection under Connections."
+msgstr "Incollalo nella tua app AI. Ogni persona accede con il proprio account WordPress e sceglie cosa può fare l'app; puoi vedere e terminare ogni connessione in Connessioni."
 
-#: build/admin.js:1
-msgid "Switches in wp-config.php"
-msgstr "Interruttori in wp-config.php"
+#: build/admin.js:3
+msgid "claude.ai, Claude Desktop and mobile"
+msgstr "claude.ai, Claude Desktop e mobile"
 
-#: build/admin.js:1
-msgid "The most powerful tools need a line in wp-config.php as well as the switch here, so that nobody who gets into this screen can turn them on alone."
-msgstr "Gli strumenti più potenti richiedono una riga in wp-config.php oltre all'interruttore qui, così nessuno che riesca ad accedere a questa schermata può attivarli da solo."
+#: build/admin.js:3
+msgid "Settings → Connectors → Add custom connector."
+msgstr "Impostazioni → Connettori → Aggiungi connettore personalizzato."
 
-#: build/admin.js:1
-msgid "Writing files, raw options, WP-CLI."
-msgstr "Scrittura di file, opzioni raw, WP-CLI."
+#: build/admin.js:3
+msgid "Paste the address above and choose Connect."
+msgstr "Incolla l'indirizzo qui sopra e scegli Connetti."
 
-#: build/admin.js:1
-msgid "set"
-msgstr "impostato"
+#: build/admin.js:3
+msgid "Sign in to WordPress and choose what Claude may do."
+msgstr "Accedi a WordPress e scegli cosa può fare Claude."
 
-#: build/admin.js:1
-msgid "not set"
-msgstr "non impostato"
+#: build/admin.js:3
+msgid "chatgpt.com"
+msgstr "chatgpt.com"
 
-#: build/admin.js:1
-msgid "Running PHP code. Only on a development copy."
-msgstr "Esecuzione di codice PHP. Solo su una copia di sviluppo."
+#: build/admin.js:3
+msgid "Settings → Apps & Connectors → Advanced settings → turn on Developer mode."
+msgstr "Impostazioni → App e connettori → Impostazioni avanzate → attiva la Modalità sviluppatore."
 
-#: build/admin.js:1
-msgid "Concierge version"
-msgstr "Versione di Concierge"
+#: build/admin.js:3
+msgid "Create: paste the address as MCP Server URL, authentication OAuth."
+msgstr "Crea: incolla l'indirizzo come URL del server MCP, autenticazione OAuth."
 
-#: build/admin.js:1
+#: build/admin.js:3
+msgid "Sign in to WordPress and approve."
+msgstr "Accedi a WordPress e approva."
+
+#: build/admin.js:3
+msgid "in a terminal"
+msgstr "in un terminale"
+
+#: build/admin.js:3
+msgid "Then run /mcp in Claude Code and choose Authenticate."
+msgstr "Poi esegui /mcp in Claude Code e scegli Authenticate."
+
+#: build/admin.js:3
+msgid "Cursor, VS Code, others"
+msgstr "Cursor, VS Code e altri"
+
+#: build/admin.js:3
+msgid "any MCP client"
+msgstr "qualsiasi client MCP"
+
+#: build/admin.js:3
+msgid "Add it as a remote (HTTP) MCP server. Clients without sign-in use a personal token from your profile."
+msgstr "Aggiungilo come server MCP remoto (HTTP). I client senza accesso usano un token personale dal tuo profilo."
+
+#: build/admin.js:3
+msgid "These checks run from the server itself. Claude.ai and ChatGPT also need the site to be public, on HTTPS, and not behind a firewall that blocks their servers."
+msgstr "Questi controlli vengono eseguiti dal server stesso. Claude.ai e ChatGPT richiedono anche che il sito sia pubblico, in HTTPS e non dietro un firewall che blocca i loro server."
+
+#: build/admin.js:3
+msgid "Check again"
+msgstr "Ricontrolla"
+
+#: build/admin.js:3
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#: build/admin.js:3
+msgid "Disconnect all"
+msgstr "Disconnetti tutto"
+
+#: build/admin.js:3
+msgid "AI apps and personal tokens"
+msgstr "App AI e token personali"
+
+#: build/admin.js:3
+msgid "Each connection acts as its user and can never do more than that user can. Personal tokens are created on each user’s profile."
+msgstr "Ogni connessione agisce come il suo utente e non può mai fare più di quanto possa fare lui. I token personali si creano nel profilo di ciascun utente."
+
+#: build/admin.js:3
+msgid "Your profile"
+msgstr "Il tuo profilo"
+
+#: build/admin.js:3
+msgid "No AI apps are connected yet"
+msgstr "Nessuna app AI è ancora collegata"
+
+#: build/admin.js:3
+msgid "When someone connects Claude, ChatGPT or another app, it shows up here with what it may do."
+msgstr "Quando qualcuno collega Claude, ChatGPT o un'altra app, compare qui con ciò che può fare."
+
+#: build/admin.js:3
+msgid "User"
+msgstr "Utente"
+
+#: build/admin.js:3
+msgid "Actions"
+msgstr "Azioni"
+
+#: build/admin.js:3
+msgid "Verified app"
+msgstr "App verificata"
+
+#: build/admin.js:3
+msgid "Disconnect every app?"
+msgstr "Disconnettere tutte le app?"
+
+#: build/admin.js:3
+msgid "Disconnect this app?"
+msgstr "Disconnettere questa app?"
+
+#: build/admin.js:3
+msgid "Every AI app and personal token of every user stops working now. Apps will have to sign in again."
+msgstr "Tutte le app AI e i token personali di tutti gli utenti smettono subito di funzionare. Le app dovranno accedere di nuovo."
+
+#. translators: 1: app, 2: user.
+#: build/admin.js:3
+msgid "%1$s stops working for %2$s now. The app will have to sign in again."
+msgstr "%1$s smette subito di funzionare per %2$s. L'app dovrà accedere di nuovo."
+
+#. translators: %d: number of connections.
+#: build/admin.js:3
+msgid "%d connections ended."
+msgstr "%d connessioni terminate."
+
+#: build/admin.js:3
+msgid "Disconnected."
+msgstr "Disconnesso."
+
+#: build/admin.js:3
 msgid "Saved."
 msgstr "Salvato."
 
-#: build/admin.js:1
-msgid "Connect"
-msgstr "Connetti"
+#: build/admin.js:3
+msgid "How tools are offered"
+msgstr "Come vengono offerti gli strumenti"
 
-#: build/admin.js:1
-msgid "Connections"
-msgstr "Connessioni"
+#. translators: %s: number of tools.
+#: build/admin.js:3
+msgid "%s tool is on."
+msgid_plural "%s tools are on."
+msgstr[0] "%s strumento attivo."
+msgstr[1] "%s strumenti attivi."
 
-#: build/admin.js:1
-msgid "Tools"
-msgstr "Strumenti"
+#: build/admin.js:3
+msgid "Every tool directly (best for Claude and ChatGPT)"
+msgstr "Ogni strumento direttamente (ideale per Claude e ChatGPT)"
 
-#: build/admin.js:1
-msgid "Rules"
-msgstr "Regole"
+#: build/admin.js:3
+msgid "Content tools directly, the rest through search"
+msgstr "Strumenti per i contenuti direttamente, il resto tramite ricerca"
 
-#: build/admin.js:1
-msgid "Activity"
-msgstr "Attività"
+#: build/admin.js:3
+msgid "Three tools that search and run the others (for clients with tool limits)"
+msgstr "Tre strumenti che cercano ed eseguono gli altri (per client con limiti sugli strumenti)"
 
-#: build/admin.js:1
-msgid "The MCP server for this site. AI clients act as the person who connected them, within these rules."
-msgstr "Il server MCP per questo sito. I client AI agiscono come la persona che li ha connessi, entro queste regole."
+#: build/admin.js:3
+msgid "integration"
+msgstr "integrazione"
 
-#: build/admin.js:1
-msgid "AI access is on"
-msgstr "Accesso AI attivo"
+#. translators: 1: tools on, 2: tools in the module.
+#: build/admin.js:3
+msgid "%1$d of %2$d on"
+msgstr "%1$d di %2$d attivi"
 
-#: build/admin.js:1
-msgid "AI access is paused"
-msgstr "Accesso AI sospeso"
+#: build/admin.js:3
+msgid "Hide tools"
+msgstr "Nascondi strumenti"
 
-#: build/admin.js:1
-msgid "AI access resumed."
-msgstr "Accesso AI ripristinato."
+#: build/admin.js:3
+msgid "Show tools"
+msgstr "Mostra strumenti"
 
-#: build/admin.js:1
-msgid "AI access paused: every call is refused until you turn it back on."
-msgstr "Accesso AI sospeso: ogni chiamata viene rifiutata finché non lo riattivi."
+#: build/admin.js:3
+msgid "Reading files, the database and the debug log works now. Writing files, WP-CLI and other code tools also need define( 'CONCIERGE_DEVELOPER', true ); in wp-config.php, so nobody can switch them on from this screen alone."
+msgstr "Leggere file, database e log di debug funziona già. Scrivere file, WP-CLI e altri strumenti di codice richiedono anche define( 'CONCIERGE_DEVELOPER', true ); in wp-config.php, così nessuno può attivarli solo da questa schermata."
+
+#: build/admin.js:3
+msgid "read-only"
+msgstr "sola lettura"
+
+#: build/admin.js:3
+msgid "destructive"
+msgstr "distruttivo"
+
+#: build/admin.js:3
+msgid "Undone. The undo is in the log too, so it can be undone as well."
+msgstr "Annullato. Anche l'annullamento è nel registro, quindi può essere a sua volta annullato."
+
+#: build/admin.js:3
+msgid "Export CSV"
+msgstr "Esporta CSV"
+
+#: build/admin.js:3
+msgid "Result"
+msgstr "Risultato"
+
+#: build/admin.js:3
+msgid "Tool, e.g. content_update"
+msgstr "Strumento, es. content_update"
+
+#: build/admin.js:3
+msgid "Object"
+msgstr "Oggetto"
+
+#: build/admin.js:3
+msgid "Object, e.g. post:42"
+msgstr "Oggetto, es. post:42"
+
+#: build/admin.js:3
+msgid "Filter"
+msgstr "Filtra"
+
+#: build/admin.js:3
+msgid "AI clients can also undo their own changes with the change_revert tool: ask them to."
+msgstr "I client AI possono anche annullare le proprie modifiche con lo strumento change_revert: chiediglielo."
+
+#. translators: %d: number of calls.
+#: build/admin.js:3
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] "%d chiamata"
+msgstr[1] "%d chiamate"
+
+#: build/admin.js:3
+msgid "Nothing here yet"
+msgstr "Ancora niente qui"
+
+#: build/admin.js:3
+msgid "Every call an AI client makes shows up here, with what it changed and a button to undo it."
+msgstr "Ogni chiamata di un client AI compare qui, con cosa ha modificato e un pulsante per annullarla."
+
+#: build/admin.js:3
+msgid "Who"
+msgstr "Chi"
+
+#: build/admin.js:3
+msgid "When"
+msgstr "Quando"
+
+#: build/admin.js:3
+msgid "undone"
+msgstr "annullata"
+
+#: build/admin.js:3
+msgid "No changes"
+msgstr "Nessuna modifica"
+
+#: build/admin.js:3
+msgid "Less"
+msgstr "Meno"
+
+#: build/admin.js:3
+msgid "Undo"
+msgstr "Annulla"
+
+#: build/admin.js:3
+msgid "Undo this"
+msgstr "Annulla questa"
+
+#. translators: 1: duration, 2: channel, 3: IP address.
+#: build/admin.js:3
+msgid "%1$d ms · %2$s · IP %3$s"
+msgstr "%1$d ms · %2$s · IP %3$s"
+
+#: build/admin.js:3
+msgid "Changed since"
+msgstr "Modificato nel frattempo"
+
+#: build/admin.js:3
+msgid "Undo anyway, overwriting the later changes?"
+msgstr "Annullare comunque, sovrascrivendo le modifiche successive?"
+
+#: build/admin.js:3
+msgid "Undo anyway"
+msgstr "Annulla comunque"
+
+#: build/admin.js:3
+msgid "Site brief"
+msgstr "Brief del sito"
+
+#: build/admin.js:3
+msgid "People and limits"
+msgstr "Persone e limiti"
+
+#: build/admin.js:3
+msgid "Network"
+msgstr "Rete"
+
+#: build/admin.js:3
+msgid "Sign-in"
+msgstr "Accesso"
+
+#: build/admin.js:3
+msgid "Rules sections"
+msgstr "Sezioni delle regole"
+
+#: build/admin.js:3
+msgid "Tone, language, audience, house rules (“never publish without asking”, “British English”, “product names in bold”). Clients read it when they connect."
+msgstr "Tono, lingua, pubblico, regole della casa (“non pubblicare mai senza chiedere”, “dai del tu ai lettori”, “nomi dei prodotti in grassetto”). I client lo leggono quando si collegano."
+
+#: build/admin.js:3
+msgid "We write for small business owners, in a warm and plain tone…"
+msgstr "Scriviamo per i titolari di piccole imprese, con un tono caldo e semplice…"
+
+#: build/admin.js:3
+msgid "What clients receive"
+msgstr "Cosa ricevono i client"
+
+#: build/admin.js:3
+msgid "Your brief, plus the rules in force on this site. Updated when you save."
+msgstr "Il tuo brief, più le regole in vigore su questo sito. Si aggiorna quando salvi."
+
+#: build/admin.js:3
+msgid "What AI clients may change, and how."
+msgstr "Cosa possono modificare i client AI, e come."
+
+#: build/admin.js:3
+msgid "Drafts only"
+msgstr "Solo bozze"
+
+#: build/admin.js:3
+msgid "AI clients never publish, and edits to published content arrive as proposals you review and apply. Deleting is refused."
+msgstr "I client AI non pubblicano mai, e le modifiche ai contenuti pubblicati arrivano come proposte che controlli e applichi tu. L'eliminazione viene rifiutata."
+
+#: build/admin.js:3
+msgid "Ask before destructive actions"
+msgstr "Chiedi prima delle azioni distruttive"
+
+#: build/admin.js:3
+msgid "Clients that support it show a confirmation before deleting, emptying or overwriting. Claude and ChatGPT also ask on their side."
+msgstr "I client che lo supportano mostrano una conferma prima di eliminare, svuotare o sovrascrivere. Anche Claude e ChatGPT chiedono conferma da parte loro."
+
+#: build/admin.js:3
+msgid "Content types AI clients can work on"
+msgstr "Tipi di contenuto su cui possono lavorare i client AI"
+
+#: build/admin.js:3
+msgid "None ticked means all of them."
+msgstr "Se non ne selezioni nessuno, valgono tutti."
+
+#: build/admin.js:3
+msgid "A client never gets more than its person could do in WordPress."
+msgstr "Un client non ottiene mai più di quanto la sua persona potrebbe fare in WordPress."
+
+#: build/admin.js:3
+msgid "Roles that can connect AI clients"
+msgstr "Ruoli che possono connettere client AI"
+
+#: build/admin.js:3
+msgid "Calls per minute, per connection"
+msgstr "Chiamate al minuto, per connessione"
+
+#: build/admin.js:3
+msgid "0 means no limit."
+msgstr "0 significa nessun limite."
+
+#: build/admin.js:3
+msgid "Items in one bulk action"
+msgstr "Elementi in una singola azione in blocco"
+
+#: build/admin.js:3
+msgid "Where calls may come from."
+msgstr "Da dove possono arrivare le chiamate."
+
+#: build/admin.js:3
+msgid "Allowed IP addresses"
+msgstr "Indirizzi IP consentiti"
+
+#: build/admin.js:3
+msgid "One address or range (CIDR) per line. Empty means any address."
+msgstr "Un indirizzo o intervallo (CIDR) per riga. Vuoto significa qualsiasi indirizzo."
+
+#. translators: %s: a provider's name.
+#: build/admin.js:3
+msgid "Add %s"
+msgstr "Aggiungi %s"
+
+#: build/admin.js:3
+msgid "Claude.ai calls from Anthropic’s published ranges. ChatGPT does not publish fixed ranges, and local tools call from your own address: add those too, or they will be refused."
+msgstr "Claude.ai chiama dagli intervalli pubblicati da Anthropic. ChatGPT non pubblica intervalli fissi e gli strumenti locali chiamano dal tuo indirizzo: aggiungi anche quelli, o saranno rifiutati."
+
+#: build/admin.js:3
+msgid "Extra allowed origins"
+msgstr "Origin aggiuntivi consentiti"
+
+#: build/admin.js:3
+msgid "Browsers that call the endpoint send an Origin, and unknown ones are refused. Add the origin of a web-based client here (https://app.example.com)."
+msgstr "I browser che chiamano l'endpoint inviano un Origin, e quelli sconosciuti vengono rifiutati. Aggiungi qui l'origin di un client basato sul web (https://app.example.com)."
+
+#: build/admin.js:3
+msgid "Which apps may sign in, and for how long."
+msgstr "Quali app possono accedere, e per quanto tempo."
+
+#: build/admin.js:3
+msgid "Clients identified by URL (CIMD)"
+msgstr "Client identificati tramite URL (CIMD)"
+
+#: build/admin.js:3
+msgid "How Claude and ChatGPT introduce themselves today: the client is a web address that describes it."
+msgstr "Come si presentano oggi Claude e ChatGPT: il client è un indirizzo web che lo descrive."
+
+#: build/admin.js:3
+msgid "Clients that register themselves (DCR)"
+msgstr "Client che si registrano da soli (DCR)"
+
+#: build/admin.js:3
+msgid "The older way, still used by many tools. Limited to 20 new unknown clients an hour."
+msgstr "Il metodo più vecchio, ancora usato da molti strumenti. Limitato a 20 nuovi client sconosciuti all'ora."
+
+#: build/admin.js:3
+msgid "Only well-known clients"
+msgstr "Solo client noti"
+
+#: build/admin.js:3
+msgid "Claude, ChatGPT and local tools on this computer. Everything else is refused at sign-in."
+msgstr "Claude, ChatGPT e strumenti locali su questo computer. Tutto il resto viene rifiutato all'accesso."
+
+#: build/admin.js:3
+msgid "Access tokens last"
+msgstr "I token di accesso durano"
+
+#: build/admin.js:3
+msgid "15 minutes"
+msgstr "15 minuti"
+
+#: build/admin.js:3
+msgid "1 hour"
+msgstr "1 ora"
+
+#: build/admin.js:3
+msgid "4 hours"
+msgstr "4 ore"
+
+#: build/admin.js:3
+msgid "1 day"
+msgstr "1 giorno"
+
+#: build/admin.js:3
+msgid "A connection unused for this long signs out"
+msgstr "Una connessione non usata per questo periodo viene disconnessa"
+
+#: build/admin.js:3
+msgid "7 days"
+msgstr "7 giorni"
+
+#: build/admin.js:3
+msgid "Activity log"
+msgstr "Registro attività"
+
+#: build/admin.js:3
+msgid "Abilities and data"
+msgstr "Abilità e dati"
+
+#: build/admin.js:3
+msgid "Status"
+msgstr "Stato"
+
+#: build/admin.js:3
+msgid "Settings sections"
+msgstr "Sezioni delle impostazioni"
+
+#: build/admin.js:3
+msgid "Every call is logged, with what it changed and how to undo it."
+msgstr "Ogni chiamata viene registrata, con cosa ha modificato e come annullarla."
+
+#: build/admin.js:3
+msgid "Keep the log and undo history for"
+msgstr "Conserva il registro e la cronologia degli annullamenti per"
+
+#: build/admin.js:3
+msgid "180 days"
+msgstr "180 giorni"
+
+#: build/admin.js:3
+msgid "Forever"
+msgstr "Per sempre"
+
+#: build/admin.js:3
+msgid "Record what each call asked for"
+msgstr "Registra cosa ha chiesto ogni chiamata"
+
+#: build/admin.js:3
+msgid "Arguments are stored with passwords, keys and tokens removed. Long texts are shortened."
+msgstr "Gli argomenti vengono salvati senza password, chiavi e token. I testi lunghi vengono abbreviati."
+
+#: build/admin.js:3
+msgid "Publish Concierge’s tools as WordPress abilities"
+msgstr "Pubblica gli strumenti di Concierge come abilità di WordPress"
+
+#: build/admin.js:3
+msgid "Lets WordPress’s own AI features and the official MCP Adapter use them too (through /wp-json/wp-abilities/v1, with the same permissions)."
+msgstr "Permette di usarli anche alle funzioni AI di WordPress e all'MCP Adapter ufficiale (tramite /wp-json/wp-abilities/v1, con gli stessi permessi)."
+
+#: build/admin.js:3
+msgid "Delete everything on uninstall"
+msgstr "Elimina tutto alla disinstallazione"
+
+#: build/admin.js:3
+msgid "Settings, connections, the log and undo history. Off: deleting the plugin keeps them, in case you reinstall."
+msgstr "Impostazioni, connessioni, registro e cronologia degli annullamenti. Disattivo: eliminando il plugin vengono conservati, nel caso lo reinstalli."
+
+#: build/admin.js:3
+msgid "Switches in wp-config.php"
+msgstr "Interruttori in wp-config.php"
+
+#: build/admin.js:3
+msgid "The most powerful tools need a line in wp-config.php as well as the switch here, so that nobody who gets into this screen can turn them on alone."
+msgstr "Gli strumenti più potenti richiedono una riga in wp-config.php oltre all'interruttore qui, così nessuno che riesca ad accedere a questa schermata può attivarli da solo."
+
+#: build/admin.js:3
+msgid "Writing files, raw options, WP-CLI."
+msgstr "Scrittura di file, opzioni raw, WP-CLI."
+
+#: build/admin.js:3
+msgid "Running PHP code. Only on a development copy."
+msgstr "Esecuzione di codice PHP. Solo su una copia di sviluppo."
+
+#: build/admin.js:3
+msgid "set"
+msgstr "impostato"
+
+#: build/admin.js:3
+msgid "not set"
+msgstr "non impostato"
+
+#: build/admin.js:3
+msgid "Concierge version"
+msgstr "Versione di Concierge"

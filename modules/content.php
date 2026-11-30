@@ -286,7 +286,7 @@ return [
                 $author = get_userdata((int) $revision->post_author);
                 $items[] = [
                     'revision_id' => $revision->ID,
-                    'date' => mysql_to_rfc3339($revision->post_modified),
+                    'date' => Posts::date($revision->post_modified_gmt, $revision->post_modified),
                     'author' => $author ? $author->display_name : '',
                     'title' => $revision->post_title,
                     'autosave' => wp_is_post_autosave($revision) !== false,

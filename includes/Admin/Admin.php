@@ -12,14 +12,42 @@ use Concierge\Content\Proposals;
 
 final class Admin
 {
+    /**
+     * The dashboard, laid out like Chiaro, Agenda and Postino: each item is a WordPress page
+     * holding the same React app (`build/admin.js`, source in `src/`), told which view to show
+     * by `data-view`.
+     *
+     *   Concierge
+     *     Overview     AI access, connections, this week's calls, what happened last
+     *     Connect      the address to paste, client by client, and whether the site is ready
+     *     Connections  every app and token, by whom, with what
+     *     Tools        modules and tools on or off, how they are offered, a runner
+     *     Activity     the log, with undo, and the changes waiting for review
+     *     Rules        the site brief, content, people and limits, network, sign-in
+     *     Settings     the log, abilities, data, the wp-config switches
+     *
+     * @return array<string,array{0:string,1:string}> page slug => [view, label]
+     */
+    public static function views(): array
+    {
+        return [
+            'concierge' => ['overview', __('Overview', 'concierge')],
+            'concierge-connect' => ['connect', __('Connect', 'concierge')],
+            'concierge-connections' => ['connections', __('Connections', 'concierge')],
+            'concierge-tools' => ['tools', __('Tools', 'concierge')],
+            'concierge-activity' => ['activity', __('Activity', 'concierge')],
+            'concierge-rules' => ['rules', __('Rules', 'concierge')],
+            'concierge-settings' => ['settings', __('Settings', 'concierge')],
+        ];
+    }
+
     public static function boot(): void
     {
         add_action('admin_menu', [self::class, 'menu']);
-        add_action('admin_enqueue_scripts', [self::class, 'assets']);
         add_action('admin_notices', [self::class, 'proposal_notice']);
         add_action('admin_post_concierge_apply_proposal', [self::class, 'apply_proposal']);
         add_filter('plugin_action_links_' . plugin_basename(CONCIERGE_FILE), static function (array $links): array {
-            array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=concierge')) . '">' . esc_html__('Settings', 'concierge') . '</a>');
+            array_unshift($links, '<a href="' . esc_url(admin_url('admin.php?page=concierge-settings')) . '">' . esc_html__('Settings', 'concierge') . '</a>');
             return $links;
         });
     }
@@ -33,43 +61,58 @@ final class Admin
 
     public static function menu(): void
     {
-        add_menu_page(
-            'Concierge',
-            'Concierge',
-            'manage_options',
-            'concierge',
-            [self::class, 'render'],
-            self::icon(),
-            81
-        );
+        $hooks = [add_menu_page('Concierge', 'Concierge', 'manage_options', 'concierge', [self::class, 'render'], self::icon(), 81)];
+
+        // Changes an AI proposed in drafts-only mode, waiting for review: counted as WordPress counts pending updates.
+        $pending = current_user_can('manage_options') ? Proposals::pending_count() : 0;
+        foreach (self::views() as $slug => [$view, $label]) {
+            $menu = $label;
+            if ($view === 'activity' && $pending > 0) {
+                $menu .= sprintf(' <span class="awaiting-mod count-%1$d"><span class="pending-count">%1$d</span></span>', $pending);
+            }
+            $hooks[] = add_submenu_page('concierge', $label, $menu, 'manage_options', $slug, [self::class, 'render']);
+        }
+        foreach (array_filter($hooks) as $hook) {
+            add_action("load-$hook", [self::class, 'assets']);
+        }
     }
 
     public static function render(): void
     {
-        echo '<div class="wrap concierge-wrap"><div id="concierge-admin"><p>' . esc_html__('Loading…', 'concierge') . '</p></div></div>';
+        $page = sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which menu page is open; nothing is changed.
+        printf('<div class="wrap concierge-wrap"><div id="concierge-app" data-view="%s"></div></div>', esc_attr(self::views()[$page][0] ?? 'overview'));
     }
 
-    public static function assets(string $hook): void
+    public static function assets(): void
     {
-        if ($hook !== 'toplevel_page_concierge') {
-            return;
-        }
-        $asset_file = CONCIERGE_DIR . 'build/admin.asset.php';
-        if (!is_readable($asset_file)) {
-            return;
-        }
-        $asset = require $asset_file;
-        wp_enqueue_script('concierge-admin', CONCIERGE_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true);
-        wp_set_script_translations('concierge-admin', 'concierge', CONCIERGE_DIR . 'languages');
-        wp_add_inline_script('concierge-admin', 'window.conciergeAdmin = ' . wp_json_encode([
-            'restRoot' => esc_url_raw(rest_url()),
-            'nonce' => wp_create_nonce('wp_rest'),
-            'icon' => CONCIERGE_URL . 'assets/icon.svg',
-        ]) . ';', 'before');
-        wp_enqueue_style('wp-components');
-        if (is_readable(CONCIERGE_DIR . 'build/admin.css')) {
-            wp_enqueue_style('concierge-admin', CONCIERGE_URL . 'build/admin.css', ['wp-components'], $asset['version']);
-        }
+        add_action('admin_enqueue_scripts', static function (): void {
+            $asset_file = CONCIERGE_DIR . 'build/admin.asset.php';
+            if (!is_readable($asset_file)) {
+                return;
+            }
+            $asset = require $asset_file;
+            wp_enqueue_script('concierge-admin', CONCIERGE_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true);
+            wp_set_script_translations('concierge-admin', 'concierge', CONCIERGE_DIR . 'languages');
+            $pages = [];
+            foreach (self::views() as $slug => [$view]) {
+                $pages[$view] = admin_url("admin.php?page=$slug");
+            }
+            wp_add_inline_script('concierge-admin', 'window.conciergeAdmin = ' . wp_json_encode([
+                'site' => wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES),
+                'pages' => $pages,
+                'enabled' => (bool) \Concierge\Settings::get('enabled'),
+                'restRoot' => esc_url_raw(rest_url()),
+                'nonce' => wp_create_nonce('wp_rest'),
+                'icon' => CONCIERGE_URL . 'assets/icon.svg',
+            ]) . ';', 'before');
+            if (is_readable(CONCIERGE_DIR . 'build/admin.css')) {
+                wp_enqueue_style('concierge-admin', CONCIERGE_URL . 'build/admin.css', ['wp-components'], $asset['version']);
+            } else {
+                wp_enqueue_style('wp-components');
+            }
+        });
+
+        add_filter('admin_body_class', static fn (string $classes): string => "$classes concierge-screen");
     }
 
     /** On a proposal's edit screen: what it is, and how to apply it. */

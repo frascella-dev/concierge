@@ -21,6 +21,12 @@ use WP_Post;
 final class Posts
 {
     /**
+     * Types shown in REST that are not content: the media library, the editor's internals,
+     * menu items (the menu tools edit those) and page builders' own.
+     */
+    public const INTERNAL = ['attachment', 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation', 'wp_global_styles', 'wp_font_family', 'wp_font_face', 'nav_menu_item', 'elementor_library', 'e-landing-page', 'e-floating-buttons', 'elementor_snippet', 'elementor_font', 'elementor_icons'];
+
+    /**
      * Post types the tools work with: those shown in REST (what the editor itself uses),
      * without the media library and the editor's internals, narrowed by the settings.
      *
@@ -29,9 +35,8 @@ final class Posts
     public static function types(): array
     {
         $out = [];
-        $internal = ['attachment', 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation', 'wp_global_styles', 'wp_font_family', 'wp_font_face', 'elementor_library', 'e-landing-page', 'elementor_snippet', 'elementor_font', 'elementor_icons'];
         foreach (get_post_types(['show_in_rest' => true], 'objects') as $name => $type) {
-            if (in_array($name, $internal, true) || !Guard::post_type_allowed($name)) {
+            if (in_array($name, self::INTERNAL, true) || !Guard::post_type_allowed($name)) {
                 continue;
             }
             $out[$name] = $type;
@@ -409,11 +414,18 @@ final class Posts
         return true;
     }
 
-    private static function date(string $gmt, string $local): string
+    /**
+     * A post date as ISO 8601 in the site's time zone, with its offset. Drafts have no GMT
+     * date yet: their local one is read in the site's zone.
+     */
+    public static function date(string $gmt, string $local): string
     {
-        if ($gmt === '0000-00-00 00:00:00') {
-            return mysql_to_rfc3339($local);
+        if ($gmt === '' || $gmt === '0000-00-00 00:00:00') {
+            if ($local === '' || $local === '0000-00-00 00:00:00') {
+                return '';
+            }
+            return (new \DateTimeImmutable($local, wp_timezone()))->format('c');
         }
-        return gmdate('c', (int) strtotime($gmt . ' UTC'));
+        return (string) wp_date('c', (int) strtotime($gmt . ' UTC'));
     }
 }

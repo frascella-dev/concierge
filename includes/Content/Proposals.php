@@ -34,6 +34,16 @@ final class Proposals
         return $found ? (int) $found[0] : 0;
     }
 
+    /** How many proposals wait for review, for the menu badge and the overview. */
+    public static function pending_count(): int
+    {
+        global $wpdb;
+        return (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID WHERE m.meta_key = %s AND p.post_status IN ('draft', 'pending')",
+            self::META
+        ));
+    }
+
     /**
      * @param array<string,mixed> $input the edit the AI asked for
      * @return array<string,mixed>|WP_Error

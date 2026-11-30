@@ -16,6 +16,7 @@ use Concierge\Audit\Logger;
 use Concierge\Audit\Revert;
 use Concierge\Connection;
 use Concierge\Content\Proposals;
+use Concierge\Install\Installer;
 use Concierge\Mcp\Endpoint;
 use Concierge\Mcp\Instructions;
 use Concierge\OAuth\Grants;
@@ -45,6 +46,7 @@ final class RestAdmin
         $route = static fn (string $path, array $args) => register_rest_route(self::NS, '/admin' . $path, $args + $admin);
 
         $route('/state', ['methods' => 'GET', 'callback' => [self::class, 'state']]);
+        $route('/overview', ['methods' => 'GET', 'callback' => [self::class, 'overview']]);
         $route('/settings', ['methods' => 'POST', 'callback' => [self::class, 'save_settings']]);
         $route('/tools', ['methods' => 'GET', 'callback' => [self::class, 'tools']]);
         $route('/tools/run', ['methods' => 'POST', 'callback' => [self::class, 'run_tool']]);
@@ -69,7 +71,7 @@ final class RestAdmin
         }
         $types = [];
         foreach (get_post_types(['show_in_rest' => true], 'objects') as $name => $type) {
-            if (!in_array($name, ['attachment', 'wp_template', 'wp_template_part', 'wp_navigation', 'wp_global_styles', 'wp_font_family', 'wp_font_face'], true)) {
+            if ($name === 'wp_block' || !in_array($name, \Concierge\Content\Posts::INTERNAL, true)) {
                 $types[] = ['value' => $name, 'label' => $type->labels->name];
             }
         }
@@ -97,6 +99,51 @@ final class RestAdmin
                 'CONCIERGE_DEVELOPER' => defined('CONCIERGE_DEVELOPER') && CONCIERGE_DEVELOPER,
                 'CONCIERGE_ALLOW_PHP_EVAL' => defined('CONCIERGE_ALLOW_PHP_EVAL') && CONCIERGE_ALLOW_PHP_EVAL,
             ],
+        ];
+    }
+
+    /**
+     * The overview: AI access, connections, the last seven days of calls and changes, the
+     * latest calls and the proposals waiting for review.
+     *
+     * @return array<string,mixed>
+     */
+    public static function overview(): array
+    {
+        global $wpdb;
+        $log = Installer::table('log');
+        $changes = Installer::table('changes');
+        $since = gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS);
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- our own table names
+        $calls = (array) $wpdb->get_row($wpdb->prepare(
+            "SELECT COUNT(*) AS total, COALESCE(SUM(status = 'error'), 0) AS failed, COALESCE(SUM(status = 'denied'), 0) AS refused FROM {$log} WHERE created_at >= %s",
+            $since
+        ), ARRAY_A);
+        $changed = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$changes} WHERE created_at >= %s", $since));
+        // phpcs:enable
+
+        $grants = Grants::for_user(0);
+        $last_used = array_filter(array_map(static fn (array $g) => (string) ($g['last_used_at'] ?? ''), $grants));
+        $latest = new WP_REST_Request('GET', '/');
+        $latest->set_param('per_page', 6);
+
+        return [
+            'enabled' => (bool) Settings::get('enabled'),
+            'tools' => count(Registry::enabled()),
+            'connections' => [
+                'total' => count($grants),
+                'people' => count(array_unique(array_map(static fn (array $g) => (int) $g['user_id'], $grants))),
+                'last_used' => $last_used ? max($last_used) : null,
+            ],
+            'week' => [
+                'calls' => (int) ($calls['total'] ?? 0),
+                'failed' => (int) ($calls['failed'] ?? 0),
+                'refused' => (int) ($calls['refused'] ?? 0),
+                'changes' => $changed,
+            ],
+            'recent' => self::activity($latest)['items'],
+            'proposals' => Proposals::pending_count(),
+            'endpoint' => Endpoint::url(),
         ];
     }
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 — 2026-11-30
+
+- **The dashboard looks like the other frascella.dev plugins** (Chiaro, Agenda, Postino): one
+  WordPress menu item per section, the same header with the icon, the site and the tabs,
+  rounded cards, big numbers, the same tables, filters, badges and fields, in the icon's wine red.
+- **Overview**, a new first page: AI access on or paused, connections, calls and changes in the
+  last seven days, the latest calls, the address to paste and whether the site is ready.
+  **Pause AI access** sits there; while paused, every page says so and offers to resume.
+- **Rules** and **Settings** have sections on the side and one Save button, and ask before you
+  leave with unsaved changes. The site brief moved into Rules.
+- Disconnecting and undoing over later changes ask in a dialog, not a browser prompt. Changes
+  an AI proposed are counted next to **Activity** in the menu.
+- Content tools no longer list navigation menu items and Elementor's floating buttons as
+  content types (the menu tools edit menus).
+- Post and media dates are always in the site's time zone with their offset: a draft's date
+  had none, and its modified date was in UTC.
+- The Italian translation covers the new screens; the `.po` header named its language again.
+
 ## 1.0.1 — 2026-11-30
 
 - **The icon**: a service bell that has just rung, in a wine red, drawn like Agenda's, Chiaro's,

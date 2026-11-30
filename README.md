@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/frascella-dev/concierge/releases"><img alt="Release 1.0.1" src="https://img.shields.io/badge/release-1.0.1-a5164f"></a>
+  <a href="https://github.com/frascella-dev/concierge/releases"><img alt="Release 1.1.0" src="https://img.shields.io/badge/release-1.1.0-a5164f"></a>
   <img alt="WordPress 6.9+" src="https://img.shields.io/badge/WordPress-6.9%2B-a5164f">
   <img alt="PHP 8.1+" src="https://img.shields.io/badge/PHP-8.1%2B-a5164f">
   <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-a5164f">
@@ -110,20 +110,26 @@ Off by default, for administrators only, and never given to a connection without
 
 ## Admin
 
-**Concierge** in the WordPress menu:
+**Concierge** in the WordPress menu, one page per section with the same header, cards and
+tabs as the other frascella.dev plugins (Chiaro, Agenda, Postino):
 
+- **Overview**: whether AI access is on, connections, the last seven days of calls and
+  changes, the latest calls, the address to paste and whether the site is ready.
 - **Connect**: the address to paste, step-by-step for each client, and checks that the site
   can be reached (HTTPS, `/.well-known`, the Authorization header, firewalls, caches).
 - **Connections**: every client connected, by whom, with which permissions; disconnect one or all.
 - **Tools**: switch modules and single tools on or off, choose how they are offered, try any tool.
-- **Rules**: drafts only, protected content, allowed post types, roles, rate and bulk limits,
-  IP allowlist, sign-in options, token lifetimes.
 - **Activity**: every call, its arguments and changes, with undo per change or per call, CSV
   export, and the proposals waiting for review (diff, apply, discard).
-- **Site brief**: what clients are told about the site, and a preview of what they receive.
+- **Rules**: the site brief (what clients are told, with a preview of what they receive),
+  drafts only, protected content, allowed post types, roles, rate and bulk limits, IP
+  allowlist, sign-in options, token lifetimes. One Save, like Settings.
+- **Settings**: log retention, recorded arguments, abilities, data on uninstall, the
+  `wp-config.php` switches.
 
-The kill switch at the top pauses all AI access at once. Each person also finds their own
-connections, and personal tokens for scripts, on their profile page.
+**Pause AI access** on the Overview stops every call at once; while paused, every page says
+so and offers to resume. Each person also finds their own connections, and personal tokens
+for scripts, on their profile page.
 
 ## WP-CLI
 

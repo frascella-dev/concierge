@@ -150,7 +150,7 @@ final class Media
             'mime_type' => (string) get_post_mime_type($id),
             'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
             'caption' => $post ? $post->post_excerpt : '',
-            'date' => $post ? mysql_to_rfc3339($post->post_date) : '',
+            'date' => $post ? Posts::date($post->post_date_gmt, $post->post_date) : '',
         ];
         if (!empty($meta['width'])) {
             $out['width'] = (int) $meta['width'];

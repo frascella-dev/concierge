@@ -56,7 +56,7 @@ final class ChangeSet
             $wpdb->insert(Installer::table('changes'), [
                 'log_id' => $log_id,
                 'object_type' => $change['type'],
-                'object_id' => $change['id'],
+                'object_ref' => $change['id'],
                 'summary' => mb_substr($change['summary'], 0, 255),
                 'before_state' => self::encode($change['before']),
                 'after_state' => self::encode($change['after']),
@@ -92,12 +92,12 @@ final class ChangeSet
         }
         $table = Installer::table('changes');
         $in = implode(',', array_map('intval', $log_ids));
-        $rows = $wpdb->get_results("SELECT id, log_id, object_type, object_id, summary, created_at, reverted_at FROM {$table} WHERE log_id IN ({$in}) ORDER BY id", ARRAY_A); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $rows = $wpdb->get_results("SELECT id, log_id, object_type, object_ref, summary, created_at, reverted_at FROM {$table} WHERE log_id IN ({$in}) ORDER BY id", ARRAY_A); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $out = [];
         foreach ($rows ?: [] as $row) {
             $out[(int) $row['log_id']][] = [
                 'id' => (int) $row['id'],
-                'object' => $row['object_type'] . ':' . $row['object_id'],
+                'object' => $row['object_type'] . ':' . $row['object_ref'],
                 'summary' => $row['summary'],
                 'reverted' => $row['reverted_at'] !== null,
             ];

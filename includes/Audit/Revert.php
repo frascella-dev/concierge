@@ -28,7 +28,7 @@ final class Revert
             return new WP_Error('already_reverted', sprintf('Change #%d was already reverted.', $change_id), ['status' => 409]);
         }
         $type = (string) $change['object_type'];
-        $id = (string) $change['object_id'];
+        $id = (string) $change['object_ref'];
 
         $current = self::current($type, $id);
         if (!$force && $current !== null && $change['after'] !== null && !self::same($current, $change['after'])) {
@@ -47,7 +47,7 @@ final class Revert
             'comment' => self::comment((int) $id, $change['before']),
             'user' => self::user((int) $id, $change['before']),
             'attachment' => self::attachment((int) $id, $change['before']),
-            default => apply_filters('concierge_revert_' . $type, new WP_Error('not_revertable', sprintf('Changes to %s cannot be reverted automatically.', $type)), $id, $change['before'], $change),
+            default => Handlers::handles($type) ? Handlers::revert($type, $id, $change['before']) : apply_filters('concierge_revert_' . $type, new WP_Error('not_revertable', sprintf('Changes to %s cannot be reverted automatically.', $type)), $id, $change['before'], $change),
         };
         if (is_wp_error($result)) {
             return $result;
@@ -86,7 +86,7 @@ final class Revert
             'comment' => Snapshot::comment((int) $id),
             'user' => Snapshot::user((int) $id),
             'attachment' => get_post((int) $id) ? ['id' => (int) $id] : null,
-            default => apply_filters('concierge_snapshot_' . $type, null, $id),
+            default => Handlers::handles($type) ? Handlers::snapshot($type, $id) : apply_filters('concierge_snapshot_' . $type, null, $id),
         };
     }
 
@@ -184,6 +184,9 @@ final class Revert
             return true;
         }
         update_option($name, $before['value']);
+        if (in_array($name, ['permalink_structure', 'category_base', 'tag_base'], true)) {
+            flush_rewrite_rules(false);
+        }
         return true;
     }
 

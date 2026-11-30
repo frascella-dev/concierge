@@ -4,8 +4,9 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.2**. The MCP endpoint, OAuth sign-in for Claude and ChatGPT, content tools, the
-> audit log and undo work today. See the [roadmap](#roadmap).
+> Status: **0.3**. OAuth sign-in for Claude and ChatGPT and about 80 tools over the whole site
+> (content, blocks, media, menus, templates, settings, plugins and themes) work today, with the
+> audit log and undo. See the [roadmap](#roadmap).
 
 ## What it does
 
@@ -50,15 +51,25 @@ A WordPress sign-in and Concierge's consent screen follow: choose what the app m
 how long. Clients without OAuth use a personal token (your profile → AI connections) or an
 Application Password. Details and troubleshooting: [docs/connecting.md](docs/connecting.md).
 
-## Tools in 0.1
+## Tools
 
-| Module | Tools |
+| Module | What the AI can do |
 |---|---|
-| Site | `site_info`, `site_health`, `search`, `fetch`, `activity_list`, `change_revert` |
-| Content | `content_list`, `content_get`, `content_create`, `content_update`, `content_delete`, `content_restore`, `content_duplicate`, `content_revisions`, `content_revision_restore`, `content_bulk`, `content_meta_get`, `content_meta_update` |
+| Site | overview (`site_info`), health, search and fetch, activity log, undo (`change_revert`) |
+| Content | list, read (Markdown), create, update (patch, append), trash/restore, duplicate, revisions, bulk edits, custom fields |
+| Blocks | outline with paths, edit single blocks, block types, patterns |
+| Media | list, details and usage, upload from URL or base64, alt text, crop/resize/rotate, delete |
+| Categories and tags | list taxonomies and terms, create, rename, delete |
+| Comments | list (pending first), reply, moderate in bulk, delete |
+| Users | list, details, create (invite, never a password), update, delete with reassignment |
+| Appearance | menus, block navigation, templates, global styles, widgets, CSS, theme options |
+| Settings | general, reading, discussion, media settings; permalinks |
+| Plugins and themes | list, install, activate with health check and rollback, update, delete |
+| Maintenance | caches, cron, rewrite rules, transients, maintenance page |
 
-Resources (`concierge://site/overview`, `concierge://content/{id}`) and prompts (write a post,
-SEO audit, translate, editorial calendar, accessibility review) are included.
+The full reference, with every argument, is in [docs/tools.md](docs/tools.md). Resources
+(`concierge://site/overview`, `concierge://content/{id}`) and prompts (write a post, SEO audit,
+translate, editorial calendar, accessibility review) are included.
 
 ## WP-CLI
 
@@ -71,8 +82,6 @@ wp concierge pause | resume              # the kill switch
 
 ## Roadmap
 
-- **0.3** Media, taxonomies, comments, users, menus and templates, settings, plugins and themes
-  with safe activation, block-level editing, maintenance.
 - **0.4** Governance: admin app, policies, activity with one-click undo, site brief.
 - **0.5** WooCommerce, SEO (Yoast, Rank Math), Elementor, ACF, Polylang and WPML.
 - **0.6** Developer tools (files, database, debug log, WP-CLI), off by default.

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+The whole site, not just posts.
+
+- **Blocks**: `blocks_get` reads a page as an outline with paths; `blocks_edit` inserts,
+  replaces, removes, moves, re-attributes or find-and-replaces single blocks in one save
+  (heading level, list type and alignment keep the HTML in step). Block types and patterns.
+- **Media**: list (also images without alt text), details with where a file is used, upload
+  from a URL (fetched safely, size-limited, type-checked) or base64, alt text and captions,
+  image crop/resize/rotate/flip as a new copy or in place, delete.
+- **Categories and tags**, **comments** (visitor text marked untrusted; reply, moderate in
+  bulk), **users** (passwords never handled; roles limited to what the caller may give).
+- **Appearance**: classic menus as trees, block navigation, templates and template parts,
+  global styles, widgets, Additional CSS, theme options.
+- **Settings** from an allowlist (site address, admin email, open registration and default
+  role are never changed), permalinks.
+- **Plugins and themes**: install from WordPress.org, activate with a health check and
+  automatic rollback, deactivate, update with a health check, delete. Concierge never
+  removes itself; sites that forbid file changes are respected.
+- **Maintenance**: clear the object cache and the page caches of common caching plugins,
+  cron list and run, rewrite flush, expired transients, a maintenance page (503 for
+  visitors only).
+- Undo extended to media details, menus, templates, global styles, CSS, theme options,
+  settings, plugin activation and theme switches.
+- `wp concierge docs` generates the tool reference (docs/tools.md).
+- Fixed: change records stored text keys (option names, plugin files) as 0.
+- A module that fails to load no longer takes the others down.
+- Action Scheduler is no longer bundled.
+
 ## 0.2.0 — 2026-11-30
 
 Connect with a URL and a click.

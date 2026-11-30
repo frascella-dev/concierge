@@ -23,6 +23,9 @@ final class Plugin
         // The authorization server: consent, tokens, registration, revocation.
         OAuth\Server::boot();
 
+        // The maintenance page, when an AI (or a person) turns it on.
+        Site\Maintenance::boot();
+
         // Housekeeping: old log rows, expired tokens, forgotten clients.
         add_action('concierge_daily', [Audit\Logger::class, 'prune']);
         add_action('concierge_daily', [OAuth\Tokens::class, 'prune']);

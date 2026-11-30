@@ -111,7 +111,15 @@ final class Registry
             if (!is_readable($file)) {
                 continue;
             }
-            $defs = require $file;
+            try {
+                $defs = require $file;
+            } catch (\Throwable $e) {
+                // One broken module (a bad edit, a missing class) must not take the others down.
+                if (defined('WP_DEBUG') && WP_DEBUG) {
+                    error_log(sprintf('Concierge: module %s failed to load: %s', $id, $e->getMessage())); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+                }
+                continue;
+            }
             if (!is_array($defs)) {
                 continue;
             }

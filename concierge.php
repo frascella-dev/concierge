@@ -4,7 +4,7 @@
  * Plugin Name:       Concierge
  * Plugin URI:        https://github.com/frascella-dev/concierge
  * Description:       The MCP server for WordPress. Connect Claude and ChatGPT to your site with one URL and a consent screen: they manage content, media, SEO, WooCommerce and more, as a WordPress user, within the rules you set, with every change logged and reversible.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.9
  * Tested up to:      7.1
  * Requires PHP:      8.1
@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 defined('ABSPATH') || exit;
 
-define('CONCIERGE_VERSION', '0.2.0');
+define('CONCIERGE_VERSION', '0.3.0');
 define('CONCIERGE_FILE', __FILE__);
 define('CONCIERGE_DIR', plugin_dir_path(__FILE__));
 define('CONCIERGE_URL', plugin_dir_url(__FILE__));
@@ -40,12 +40,6 @@ spl_autoload_register(static function (string $class): void {
         require $file;
     }
 });
-
-// Action Scheduler runs the long jobs (bulk edits, batches of uploads). It negotiates its own
-// version when WooCommerce or another plugin ships one too.
-if (is_readable(CONCIERGE_DIR . 'lib/action-scheduler/action-scheduler.php')) {
-    require_once CONCIERGE_DIR . 'lib/action-scheduler/action-scheduler.php';
-}
 
 register_activation_hook(__FILE__, [Concierge\Install\Installer::class, 'activate']);
 register_deactivation_hook(__FILE__, [Concierge\Install\Installer::class, 'deactivate']);

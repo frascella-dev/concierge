@@ -1,4 +1,4 @@
-# Left out of the release zip: sources and tooling. The zip ships build/ and lib/.
+# Left out of the release zip: sources and tooling. The zip ships PHP, templates, languages, build/.
 .git
 .github
 .gitignore

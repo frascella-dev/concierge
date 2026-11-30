@@ -14,7 +14,7 @@ namespace Concierge\Install;
 
 final class Installer
 {
-    public const SCHEMA_VERSION = '3';
+    public const SCHEMA_VERSION = '4';
     private const SCHEMA_OPTION = 'concierge_schema';
 
     public static function activate(): void
@@ -55,6 +55,14 @@ final class Installer
         $tokens = self::table('tokens');
         $log = self::table('log');
         $changes = self::table('changes');
+
+        // 0.3: object_id became object_ref. wpdb treats any column named object_id as an
+        // integer, which turned text keys (option names, plugin files) into 0.
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $changes)) === $changes
+            && $wpdb->get_var("SHOW COLUMNS FROM {$changes} LIKE 'object_id'")) { // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $wpdb->query("ALTER TABLE {$changes} CHANGE object_id object_ref varchar(191) NOT NULL"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $wpdb->query("ALTER TABLE {$changes} DROP INDEX object"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        }
 
         // Registered or discovered OAuth clients (DCR, CIMD, or created by hand).
         dbDelta("CREATE TABLE {$clients} (
@@ -135,7 +143,7 @@ final class Installer
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             log_id bigint(20) unsigned NOT NULL DEFAULT 0,
             object_type varchar(40) NOT NULL,
-            object_id varchar(191) NOT NULL,
+            object_ref varchar(191) NOT NULL,
             summary varchar(255) NOT NULL DEFAULT '',
             before_state longtext NULL,
             after_state longtext NULL,
@@ -144,7 +152,7 @@ final class Installer
             reverted_by bigint(20) unsigned NOT NULL DEFAULT 0,
             PRIMARY KEY  (id),
             KEY log_id (log_id),
-            KEY object (object_type, object_id(100))
+            KEY object (object_type, object_ref(100))
         ) {$charset};");
 
         update_option(self::SCHEMA_OPTION, self::SCHEMA_VERSION, true);

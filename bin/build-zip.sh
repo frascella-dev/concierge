@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds dist/concierge-<version>.zip, the package WordPress installs: a `concierge/`
-# folder with the compiled admin app and Action Scheduler, without sources or tooling.
+# folder with the compiled admin app, without sources or tooling.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,13 +13,11 @@ main=$(cat concierge.php)
 has_app=$(node -e "process.stdout.write(require('./package.json').scripts?.build ? '1' : '0')" 2>/dev/null || echo 0)
 
 if [ "${SKIP_BUILD:-0}" != "1" ]; then
-    composer install --no-dev --no-interaction --no-progress --optimize-autoloader
     if [ "$has_app" = "1" ]; then
         npm ci --no-audit --no-fund
         npm run build
     fi
 fi
-[ -f lib/action-scheduler/action-scheduler.php ] || { echo "lib/action-scheduler missing: run composer install" >&2; exit 1; }
 if [ "$has_app" = "1" ]; then
     [ -f build/admin.js ] || { echo "build/admin.js missing: run npm run build" >&2; exit 1; }
 fi

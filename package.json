@@ -1,8 +1,14 @@
 {
   "name": "concierge",
   "private": true,
-  "description": "Concierge's end-to-end tests (and, from 0.4, its admin app).",
+  "description": "Concierge's admin app and end-to-end tests. `npm run build` writes build/, which is what WordPress loads.",
   "scripts": {
+    "build": "wp-scripts build src/admin.js --output-path=build",
+    "start": "wp-scripts start src/admin.js --output-path=build",
+    "lint:js": "wp-scripts lint-js src",
     "test:e2e": "node tests/e2e/mcp-http.mjs && node tests/e2e/oauth.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
   }
 }

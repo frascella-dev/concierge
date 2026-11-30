@@ -1,0 +1,363 @@
+// Concierge admin: WordPress components, a calm layout, nothing that fights wp-admin.
+
+.concierge-wrap {
+	margin-right: 20px;
+}
+
+.concierge {
+	--concierge-border: #e0e0e0;
+	--concierge-muted: #757575;
+	--concierge-accent: var(--wp-admin-theme-color, #3858e9);
+	max-width: 1180px;
+	color: #1e1e1e;
+
+	h1 {
+		font-size: 23px;
+		font-weight: 400;
+		margin: 0 0 4px;
+		padding: 0;
+	}
+
+	code,
+	pre,
+	.concierge__mono textarea {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 12px;
+	}
+
+	pre {
+		background: #f6f7f7;
+		border: 1px solid var(--concierge-border);
+		border-radius: 2px;
+		padding: 12px;
+		overflow: auto;
+		max-height: 420px;
+		white-space: pre-wrap;
+		word-break: break-word;
+		margin: 12px 0 0;
+	}
+
+	.components-card {
+		margin-bottom: 0;
+	}
+
+	.components-card__header {
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	fieldset legend {
+		font-weight: 500;
+		margin-bottom: 4px;
+	}
+
+	fieldset .components-checkbox-control {
+		margin-top: 8px;
+	}
+}
+
+.concierge__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+	margin: 16px 0 20px;
+}
+
+.concierge__muted {
+	color: var(--concierge-muted);
+	margin: 0;
+	font-size: 13px;
+}
+
+.concierge__switch {
+	padding: 10px 14px;
+	border-radius: 4px;
+	border: 1px solid var(--concierge-border);
+	background: #fff;
+	white-space: nowrap;
+
+	&.is-off {
+		border-color: #cc1818;
+		background: #fcf0f1;
+	}
+}
+
+.concierge__notice {
+	margin: 0 0 16px;
+}
+
+.concierge__tabs .components-tab-panel__tabs {
+	border-bottom: 1px solid var(--concierge-border);
+	margin-bottom: 20px;
+	flex-wrap: wrap;
+}
+
+.concierge__panel > .components-card + .components-card,
+.concierge__proposals {
+	margin-bottom: 20px;
+}
+
+.concierge__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	align-items: start;
+
+	@media (max-width: 960px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.concierge__span {
+	grid-column: 1 / -1;
+}
+
+.concierge__stack > * + * {
+	margin-top: 20px;
+}
+
+.concierge__endpoint {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.concierge__code {
+	flex: 1;
+	padding: 8px 12px;
+	background: #f6f7f7;
+	border: 1px solid var(--concierge-border);
+	border-radius: 2px;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+
+.concierge__checks {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		display: grid;
+		grid-template-columns: 20px 1fr;
+		gap: 4px 10px;
+		padding: 10px 0;
+		border-top: 1px solid var(--concierge-border);
+
+		&:first-child {
+			border-top: 0;
+		}
+	}
+
+	.is-good .concierge__check-icon { color: #008a20; }
+	.is-recommended .concierge__check-icon { color: #b26200; }
+	.is-critical .concierge__check-icon { color: #cc1818; }
+}
+
+.concierge__check-icon {
+	font-weight: 600;
+}
+
+.concierge__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	width: 100%;
+}
+
+.concierge__filters > .components-base-control {
+	min-width: 160px;
+}
+
+.concierge__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.concierge__table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		text-align: left;
+		padding: 10px 8px;
+		border-bottom: 1px solid var(--concierge-border);
+		vertical-align: top;
+	}
+
+	th {
+		font-weight: 500;
+		color: var(--concierge-muted);
+		font-size: 12px;
+	}
+
+	tr.is-open td {
+		border-bottom: 0;
+	}
+}
+
+.concierge__details td {
+	background: #fafafa;
+}
+
+.concierge__actions {
+	white-space: nowrap;
+	text-align: right !important;
+
+	.components-button + .components-button {
+		margin-left: 6px;
+	}
+}
+
+.concierge__clip {
+	max-width: 320px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.concierge__tag {
+	display: inline-block;
+	padding: 1px 8px;
+	margin: 0 4px 4px 0;
+	border-radius: 10px;
+	background: #f0f0f0;
+	font-size: 11px;
+	line-height: 18px;
+	white-space: nowrap;
+
+	&.is-read { background: #e7f5ea; color: #00661a; }
+	&.is-danger,
+	&.is-error { background: #fcf0f1; color: #a00; }
+	&.is-ok { background: #e7f5ea; color: #00661a; }
+	&.is-denied { background: #fcf9e8; color: #8a5a00; }
+}
+
+.concierge__scopes {
+	max-width: 360px;
+}
+
+.concierge__module-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.concierge__tools {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		padding: 10px 0;
+		border-top: 1px solid var(--concierge-border);
+
+		&:first-child {
+			border-top: 0;
+			padding-top: 0;
+		}
+	}
+}
+
+.concierge__tool-meta {
+	margin: 4px 0 0 48px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	align-items: baseline;
+}
+
+.concierge__result {
+	margin-top: 16px;
+}
+
+.concierge__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	> li + li {
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--concierge-border);
+	}
+}
+
+.concierge__row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+
+	.concierge__buttons {
+		margin-top: 0;
+	}
+}
+
+.concierge__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin: 0;
+		padding: 2px 2px 2px 10px;
+		border: 1px solid var(--concierge-border);
+		border-radius: 14px;
+		background: #fff;
+	}
+}
+
+.concierge__diff {
+	margin-top: 12px;
+	max-height: 480px;
+	overflow: auto;
+	border: 1px solid var(--concierge-border);
+
+	table.diff {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+		font-size: 12px;
+	}
+
+	td {
+		padding: 4px 8px;
+		vertical-align: top;
+		word-wrap: break-word;
+	}
+
+	.diff-deletedline { background: #fcf0f1; }
+	.diff-addedline { background: #e7f5ea; }
+	del { background: #f5c6cb; text-decoration: none; }
+	ins { background: #b7e4c0; text-decoration: none; }
+}
+
+.concierge__preview {
+	max-height: 560px;
+}
+
+.concierge__pager {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.concierge__hint {
+	margin: 16px 0 0;
+}

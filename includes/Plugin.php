@@ -30,12 +30,13 @@ final class Plugin
         add_action('concierge_daily', [Audit\Logger::class, 'prune']);
         add_action('concierge_daily', [OAuth\Tokens::class, 'prune']);
 
+        // The admin app's API, and the checks behind Connect and Site Health (REST, so always).
+        Admin\RestAdmin::boot();
+        Admin\Diagnostics::boot();
         if (is_admin()) {
-            // "AI connections" on the profile screen.
+            // The Concierge screen, and "AI connections" on the profile screen.
+            Admin\Admin::boot();
             Admin\Profile::boot();
-            if (class_exists(Admin\Admin::class)) {
-                Admin\Admin::boot();
-            }
         }
         if (class_exists(Updater\GitHub::class)) {
             Updater\GitHub::boot();

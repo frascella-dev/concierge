@@ -100,7 +100,7 @@ final class Settings
             $as_array = is_array($value) ? $value : [];
             $out[$key] = match (true) {
                 is_bool($default) => is_bool($value) ? $value : (filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default),
-                is_int($default) => is_numeric($value) ? max(0, (int) $value) : $default,
+                is_int($default) => is_numeric($value) ? self::clamp($key, (int) $value) : $default,
                 $key === 'modules' => self::sanitize_modules($as_array, $default),
                 is_array($default) => self::sanitize_list($key, $as_array),
                 $key === 'exposure' => in_array($value, ['direct', 'gateway', 'hybrid'], true) ? $value : $default,
@@ -109,6 +109,20 @@ final class Settings
             };
         }
         return $out;
+    }
+
+    /** Numbers within the range that makes sense for each one. */
+    private static function clamp(string $key, int $value): int
+    {
+        [$min, $max] = match ($key) {
+            'access_ttl' => [300, DAY_IN_SECONDS],
+            'refresh_ttl' => [HOUR_IN_SECONDS, 5 * YEAR_IN_SECONDS],
+            'bulk_limit' => [1, 500],
+            'rate_limit' => [0, 10000], // 0: no limit
+            'log_retention' => [0, 3650],
+            default => [0, PHP_INT_MAX],
+        };
+        return max($min, min($max, $value));
     }
 
     /**

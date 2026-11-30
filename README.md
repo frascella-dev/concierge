@@ -4,9 +4,10 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.3**. OAuth sign-in for Claude and ChatGPT and about 80 tools over the whole site
-> (content, blocks, media, menus, templates, settings, plugins and themes) work today, with the
-> audit log and undo. See the [roadmap](#roadmap).
+> Status: **0.4**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site
+> (content, blocks, media, menus, templates, settings, plugins and themes), and an admin screen
+> for the rules, the activity log with one-click undo, and proposals to review. See the
+> [roadmap](#roadmap).
 
 ## What it does
 
@@ -71,6 +72,23 @@ The full reference, with every argument, is in [docs/tools.md](docs/tools.md). R
 (`concierge://site/overview`, `concierge://content/{id}`) and prompts (write a post, SEO audit,
 translate, editorial calendar, accessibility review) are included.
 
+## Admin
+
+**Concierge** in the WordPress menu:
+
+- **Connect**: the address to paste, step-by-step for each client, and checks that the site
+  can be reached (HTTPS, `/.well-known`, the Authorization header, firewalls, caches).
+- **Connections**: every client connected, by whom, with which permissions; disconnect one or all.
+- **Tools**: switch modules and single tools on or off, choose how they are offered, try any tool.
+- **Rules**: drafts only, protected content, allowed post types, roles, rate and bulk limits,
+  IP allowlist, sign-in options, token lifetimes.
+- **Activity**: every call, its arguments and changes, with undo per change or per call, CSV
+  export, and the proposals waiting for review (diff, apply, discard).
+- **Site brief**: what clients are told about the site, and a preview of what they receive.
+
+The kill switch at the top pauses all AI access at once. Each person also finds their own
+connections, and personal tokens for scripts, on their profile page.
+
 ## WP-CLI
 
 ```sh
@@ -82,7 +100,6 @@ wp concierge pause | resume              # the kill switch
 
 ## Roadmap
 
-- **0.4** Governance: admin app, policies, activity with one-click undo, site brief.
 - **0.5** WooCommerce, SEO (Yoast, Rank Math), Elementor, ACF, Polylang and WPML.
 - **0.6** Developer tools (files, database, debug log, WP-CLI), off by default.
 - **1.0** Hardening, documentation, translations.

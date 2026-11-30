@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 — 2026-11-30
+
+Rules, review and undo, from an admin screen.
+
+- **Admin app** (Concierge in the menu): Connect, Connections, Tools, Rules, Activity, Site
+  brief and Settings, built with WordPress components.
+- **Connect** shows the endpoint, how to add it to Claude, ChatGPT, Claude Code and other
+  clients, and checks the site the way a client would (HTTPS, discovery documents, REST
+  API, Authorization header, the endpoint, caches). The same checks run in Site Health.
+- **Tools**: modules and single tools on or off, exposure mode, and a runner that calls any
+  tool as you, through the same rules and log.
+- **Rules**: drafts only, ask before destructive actions, protected content picker, post
+  types, roles, rate and bulk limits, IP allowlist with Anthropic's ranges one click away,
+  extra origins, CIMD/DCR, well-known clients only, token lifetimes.
+- **Activity**: filters, arguments and changes per call, undo per change or per call (with
+  a warning when the object changed since), CSV export. Proposals made in drafts-only mode
+  are listed with a diff and can be applied or discarded.
+- **Site brief** with a preview of the instructions clients receive.
+- Numeric settings are kept within sensible ranges (token lifetimes, limits, retention).
+
 ## 0.3.0 — 2026-11-30
 
 The whole site, not just posts.

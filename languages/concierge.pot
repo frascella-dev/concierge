@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T11:54:20+00:00\n"
+"POT-Creation-Date: 2026-11-30T12:10:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: concierge\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "Emanuele Frascella"
 msgstr ""
 
-#: includes/Abilities/Executor.php:88
+#: includes/Abilities/Executor.php:93
 msgid "Sign in first."
 msgstr ""
 
@@ -405,11 +405,11 @@ msgstr ""
 msgid "No such tool."
 msgstr ""
 
-#: includes/Admin/RestAdmin.php:285
+#: includes/Admin/RestAdmin.php:287
 msgid "Published"
 msgstr ""
 
-#: includes/Admin/RestAdmin.php:285
+#: includes/Admin/RestAdmin.php:287
 msgid "Proposed"
 msgstr ""
 
@@ -421,11 +421,15 @@ msgstr ""
 msgid "The WordPress site, its content and settings, as tools."
 msgstr ""
 
-#: includes/OAuth/Clients.php:245
+#: includes/OAuth/Clients.php:311
+msgid "an address that cannot be checked"
+msgstr ""
+
+#: includes/OAuth/Clients.php:318
 msgid "an app on this computer"
 msgstr ""
 
-#: includes/OAuth/Clients.php:261
+#: includes/OAuth/Clients.php:335
 msgid "An unnamed app"
 msgstr ""
 
@@ -450,6 +454,7 @@ msgstr ""
 
 #: includes/OAuth/Server.php:50
 #: includes/OAuth/Server.php:58
+#: includes/OAuth/Server.php:167
 msgid "This app cannot connect"
 msgstr ""
 
@@ -471,6 +476,10 @@ msgstr ""
 
 #: includes/OAuth/Server.php:111
 msgid "Go back to your AI app and start connecting again."
+msgstr ""
+
+#: includes/OAuth/Server.php:167
+msgid "The address it wants to send you back to is not valid."
 msgstr ""
 
 #: includes/Policy/Confirm.php:48
@@ -531,6 +540,12 @@ msgstr ""
 #: includes/Policy/Guard.php:55
 #, php-format
 msgid "AI may not edit content of type \"%s\" on this site."
+msgstr ""
+
+#. translators: %s: post title
+#: includes/Policy/Guard.php:75
+#, php-format
+msgid "This site only lets AI work on drafts: \"%s\" is published, so it cannot be changed this way."
 msgstr ""
 
 #. translators: 1: calls per minute, 2: seconds
@@ -725,27 +740,31 @@ msgstr ""
 msgid "Allow it to"
 msgstr ""
 
-#: templates/consent.php:77
-msgid "sensitive"
+#: templates/consent.php:67
+msgid "Permissions marked sensitive are off until you tick them."
 msgstr ""
 
 #: templates/consent.php:78
+msgid "sensitive"
+msgstr ""
+
+#: templates/consent.php:79
 msgid "Your account cannot do this, so the app cannot either."
 msgstr ""
 
-#: templates/consent.php:84
+#: templates/consent.php:85
 msgid "Keep this connection for"
 msgstr ""
 
-#: templates/consent.php:93
+#: templates/consent.php:94
 msgid "Cancel"
 msgstr ""
 
-#: templates/consent.php:94
+#: templates/consent.php:95
 msgid "Allow"
 msgstr ""
 
-#: templates/consent.php:97
+#: templates/consent.php:98
 msgid "Every action is logged and can be undone. Disconnect any time from your profile, under AI connections."
 msgstr ""
 

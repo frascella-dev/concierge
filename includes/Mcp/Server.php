@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Concierge\Mcp;
 
 use Concierge\Connection;
+use Concierge\Settings;
 
 final class Server
 {
@@ -204,6 +205,10 @@ final class Server
     private function dispatch(string $method, array $params, Negotiated $negotiated): array
     {
         $connection = $this->connection->with_client($negotiated->client_capabilities, $negotiated->version);
+        // The kill switch: while AI access is paused, only the handshake and ping answer.
+        if (!Settings::get('enabled') && !in_array($method, ['initialize', 'server/discover', 'ping'], true)) {
+            throw new RpcError(-32000, 'AI access to this site is paused by its owner. Try again later.', ['reason' => 'concierge_paused'], $negotiated->modern ? 503 : 200);
+        }
         return match ($method) {
             'initialize' => $negotiated->modern
                 ? throw new RpcError(RpcError::METHOD_NOT_FOUND, 'initialize is not part of ' . $negotiated->version, null, 404)

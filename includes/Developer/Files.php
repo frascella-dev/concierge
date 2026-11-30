@@ -83,7 +83,7 @@ final class Files
         if (in_array($name, ['wp-config.php', '.htpasswd', 'auth.json', '.npmrc', '.pgpass', '.my.cnf', 'debug.log', 'error_log', '.user.ini', 'php.ini'], true)) {
             return true;
         }
-        if (preg_match('/^\.env(\..*)?$|^id_(rsa|dsa|ecdsa|ed25519)|\.(pem|key|crt|p12|pfx|sql|sqlite|sqlite3|db|bak|old|orig|swp|log|zip|tar|tgz|gz|bz2|7z|rar|wpress|jpa|daf)$/', $name)) {
+        if (preg_match('/^wp-config|^local-config\.php|^(db|database|secrets?|credentials?)[._-].*\.(php|json|ini|ya?ml)$|[~#]$|\.(save|swo|dist\.php)$|^\.env(\..*)?$|^id_(rsa|dsa|ecdsa|ed25519)|\.(pem|key|crt|p12|pfx|sql|sqlite|sqlite3|db|bak|old|orig|swp|log|zip|tar|tgz|gz|bz2|7z|rar|wpress|jpa|daf)$/', $name)) {
             return true;
         }
         foreach (explode('/', strtolower(str_replace('\\', '/', $path))) as $segment) {
@@ -93,6 +93,16 @@ final class Files
         }
         /** Whether a file is off-limits to the developer tools. */
         return (bool) apply_filters('concierge_secret_file', false, $path);
+    }
+
+    /** Hidden from listings and searches: secret by its own name or by what a link points to. */
+    public static function hidden(string $path): bool
+    {
+        if (self::is_secret($path)) {
+            return true;
+        }
+        $real = realpath($path);
+        return $real !== false && ($real !== $path && (self::is_secret($real) || !self::inside($real, self::read_roots())));
     }
 
     private static function inside(string $real, array $roots): bool

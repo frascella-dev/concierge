@@ -228,4 +228,32 @@ final class ProtocolTest extends TestCase
         [$prompt] = $this->rpc(['jsonrpc' => '2.0', 'id' => 4, 'method' => 'prompts/get', 'params' => ['name' => 'write-post', 'arguments' => ['topic' => 'Gardens']]], ['mcp-protocol-version' => '2025-11-25']);
         $this->assertStringContainsString('Gardens', $prompt['result']['messages'][0]['content']['text']);
     }
+
+    public function test_kill_switch_stops_everything_but_the_handshake(): void
+    {
+        $post = self::factory()->post->create(['post_status' => 'private', 'post_title' => 'Secret plans']);
+        \Concierge\Settings::update(['enabled' => false]);
+        $legacy = ['mcp-protocol-version' => '2025-06-18'];
+        foreach ([
+            ['method' => 'tools/list'],
+            ['method' => 'resources/list'],
+            ['method' => 'resources/read', 'params' => ['uri' => 'concierge://content/' . $post]],
+            ['method' => 'prompts/list'],
+        ] as $call) {
+            [$response] = $this->rpc(['jsonrpc' => '2.0', 'id' => 1] + $call, $legacy);
+            $this->assertSame(-32000, $response['error']['code'] ?? null, $call['method']);
+        }
+        [$ping] = $this->rpc(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'ping'], $legacy);
+        $this->assertArrayHasKey('result', $ping);
+        [$discover, $status] = $this->rpc(['jsonrpc' => '2.0', 'id' => 3, 'method' => 'tools/list', 'params' => ['_meta' => $this->modern_meta()]], $this->modern_headers('tools/list'));
+        $this->assertSame(503, $status);
+    }
+
+    public function test_resource_reads_follow_the_content_rules(): void
+    {
+        $page = self::factory()->post->create(['post_type' => 'page', 'post_title' => 'A page']);
+        \Concierge\Settings::update(['post_types' => ['post']]);
+        [$response] = $this->rpc(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'resources/read', 'params' => ['uri' => 'concierge://content/' . $page]], ['mcp-protocol-version' => '2025-06-18']);
+        $this->assertArrayHasKey('error', $response);
+    }
 }

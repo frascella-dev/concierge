@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.0.0 — 2026-11-30
+
+The first stable release: everything from the 0.x series, reviewed for security, translated,
+documented, and updating itself from GitHub.
+
+- **Updates from GitHub Releases** through WordPress's own update screens (stable releases
+  only, cached 12 hours, no site data sent), with the "View details" window.
+- **Italian translation** of every screen (admin app, consent, profile, Site Health).
+  `bin/make-i18n.sh` regenerates the files. Tool descriptions stay in English for the AI.
+- **Documentation**: the tool reference (132 tools) is generated and checked by a test
+  (`bin/docs`), a permissions section in docs/connecting.md, a checklist for testing with
+  real Claude and ChatGPT accounts (docs/manual-testing.md), SECURITY.md.
+- **CI** runs the end-to-end HTTP and OAuth tests against a real WordPress, and the
+  integration tests against the real plugins.
+
+Security review fixes:
+
+- Redirect URIs are parsed strictly: forms that PHP and browsers read differently
+  (backslashes, credentials, whitespace) are refused at registration, authorization and
+  redirect, so a client cannot pose as Claude or ChatGPT. Only https addresses of known
+  vendors are marked verified; custom schemes never are.
+- WP-CLI runs only allowlisted commands (diagnostics, lists, housekeeping); global
+  parameters and aliases before the command are refused.
+- The kill switch now stops every MCP request except the handshake, and token issuance.
+- Undo (`change_revert`) requires the permission for what it undoes, lets AI connections
+  undo only their person's changes (administrators: anyone's), and respects protected
+  content and drafts-only mode.
+- Drafts-only and protected content apply to every tool that changes content: custom
+  fields, revision restore, bulk actions, restore from trash, featured images, media,
+  SEO fields, languages. Comment replies wait for approval in drafts-only mode.
+- Database queries refuse credential columns, encoding functions and lookups of secret
+  names, and mask secret values whatever the column is called; system schemas are refused
+  even when quoted.
+- New unknown clients (metadata fetch or registration) are limited per address and per day.
+- A replaced refresh token coming back ends the connection; redirect_uri is required at the
+  token endpoint when the client has several.
+- Unexpected errors reach the client as a plain message (details in the activity log);
+  CSV exports neutralise spreadsheet formulas; order search without the customers
+  permission matches order numbers only; raw option locks are case-insensitive; more
+  secret file names are hidden, and symlinks to them too.
+- The consent screen leaves sensitive permissions unticked by default.
+
 ## 0.6.0 — 2026-11-30
 
 Developer tools, as a separate module: off by default, administrators only, the `developer`

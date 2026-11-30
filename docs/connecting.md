@@ -54,6 +54,23 @@ the sign-in by themselves. In `mcp.json`:
 { "mcpServers": { "wordpress": { "url": "https://example.com/wp-json/concierge/v1/mcp" } } }
 ```
 
+## Permissions
+
+At sign-in you choose what the client may do. The presets:
+
+| Preset | Permissions |
+|---|---|
+| Read only | `content:read` (and `woocommerce:read` with WooCommerce) |
+| Writer | read and write content, upload media, moderate comments |
+| Manager | Writer plus site settings, appearance and maintenance, the shop (without customer data) |
+| Administrator | everything your account can do, except the developer tools |
+
+Single permissions: `content:read`, `content:write`, `media:write`, `comments:moderate`,
+`users:manage`, `site:manage`, `extensions:manage`, `woocommerce:read`, `woocommerce:write`,
+`woocommerce:customers` (names, addresses, emails), `abilities:run` (other plugins'
+abilities), `developer`. A client never gets more than your WordPress role allows, and the
+site's rules (drafts only, protected content, enabled tools) apply on top.
+
 ## Clients without OAuth: personal tokens
 
 On your profile, under **AI connections → New personal token**, pick a name, the permissions

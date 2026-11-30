@@ -13,6 +13,7 @@ use Concierge\Abilities\Schema;
 use Concierge\Audit\ChangeSet;
 use Concierge\Audit\Handlers;
 use Concierge\Content\Media;
+use Concierge\Policy\Guard;
 
 $find = static function (int $id, string $cap = 'edit_post'): WP_Post|WP_Error {
     $post = get_post($id);
@@ -21,6 +22,9 @@ $find = static function (int $id, string $cap = 'edit_post'): WP_Post|WP_Error {
     }
     if (!current_user_can($cap, $id)) {
         return new WP_Error('forbidden', 'Your account cannot change this file.', ['status' => 403]);
+    }
+    if (Guard::is_protected($id)) {
+        return new WP_Error('concierge_protected', 'This file is protected: the site owner does not allow AI to change it.', ['status' => 403]);
     }
     return $post;
 };
@@ -106,6 +110,12 @@ return [
             if ($parent > 0 && !current_user_can('edit_post', $parent)) {
                 return new WP_Error('forbidden', 'Your account cannot edit the item to attach it to.', ['status' => 403]);
             }
+            if ($parent > 0 && $in['set_featured']) {
+                $writable = Guard::check_write(get_post($parent));
+                if (is_wp_error($writable)) {
+                    return $writable;
+                }
+            }
             $fields = array_intersect_key($in, array_flip(['title', 'alt', 'caption', 'description', 'filename']));
             if (!empty($in['url'])) {
                 $id = Media::sideload((string) $in['url'], $parent, $fields);
@@ -178,6 +188,9 @@ return [
             if (is_wp_error($post)) {
                 return $post;
             }
+            if (Guard::draft_only()) {
+                return new WP_Error('concierge_draft_only', 'This site does not let AI delete.', ['status' => 403]);
+            }
             $title = $post->post_title;
             if (!wp_delete_attachment($post->ID, true)) {
                 return new WP_Error('delete_failed', 'WordPress could not delete it.');
@@ -219,6 +232,9 @@ return [
             }
             if (!wp_attachment_is_image($post->ID)) {
                 return new WP_Error('invalid_image', 'That file is not an image.', ['status' => 400]);
+            }
+            if ($in['save_as'] === 'replace' && Guard::draft_only()) {
+                return new WP_Error('concierge_draft_only', 'This site only lets AI work on drafts: save the edited image as a new file (save_as: new).', ['status' => 403]);
             }
             require_once ABSPATH . 'wp-admin/includes/image.php';
             $file = get_attached_file($post->ID);

@@ -27,8 +27,10 @@ $admin = static fn (): bool => current_user_can('manage_options') && (!is_multis
 /** Options an AI never changes, even here: they lock people out, grant roles or change Concierge's own rules. */
 $locked_options = static function (string $name): bool {
     global $wpdb;
+    $name = strtolower(trim($name));
     return str_starts_with($name, 'concierge')
-        || in_array($name, ['siteurl', 'home', 'admin_email', 'new_admin_email', 'users_can_register', 'default_role', 'active_plugins', 'template', 'stylesheet', $wpdb->prefix . 'user_roles'], true);
+        || in_array($name, ['siteurl', 'home', 'admin_email', 'new_admin_email', 'users_can_register', 'default_role', 'active_plugins', 'template', 'stylesheet', strtolower($wpdb->prefix) . 'user_roles', 'auth_key', 'auth_salt', 'secure_auth_key', 'logged_in_key', 'nonce_key', 'recovery_keys'], true)
+            || str_ends_with($name, 'user_roles');
 };
 
 $option_out = static function (string $name, mixed $value): mixed {
@@ -66,7 +68,7 @@ return [
                         continue;
                     }
                     $path = $dir . '/' . $name;
-                    if (Files::is_secret($path) || count($items) >= 1000) {
+                    if (Files::hidden($path) || count($items) >= 1000) {
                         continue;
                     }
                     $is_dir = is_dir($path);
@@ -160,7 +162,7 @@ return [
                 static fn (SplFileInfo $f) => !($f->isDir() && (in_array($f->getFilename(), ['.git', '.svn'], true) || (!$inside_skipped && in_array($f->getFilename(), ['node_modules', 'vendor'], true))))
             ));
             foreach ($files as $file) {
-                if (!$file->isFile() || !in_array(strtolower($file->getExtension()), $extensions, true) || $file->getSize() > 2 * 1024 * 1024 || Files::is_secret($file->getPathname())) {
+                if (!$file->isFile() || !in_array(strtolower($file->getExtension()), $extensions, true) || $file->getSize() > 2 * 1024 * 1024 || Files::hidden($file->getPathname())) {
                     continue;
                 }
                 if (++$scanned > 20000) {
@@ -367,7 +369,7 @@ return [
 
     'wpcli-run' => [
         'label' => 'Run a WP-CLI command',
-        'description' => 'Runs one WP-CLI command as you (e.g. "cron event list", "post list --post_type=page --format=json", "rewrite structure /%postname%/"), with a 60-second limit. Commands that run code, touch the database directly, wp-config, credentials or Concierge are refused. Changes made here are not in the undo history. Needs CONCIERGE_DEVELOPER and WP-CLI on the server.',
+        'description' => 'Runs one WP-CLI command as you, with a 60-second limit, from an allowlist of diagnostics, lists and housekeeping: ' . implode(', ', Cli::allowed()) . '. Parameters go after the command (e.g. "post list --post_type=page --format=json"). Changes made here are not in the undo history. Needs CONCIERGE_DEVELOPER and WP-CLI on the server.',
         'scope' => 'developer',
         'destructive' => true,
         'open_world' => true,

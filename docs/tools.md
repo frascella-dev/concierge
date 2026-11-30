@@ -506,7 +506,7 @@ Comments, newest first, filtered by status (pending, approved, spam, trash) or i
 
 ### `comment_reply` — Reply to a comment
 
-Posts a reply, as the connected user, under a comment. It is published right away.
+Posts a reply, as the connected user, under a comment. It is published right away (held for approval when the site only lets AI work on drafts).
 
 *Scope:* `comments:moderate` · *writes*
 
@@ -1151,7 +1151,7 @@ Sets or adjusts stock for many products or variations at once, by id or SKU. qua
 
 ### `wc_orders_list` — List orders
 
-Orders, newest first, with status, total and items count. Filter by status, customer id, dates or search (order number, customer, email). Customer names and emails appear only with the woocommerce:customers permission.
+Orders, newest first, with status, total and items count. Filter by status, customer id, dates or search (order number; customer name or email with the woocommerce:customers permission). Customer names and emails appear only with the woocommerce:customers permission.
 
 *Scope:* `woocommerce:read` · *read-only*
 
@@ -1702,7 +1702,7 @@ Sets (or deletes) any option, with the value as JSON (arrays and objects are sto
 
 ### `wpcli_run` — Run a WP-CLI command
 
-Runs one WP-CLI command as you (e.g. "cron event list", "post list --post_type=page --format=json", "rewrite structure /%postname%/"), with a 60-second limit. Commands that run code, touch the database directly, wp-config, credentials or Concierge are refused. Changes made here are not in the undo history. Needs CONCIERGE_DEVELOPER and WP-CLI on the server.
+Runs one WP-CLI command as you, with a 60-second limit, from an allowlist of diagnostics, lists and housekeeping: cache flush, cache type, cron event list, cron event run, cron schedule list, cron test, transient list, transient get, transient delete, rewrite flush, rewrite list, post list, post get, post meta list, post-type list, taxonomy list, term list, term get, comment list, comment count, menu list, menu item list, menu location list, sidebar list, widget list, plugin list, plugin status, plugin get, plugin is-active, plugin verify-checksums, plugin path, theme list, theme status, theme get, theme is-active, theme path, core version, core verify-checksums, core check-update, language core list, language plugin list, language theme list, language core update, language plugin update, language theme update, media regenerate, media image-size, db size, db tables, site list, maintenance-mode status, action-scheduler run, action-scheduler action list, elementor flush-css, yoast index. Parameters go after the command (e.g. "post list --post_type=page --format=json"). Changes made here are not in the undo history. Needs CONCIERGE_DEVELOPER and WP-CLI on the server.
 
 *Scope:* `developer` · *destructive*
 

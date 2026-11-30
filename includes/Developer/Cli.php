@@ -1,9 +1,9 @@
 <?php
 
 /**
- * WP-CLI for the developer tools: a command run as the connected user, without a shell
- * (arguments go straight to the process), with a time limit and a list of commands that are
- * never run (code execution, the database, wp-config, Concierge itself).
+ * WP-CLI for the developer tools: one command from an allowlist (diagnostics, lists,
+ * housekeeping), run as the connected user without a shell (arguments go straight to the
+ * process), with a time limit.
  */
 
 declare(strict_types=1);
@@ -17,16 +17,31 @@ final class Cli
     public const TIMEOUT = 60;
     private const MAX_OUTPUT = 100 * 1024;
 
-    /** Command prefixes that are refused: they run code, change credentials or bypass the rules. */
-    private const DENIED = [
-        'eval', 'eval-file', 'shell', 'db', 'config', 'package', 'cli', 'server', 'concierge',
-        'core download', 'core install', 'core multisite-install', 'core multisite-convert', 'core update-db',
-        'site empty', 'site delete', 'user application-password', 'user session', 'user reset-password',
-        'plugin install', 'plugin delete', 'plugin uninstall', 'theme install', 'theme delete',
+    /**
+     * The commands that may run: diagnostics, lists and housekeeping. Everything else is
+     * refused (eval, shell, db, config, option and user changes, search-replace, installs…):
+     * those either run code or bypass the rules the dedicated tools enforce.
+     */
+    private const ALLOWED = [
+        'cache flush', 'cache type',
+        'cron event list', 'cron event run', 'cron schedule list', 'cron test',
+        'transient list', 'transient get', 'transient delete',
+        'rewrite flush', 'rewrite list',
+        'post list', 'post get', 'post meta list', 'post-type list', 'taxonomy list', 'term list', 'term get',
+        'comment list', 'comment count', 'menu list', 'menu item list', 'menu location list', 'sidebar list', 'widget list',
+        'plugin list', 'plugin status', 'plugin get', 'plugin is-active', 'plugin verify-checksums', 'plugin path',
+        'theme list', 'theme status', 'theme get', 'theme is-active', 'theme path',
+        'core version', 'core verify-checksums', 'core check-update',
+        'language core list', 'language plugin list', 'language theme list', 'language core update', 'language plugin update', 'language theme update',
+        'media regenerate', 'media image-size',
+        'db size', 'db tables',
+        'site list', 'maintenance-mode status',
+        'action-scheduler run', 'action-scheduler action list',
+        'elementor flush-css', 'yoast index',
     ];
 
-    /** Global parameters that are refused: they load code or reach other servers. */
-    private const DENIED_FLAGS = ['--exec', '--require', '--path', '--ssh', '--http', '--user', '--skip-plugins', '--skip-themes', '--context'];
+    /** Parameters that are refused anywhere: they load code or reach other servers. */
+    private const DENIED_FLAGS = ['--exec', '--require', '--path', '--ssh', '--http', '--user', '--skip-plugins', '--skip-themes', '--context', '--url'];
 
     /** The wp-cli binary, as a command array prefix, or null when it cannot run here. */
     public static function binary(): ?array
@@ -80,11 +95,32 @@ final class Cli
         return $args;
     }
 
+    /** @return list<string> */
+    public static function allowed(): array
+    {
+        /** WP-CLI commands the developer tools may run ("command subcommand"). */
+        return (array) apply_filters('concierge_wpcli_allowed', self::ALLOWED);
+    }
+
     /** @param list<string> $args */
     public static function refusal(array $args): ?string
     {
         if ($args === []) {
             return 'No command.';
+        }
+        // The command comes first: no global parameters or @aliases before it.
+        if (str_starts_with($args[0], '-') || str_starts_with($args[0], '@')) {
+            return 'Start with the command (e.g. "cron event list"); parameters go after it.';
+        }
+        foreach ($args as $arg) {
+            if (str_starts_with($arg, '@')) {
+                return 'Aliases (@name) are not allowed.';
+            }
+            foreach (self::DENIED_FLAGS as $flag) {
+                if ($arg === $flag || str_starts_with($arg, $flag . '=')) {
+                    return sprintf('The %s parameter is not allowed.', $flag);
+                }
+            }
         }
         $words = [];
         foreach ($args as $arg) {
@@ -94,22 +130,12 @@ final class Cli
             $words[] = strtolower($arg);
         }
         $line = implode(' ', $words);
-        foreach (self::DENIED as $denied) {
-            if ($line === $denied || str_starts_with($line, $denied . ' ')) {
-                return sprintf('"wp %s" is not run by Concierge (it can run code, reach the database directly, change credentials or Concierge itself).', $denied);
+        foreach (self::allowed() as $allowed) {
+            if ($line === $allowed || str_starts_with($line, $allowed . ' ')) {
+                return null;
             }
         }
-        foreach ($args as $arg) {
-            foreach (self::DENIED_FLAGS as $flag) {
-                if ($arg === $flag || str_starts_with($arg, $flag . '=')) {
-                    return sprintf('The %s parameter is not allowed.', $flag);
-                }
-            }
-        }
-        if ($words !== [] && in_array($words[0], ['plugin', 'theme'], true) && preg_grep('/^concierge(\/|$)/i', $args)) {
-            return 'Concierge does not let AI change Concierge itself.';
-        }
-        return null;
+        return sprintf('"wp %s" is not one of the commands Concierge runs. Allowed: %s.', $line, implode(', ', self::allowed()));
     }
 
     /** @return array<string,mixed>|WP_Error */
@@ -125,10 +151,7 @@ final class Cli
             return new WP_Error('command_refused', $refusal, ['status' => 403]);
         }
         $user = wp_get_current_user();
-        $cmd = array_merge($binary, $args, ['--path=' . rtrim(ABSPATH, '/'), '--user=' . $user->ID, '--no-color']);
-        if (is_multisite()) {
-            $cmd[] = '--url=' . home_url('/');
-        }
+        $cmd = array_merge($binary, $args, ['--path=' . rtrim(ABSPATH, '/'), '--user=' . $user->ID, '--no-color', '--url=' . home_url('/')]);
         $process = proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, ABSPATH, ['PATH' => (string) getenv('PATH'), 'HOME' => (string) (getenv('HOME') ?: sys_get_temp_dir()), 'WP_CLI_CACHE_DIR' => get_temp_dir() . 'wp-cli-cache']);
         if (!is_resource($process)) {
             return new WP_Error('wpcli_failed', 'WP-CLI could not be started.');

@@ -71,7 +71,7 @@ return [
 
     'comment-reply' => [
         'label' => 'Reply to a comment',
-        'description' => 'Posts a reply, as the connected user, under a comment. It is published right away.',
+        'description' => 'Posts a reply, as the connected user, under a comment. It is published right away (held for approval when the site only lets AI work on drafts).',
         'scope' => 'comments:moderate',
         'capability' => 'moderate_comments',
         'input' => [
@@ -84,6 +84,11 @@ return [
             if (!$parent) {
                 return new WP_Error('not_found', 'No comment with that id.', ['status' => 404]);
             }
+            if (!current_user_can('edit_comment', (int) $parent->comment_ID) || !current_user_can('read_post', (int) $parent->comment_post_ID)) {
+                return new WP_Error('forbidden', 'Your account cannot reply to this comment.', ['status' => 403]);
+            }
+            // In drafts-only mode the AI publishes nothing: the reply waits for a person.
+            $held = \Concierge\Policy\Guard::draft_only();
             $user = wp_get_current_user();
             $id = wp_insert_comment(wp_slash([
                 'comment_post_ID' => (int) $parent->comment_post_ID,
@@ -93,13 +98,13 @@ return [
                 'comment_author' => $user->display_name,
                 'comment_author_email' => $user->user_email,
                 'comment_author_url' => $user->user_url,
-                'comment_approved' => 1,
+                'comment_approved' => $held ? 0 : 1,
             ]));
             if (!$id) {
                 return new WP_Error('reply_failed', 'WordPress could not save the reply.');
             }
             // Answering a pending comment approves it, as replying from the admin does.
-            if (wp_get_comment_status($parent) === 'unapproved') {
+            if (!$held && wp_get_comment_status($parent) === 'unapproved') {
                 wp_set_comment_status($parent, 'approve');
             }
             ChangeSet::record('comment', $id, null, Snapshot::comment($id), 'Replied to comment ' . $parent->comment_ID);

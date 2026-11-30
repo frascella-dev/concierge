@@ -547,7 +547,7 @@ return [
 
     'wc-orders-list' => [
         'label' => 'List orders',
-        'description' => 'Orders, newest first, with status, total and items count. Filter by status, customer id, dates or search (order number, customer, email). Customer names and emails appear only with the woocommerce:customers permission.',
+        'description' => 'Orders, newest first, with status, total and items count. Filter by status, customer id, dates or search (order number; customer name or email with the woocommerce:customers permission). Customer names and emails appear only with the woocommerce:customers permission.',
         'readonly' => true,
         'scope' => 'woocommerce:read',
         'capability' => 'edit_shop_orders',
@@ -570,7 +570,13 @@ return [
                 $args['date_created'] = (!empty($in['after']) ? $in['after'] : '1970-01-01') . '...' . (!empty($in['before']) ? $in['before'] . ' 23:59:59' : gmdate('Y-m-d 23:59:59'));
             }
             if (!empty($in['search'])) {
-                $ids = function_exists('wc_order_search') ? wc_order_search((string) $in['search']) : [];
+                if (Woo::can_see_customers()) {
+                    $ids = function_exists('wc_order_search') ? wc_order_search((string) $in['search']) : [];
+                } else {
+                    // Without the customers permission, searching names or emails would reveal
+                    // who bought: only order numbers are searched.
+                    $ids = ctype_digit(ltrim((string) $in['search'], '#')) ? [(int) ltrim((string) $in['search'], '#')] : [];
+                }
                 $args['post__in'] = $ids ?: [0];
             }
             $result = wc_get_orders($args);

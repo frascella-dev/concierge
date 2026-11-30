@@ -61,6 +61,13 @@ final class OAuthTest extends TestCase
         $this->assertFalse(Clients::acceptable_redirect('javascript:alert(1)'));
         $this->assertFalse(Clients::acceptable_redirect('https://example.com/cb#x'));
 
+        // Forms PHP and browsers read differently: never accepted.
+        foreach (['https://evil.example\\@claude.ai/cb', 'http://evil.example\\@localhost/cb', 'https://evil.example@claude.ai/cb', 'https://claude.ai /cb', "https://claude.ai/cb\n", 'foo://claude.ai@evil/cb'] as $bad) {
+            $this->assertFalse(Clients::acceptable_redirect($bad), $bad);
+        }
+        $this->assertFalse(Clients::identity(['type' => 'dcr', 'name' => 'Claude', 'redirect_uris' => ['foo://claude.ai/cb'], 'client_id' => 'x', 'metadata' => []])['verified'], 'a custom scheme is never verified');
+        $this->assertWPError(Clients::register(['client_name' => 'Claude', 'redirect_uris' => ['https://evil.example\\@claude.ai/cb']]));
+
         $client = ['redirect_uris' => ['http://localhost:1234/callback']];
         $this->assertTrue(Clients::redirect_matches($client, 'http://localhost:9999/callback'), 'loopback: any port');
         $this->assertFalse(Clients::redirect_matches($client, 'http://localhost:9999/other'));

@@ -13,10 +13,73 @@ declare(strict_types=1);
 
 namespace Concierge\Audit;
 
+use Concierge\Connection;
+use Concierge\Policy\Guard;
 use WP_Error;
 
 final class Revert
 {
+    /** The permission an AI connection needs to undo changes to each kind of object. */
+    private const SCOPES = [
+        'post' => 'content:write', 'term' => 'content:write', 'meta' => 'content:write', 'elementor' => 'content:write',
+        'acf' => 'content:write', 'seo_yoast_term' => 'content:write',
+        'attachment' => 'media:write', 'media' => 'media:write',
+        'comment' => 'comments:moderate',
+        'user' => 'users:manage',
+        'option' => 'site:manage', 'menu' => 'site:manage', 'template' => 'site:manage', 'global_styles' => 'site:manage',
+        'custom_css' => 'site:manage', 'seo_redirect' => 'site:manage',
+        'plugin' => 'extensions:manage', 'theme' => 'extensions:manage',
+        'wc_post' => 'woocommerce:write', 'wc_order' => 'woocommerce:write',
+        'file' => 'developer',
+    ];
+
+    /**
+     * What an AI connection may undo: changes of kinds its scopes cover, its own person's
+     * changes (administrators: anyone's), and never onto protected content or, in
+     * drafts-only mode, published content. People (admin screen, WP-CLI) are not limited.
+     *
+     * @param array<string,mixed> $change
+     */
+    private static function agent_refusal(array $change, string $type, string $id): ?WP_Error
+    {
+        $connection = Connection::current();
+        if ($connection === null || in_array($connection->channel, ['cli', 'admin'], true)) {
+            return null;
+        }
+        $scope = self::SCOPES[$type] ?? 'site:manage';
+        if ($type === 'acf' && !preg_match('/^(\d+|term_\d+|user_\d+)$/', $id)) {
+            $scope = 'site:manage';
+        }
+        if (!$connection->allows($scope)) {
+            return new WP_Error('insufficient_scope', sprintf('Undoing changes to %s needs the %s permission, which this connection does not have.', $type, $scope), ['status' => 403]);
+        }
+        if (!current_user_can('manage_options')) {
+            global $wpdb;
+            $log = \Concierge\Install\Installer::table('log');
+            $owner = (int) $wpdb->get_var($wpdb->prepare("SELECT user_id FROM {$log} WHERE id = %d", (int) $change['log_id'])); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            if ($owner !== $connection->user_id) {
+                return new WP_Error('forbidden', 'You can only undo your own changes; an administrator can undo anyone\'s.', ['status' => 403]);
+            }
+        }
+        $post_id = match ($type) {
+            'post', 'elementor', 'wc_post' => (int) $id,
+            'acf' => ctype_digit($id) ? (int) $id : 0,
+            'meta' => Handlers::parse_meta_ref($id)[0] === 'post' ? Handlers::parse_meta_ref($id)[1] : 0,
+            default => 0,
+        };
+        $post = $post_id > 0 ? get_post($post_id) : null;
+        if ($post) {
+            $writable = Guard::writable($post);
+            if (is_wp_error($writable)) {
+                return $writable;
+            }
+            if (Guard::draft_only() && $post->post_status === 'publish') {
+                return new WP_Error('concierge_draft_only', 'This site only lets AI change drafts: undoing this would change published content. Ask a person to undo it from Concierge → Activity.', ['status' => 403]);
+            }
+        }
+        return null;
+    }
+
     /** @return array<string,mixed>|WP_Error */
     public static function change(int $change_id, bool $force = false): array|WP_Error
     {
@@ -29,6 +92,10 @@ final class Revert
         }
         $type = (string) $change['object_type'];
         $id = (string) $change['object_ref'];
+        $refused = self::agent_refusal($change, $type, $id);
+        if ($refused !== null) {
+            return $refused;
+        }
 
         $current = self::current($type, $id);
         if (!$force && $current !== null && $change['after'] !== null && !self::same($current, $change['after'])) {

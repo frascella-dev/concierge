@@ -120,6 +120,11 @@ final class DeveloperTest extends TestCase
             'WITH x AS (SELECT 1) UPDATE wp_posts SET post_title = 1',
             'SELECT * FROM wp_posts FOR UPDATE',
             'SET @a = 1',
+            'SELECT user_pass AS h FROM wp_users',
+            'SELECT `mysql`.`user`.* FROM `mysql`.`user`',
+            "SELECT option_value AS v FROM wp_options WHERE option_name LIKE '%key%'",
+            "SELECT HEX(option_value) FROM wp_options WHERE option_id = 1",
+            "SELECT meta_value FROM wp_usermeta WHERE meta_key = 'session_tokens'",
         ];
         foreach ($refused as $sql) {
             $this->assertNotNull(Database::refusal($sql), $sql);
@@ -135,9 +140,16 @@ final class DeveloperTest extends TestCase
     public function test_query_runs_read_only_and_masks_secrets(): void
     {
         global $wpdb;
-        $result = $this->ok('db_query', ['sql' => "SELECT user_login, user_pass FROM {$wpdb->users} ORDER BY ID LIMIT 1"]);
-        $this->assertSame('[redacted]', $result['rows'][0]['user_pass']);
+        $result = $this->ok('db_query', ['sql' => "SELECT user_login FROM {$wpdb->users} ORDER BY ID LIMIT 1"]);
+        $this->assertNotEmpty($result['rows'][0]['user_login']);
+        $this->assertSame('query_refused', $this->error_code('db_query', ['sql' => "SELECT user_login, user_pass FROM {$wpdb->users}"]));
         $this->assertSame('[redacted]', Database::redact_row(['option_name' => 'stripe_secret_key', 'option_value' => 'sk_live'])['option_value']);
+        update_option('payments_secret_key', 'sk_live_abcdefgh123');
+        update_option('shop_settings', ['api_token' => 'tok_9876543210xyz']);
+        $secrets = Database::secret_values();
+        $this->assertSame('[redacted]', Database::redact_values(['v' => 'sk_live_abcdefgh123'], $secrets)['v'], 'aliased column');
+        $this->assertSame('[redacted]', Database::redact_values(['v' => 'abcdefgh12'], $secrets)['v'], 'a piece of a secret');
+        $this->assertSame('Hello world', Database::redact_values(['v' => 'Hello world'], $secrets)['v']);
         $this->assertSame('query_refused', $this->error_code('db_query', ['sql' => "UPDATE {$wpdb->options} SET option_value = 'x'"]));
         $schema = $this->ok('db_schema', ['table' => $wpdb->options]);
         $this->assertContains('option_name', array_column($schema['columns'], 'name'));
@@ -154,6 +166,8 @@ final class DeveloperTest extends TestCase
         $this->unlock();
         $this->assertSame('forbidden_option', $this->error_code('options_raw_update', ['name' => 'concierge_settings', 'value' => []]));
         $this->assertSame('forbidden_option', $this->error_code('options_raw_update', ['name' => 'siteurl', 'value' => 'https://x']));
+        $this->assertSame('forbidden_option', $this->error_code('options_raw_update', ['name' => 'Concierge_Settings', 'value' => []]));
+        $this->assertSame('forbidden_option', $this->error_code('options_raw_update', ['name' => 'Default_Role', 'value' => 'administrator']));
         $outcome = $this->call('options_raw_update', ['name' => 'my_plugin_setting', 'value' => ['on' => true]]);
         $this->assertSame(['on' => true], get_option('my_plugin_setting'));
         $this->ok('change_revert', ['log_id' => $outcome->log_id]);
@@ -163,10 +177,11 @@ final class DeveloperTest extends TestCase
     public function test_wpcli_refusals(): void
     {
         $this->assertSame(['post', 'list', '--format=json', 'a b'], Cli::split('wp post list --format=json "a b"'));
-        foreach (['eval "echo 1;"', 'db query "DROP TABLE x"', 'config get DB_PASSWORD', 'plugin deactivate concierge', 'concierge token admin', 'option get x --exec="system(1)"', 'user application-password create 1 x', 'post list --require=/tmp/x.php'] as $command) {
+        foreach (['eval "echo 1;"', 'db query "DROP TABLE x"', 'config get DB_PASSWORD', 'plugin deactivate concierge', 'concierge token admin', 'option get x', 'user application-password create 1 x', 'post list --require=/tmp/x.php', '--debug eval "system(1);"', '--quiet shell', '@prod eval 1', 'post list @prod', 'option update siteurl x', 'search-replace a b', 'user create x x@x.org --role=administrator', 'cron event list --exec=x'] as $command) {
             $this->assertNotNull(Cli::refusal(Cli::split($command)), $command);
         }
         $this->assertNull(Cli::refusal(Cli::split('cron event list --format=json')));
+        $this->assertNull(Cli::refusal(Cli::split('wp post list --post_type=page')));
     }
 
     public function test_php_eval_when_fully_unlocked(): void

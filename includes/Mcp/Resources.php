@@ -92,8 +92,12 @@ final class Resources
             return ['contents' => [['uri' => $uri, 'mimeType' => 'text/markdown', 'text' => (string) Settings::get('brief')]]];
         }
         if (preg_match('#^concierge://content/(\d+)$#', $uri, $m)) {
+            // The same limits as the content tools: module on, content type allowed.
+            if (!Settings::module_enabled('content')) {
+                throw $not_found();
+            }
             $post = Posts::find((int) $m[1], 'read_post');
-            if (is_wp_error($post)) {
+            if (is_wp_error($post) || !\Concierge\Policy\Guard::post_type_allowed($post->post_type)) {
                 throw $not_found();
             }
             $text = '# ' . html_entity_decode(get_the_title($post), ENT_QUOTES, 'UTF-8') . "\n\n" . Format::output($post->post_content, 'markdown');

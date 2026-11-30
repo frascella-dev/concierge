@@ -163,6 +163,9 @@ final class Server
     /** @param array<string,string> $query */
     private static function redirect(string $uri, array $query): never
     {
+        if (!Clients::acceptable_redirect($uri)) {
+            self::page_error(__('This app cannot connect', 'concierge'), __('The address it wants to send you back to is not valid.', 'concierge'));
+        }
         $query = array_filter($query, static fn ($v) => $v !== '');
         $separator = str_contains($uri, '?') ? '&' : '?';
         $location = $uri . $separator . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
@@ -190,6 +193,9 @@ final class Server
         if (!Clients::authenticate($client, $secret)) {
             return self::oauth_error('invalid_client', 'Client authentication failed.', 401);
         }
+        if (!Settings::get('enabled')) {
+            return self::oauth_error('temporarily_unavailable', 'AI access to this site is paused by its owner.', 503);
+        }
         return match ((string) $request->get_param('grant_type')) {
             'authorization_code' => self::exchange_code($request, $client),
             'refresh_token' => self::refresh($request, $client),
@@ -214,6 +220,10 @@ final class Server
             return self::oauth_error('invalid_grant', 'The authorization code is invalid or expired.');
         }
         $redirect = (string) $request->get_param('redirect_uri');
+        // Required, as at authorization, unless the client has a single address (then implied).
+        if ($redirect === '' && count((array) $client['redirect_uris']) !== 1) {
+            return self::oauth_error('invalid_request', 'redirect_uri is required.');
+        }
         if ($redirect !== '' && $redirect !== ($row['data']['redirect_uri'] ?? '')) {
             return self::oauth_error('invalid_grant', 'redirect_uri does not match the authorization request.');
         }
@@ -244,8 +254,16 @@ final class Server
     {
         $token = (string) $request->get_param('refresh_token');
         $row = $token !== '' ? Tokens::find($token, 'refresh') : null;
-        if (!$row || $row['revoked_at'] !== null || ($row['data']['client_id'] ?? '') !== $client['client_id']) {
+        if (!$row || ($row['data']['client_id'] ?? '') !== $client['client_id']) {
             return self::oauth_error('invalid_grant', 'The refresh token is invalid.');
+        }
+        if ($row['revoked_at'] !== null) {
+            // A replaced refresh token coming back means two parties hold this connection's
+            // tokens (one of them stole them): end it.
+            if (Grants::active($row['grant_id'])) {
+                Grants::revoke($row['grant_id']);
+            }
+            return self::oauth_error('invalid_grant', 'The refresh token is no longer valid; the connection was ended for safety. Connect again.');
         }
         if ($row['expires_at'] !== null && strtotime($row['expires_at'] . ' UTC') <= time()) {
             return self::oauth_error('invalid_grant', 'The refresh token expired. Connect again.');
@@ -327,6 +345,10 @@ final class Server
             return self::oauth_error('slow_down', 'Too many registrations from this address. Try again later.', 429);
         }
 
+        $allowed = Clients::new_client_allowed();
+        if (is_wp_error($allowed)) {
+            return self::oauth_error('slow_down', $allowed->get_error_message(), 429);
+        }
         $meta = $request->get_json_params();
         if (!is_array($meta) || $meta === []) {
             $meta = $request->get_body_params();

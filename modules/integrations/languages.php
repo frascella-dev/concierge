@@ -107,7 +107,7 @@ return [
             if (is_wp_error($post)) {
                 return $post;
             }
-            $writable = Guard::writable($post);
+            $writable = Guard::check_write($post);
             if (is_wp_error($writable)) {
                 return $writable;
             }

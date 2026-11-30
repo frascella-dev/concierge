@@ -120,7 +120,7 @@ final class Profile
         $preset = sanitize_key(wp_unslash($_POST['concierge_pat_preset'] ?? 'writer'));
         $lifetime = sanitize_key(wp_unslash($_POST['concierge_pat_lifetime'] ?? '90d'));
         $token = self::create_token($user_id, $name, $preset, $lifetime);
-        set_transient('concierge_new_token_' . $user_id, $token, 5 * MINUTE_IN_SECONDS);
+        set_transient('concierge_new_token_' . $user_id, $token, MINUTE_IN_SECONDS);
     }
 
     /** Creates a personal token; the scopes are the preset's, narrowed to what the role can do. */

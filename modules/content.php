@@ -229,6 +229,13 @@ return [
             if ($post->post_status !== 'trash') {
                 return new WP_Error('not_in_trash', 'It is not in the trash.', ['status' => 400]);
             }
+            $writable = Guard::writable($post);
+            if (is_wp_error($writable)) {
+                return $writable;
+            }
+            if (Guard::draft_only() && get_post_meta($post->ID, '_wp_trash_meta_status', true) === 'publish') {
+                return new WP_Error('concierge_draft_only', 'This site only lets AI work on drafts: restoring this would publish it again. Ask a person to restore it.', ['status' => 403]);
+            }
             $before = Snapshot::post($post->ID);
             wp_untrash_post($post->ID);
             ChangeSet::record('post', $post->ID, $before, Snapshot::post($post->ID), 'Restored "' . $post->post_title . '"');
@@ -307,7 +314,7 @@ return [
             if (is_wp_error($post)) {
                 return $post;
             }
-            $writable = Guard::writable($post);
+            $writable = Guard::check_write($post);
             if (is_wp_error($writable)) {
                 return $writable;
             }
@@ -344,7 +351,10 @@ return [
             foreach ($ids as $id) {
                 $cap = in_array($in['action'], ['trash', 'restore'], true) ? 'delete_post' : 'edit_post';
                 $post = Posts::find($id, $cap);
-                $writable = is_wp_error($post) ? $post : Guard::writable($post);
+                $writable = is_wp_error($post) ? $post : Guard::check_write($post);
+                if (!is_wp_error($writable) && $in['action'] === 'trash' && Guard::draft_only()) {
+                    $writable = new WP_Error('concierge_draft_only', 'This site does not let AI delete.');
+                }
                 if (is_wp_error($writable)) {
                     $failed[] = ['id' => $id, 'error' => $writable->get_error_message()];
                     continue;
@@ -418,7 +428,7 @@ return [
             if (is_wp_error($post)) {
                 return $post;
             }
-            $writable = Guard::writable($post);
+            $writable = Guard::check_write($post);
             if (is_wp_error($writable)) {
                 return $writable;
             }

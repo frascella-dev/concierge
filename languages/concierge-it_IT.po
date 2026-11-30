@@ -28,7 +28,7 @@ msgstr "Il server MCP per WordPress. Collega Claude e ChatGPT al tuo sito con un
 msgid "Emanuele Frascella"
 msgstr "Emanuele Frascella"
 
-#: includes/Abilities/Executor.php:88
+#: includes/Abilities/Executor.php:93
 msgid "Sign in first."
 msgstr "Accedi prima."
 
@@ -399,11 +399,11 @@ msgstr "Abilità che altri plugin pubblicano per l'AI (WordPress Abilities API).
 msgid "No such tool."
 msgstr "Strumento inesistente."
 
-#: includes/Admin/RestAdmin.php:285
+#: includes/Admin/RestAdmin.php:287
 msgid "Published"
 msgstr "Pubblicato"
 
-#: includes/Admin/RestAdmin.php:285
+#: includes/Admin/RestAdmin.php:287
 msgid "Proposed"
 msgstr "Proposto"
 
@@ -415,11 +415,15 @@ msgstr "Stato ripristinato da Concierge (annullamento)."
 msgid "The WordPress site, its content and settings, as tools."
 msgstr "Il sito WordPress, i suoi contenuti e le sue impostazioni, come strumenti."
 
-#: includes/OAuth/Clients.php:245
+#: includes/OAuth/Clients.php:311
+msgid "an address that cannot be checked"
+msgstr "un indirizzo che non può essere verificato"
+
+#: includes/OAuth/Clients.php:318
 msgid "an app on this computer"
 msgstr "un'app su questo computer"
 
-#: includes/OAuth/Clients.php:261
+#: includes/OAuth/Clients.php:335
 msgid "An unnamed app"
 msgstr "Un'app senza nome"
 
@@ -444,6 +448,7 @@ msgstr "Finché non la disconnetto"
 
 #: includes/OAuth/Server.php:50
 #: includes/OAuth/Server.php:58
+#: includes/OAuth/Server.php:167
 msgid "This app cannot connect"
 msgstr "Questa app non può connettersi"
 
@@ -466,6 +471,10 @@ msgstr "Questa pagina è scaduta"
 #: includes/OAuth/Server.php:111
 msgid "Go back to your AI app and start connecting again."
 msgstr "Torna alla tua app AI e ricomincia la connessione."
+
+#: includes/OAuth/Server.php:167
+msgid "The address it wants to send you back to is not valid."
+msgstr "L'indirizzo a cui vuole riportarti non è valido."
 
 #: includes/Policy/Confirm.php:48
 msgid "The person did not confirm this action, so nothing was changed."
@@ -526,6 +535,12 @@ msgstr "\"%s\" è protetto: il proprietario del sito non consente all'AI di modi
 #, php-format
 msgid "AI may not edit content of type \"%s\" on this site."
 msgstr "L'AI non può modificare contenuti di tipo \"%s\" su questo sito."
+
+#. translators: %s: post title
+#: includes/Policy/Guard.php:75
+#, php-format
+msgid "This site only lets AI work on drafts: \"%s\" is published, so it cannot be changed this way."
+msgstr "Questo sito consente all'AI di lavorare solo sulle bozze: \"%s\" è pubblicato, quindi non può essere modificato in questo modo."
 
 #. translators: 1: calls per minute, 2: seconds
 #: includes/Policy/RateLimiter.php:42
@@ -719,27 +734,31 @@ msgstr "Non sei tu?"
 msgid "Allow it to"
 msgstr "Consenti di"
 
-#: templates/consent.php:77
+#: templates/consent.php:67
+msgid "Permissions marked sensitive are off until you tick them."
+msgstr "I permessi contrassegnati come sensibili restano disattivati finché non li selezioni."
+
+#: templates/consent.php:78
 msgid "sensitive"
 msgstr "sensibile"
 
-#: templates/consent.php:78
+#: templates/consent.php:79
 msgid "Your account cannot do this, so the app cannot either."
 msgstr "Il tuo account non può farlo, quindi nemmeno l'app."
 
-#: templates/consent.php:84
+#: templates/consent.php:85
 msgid "Keep this connection for"
 msgstr "Mantieni questa connessione per"
 
-#: templates/consent.php:93
+#: templates/consent.php:94
 msgid "Cancel"
 msgstr "Annulla"
 
-#: templates/consent.php:94
+#: templates/consent.php:95
 msgid "Allow"
 msgstr "Consenti"
 
-#: templates/consent.php:97
+#: templates/consent.php:98
 msgid "Every action is logged and can be undone. Disconnect any time from your profile, under AI connections."
 msgstr "Ogni azione viene registrata e può essere annullata. Disconnetti in qualsiasi momento dal tuo profilo, sotto Connessioni AI."
 

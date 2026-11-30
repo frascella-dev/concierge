@@ -45,7 +45,7 @@ $target = static function (array $in, bool $write): array|WP_Error {
         return $post;
     }
     if ($write) {
-        $writable = Guard::writable($post);
+        $writable = Guard::check_write($post);
         if (is_wp_error($writable)) {
             return $writable;
         }

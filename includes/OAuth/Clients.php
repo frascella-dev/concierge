@@ -51,6 +51,12 @@ final class Clients
                 return new WP_Error('invalid_client', 'This site does not accept client metadata documents.');
             }
             $fresh = $stored && $stored['fetched_at'] && strtotime($stored['fetched_at'] . ' UTC') > time() - (int) ($stored['metadata']['_ttl'] ?? DAY_IN_SECONDS);
+            if (!$stored) {
+                $limited = self::new_client_allowed();
+                if (is_wp_error($limited)) {
+                    return $limited;
+                }
+            }
             if (!$fresh) {
                 $fetched = Cimd::fetch($client_id);
                 if (is_wp_error($fetched)) {
@@ -66,6 +72,29 @@ final class Clients
             return new WP_Error('unauthorized_client', 'This site only accepts verified AI clients.');
         }
         return $stored;
+    }
+
+    /**
+     * Unknown clients cost an outgoing request and a row each: at most 30 new ones an hour
+     * from one address, and 1000 a day in all (filterable). Counts the attempt.
+     */
+    public static function new_client_allowed(): bool|WP_Error
+    {
+        global $wpdb;
+        $key = 'concierge_new_clients_' . md5(\Concierge\Policy\Access::client_ip());
+        $count = (int) get_transient($key);
+        /** New, unknown clients one address may introduce per hour. */
+        if ($count >= (int) apply_filters('concierge_new_clients_hourly_limit', 30)) {
+            return new WP_Error('slow_down', 'Too many new clients from this address. Try again later.', ['status' => 429]);
+        }
+        $table = \Concierge\Install\Installer::table('clients');
+        $today = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE created_at > %s", gmdate('Y-m-d H:i:s', time() - DAY_IN_SECONDS))); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        /** New clients the site accepts per day, from everyone. */
+        if ($today >= (int) apply_filters('concierge_new_clients_daily_limit', 1000)) {
+            return new WP_Error('slow_down', 'This site is not accepting new clients right now. Try again tomorrow.', ['status' => 429]);
+        }
+        set_transient($key, $count + 1, HOUR_IN_SECONDS);
+        return true;
     }
 
     public static function is_metadata_url(string $client_id): bool
@@ -177,14 +206,46 @@ final class Clients
         return (array) self::get($client_id);
     }
 
+    /**
+     * A URI parsed strictly: only forms that PHP and browsers read the same way. Backslashes,
+     * whitespace, control characters, credentials ("user@host") and anything that does not
+     * rebuild to the same string are refused, so a host cannot be faked
+     * ("https://evil.example\@claude.ai/" is evil.example for a browser).
+     *
+     * @return array<string,mixed>|null
+     */
+    public static function strict_parts(string $uri): ?array
+    {
+        if ($uri === '' || strlen($uri) > 2000 || preg_match('/[\\\\\s\x00-\x1f\x7f]/', $uri)) {
+            return null;
+        }
+        $parts = wp_parse_url($uri);
+        if (!is_array($parts) || empty($parts['scheme']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['fragment'])) {
+            return null;
+        }
+        if (in_array(strtolower((string) $parts['scheme']), ['http', 'https'], true)) {
+            $host = (string) ($parts['host'] ?? '');
+            if (!preg_match('/^(\[[0-9a-f:.]+\]|[a-z0-9]([a-z0-9.-]*[a-z0-9])?)$/i', $host)) {
+                return null;
+            }
+            $rebuilt = $parts['scheme'] . '://' . $host . (isset($parts['port']) ? ':' . $parts['port'] : '') . ($parts['path'] ?? '') . (isset($parts['query']) ? '?' . $parts['query'] : '');
+            if ($rebuilt !== $uri) {
+                return null;
+            }
+        } elseif (str_contains($uri, '@')) {
+            return null;
+        }
+        return $parts;
+    }
+
     /** Whether a redirect URI is one a client may register. */
     public static function acceptable_redirect(string $uri): bool
     {
-        $parts = wp_parse_url($uri);
-        if (!is_array($parts) || empty($parts['scheme']) || !empty($parts['fragment'])) {
+        $parts = self::strict_parts($uri);
+        if ($parts === null) {
             return false;
         }
-        $scheme = strtolower($parts['scheme']);
+        $scheme = strtolower((string) $parts['scheme']);
         if ($scheme === 'https') {
             return !empty($parts['host']);
         }
@@ -203,7 +264,13 @@ final class Clients
      */
     public static function redirect_matches(array $client, string $uri): bool
     {
+        if (!self::acceptable_redirect($uri)) {
+            return false;
+        }
         foreach ((array) $client['redirect_uris'] as $registered) {
+            if (!self::acceptable_redirect((string) $registered)) {
+                continue;
+            }
             if ($registered === $uri) {
                 return true;
             }
@@ -238,15 +305,22 @@ final class Clients
         $local = false;
         $vendor = '';
         foreach ($uris as $uri) {
-            $host = strtolower((string) wp_parse_url((string) $uri, PHP_URL_HOST));
-            $scheme = strtolower((string) wp_parse_url((string) $uri, PHP_URL_SCHEME));
-            if (self::is_loopback($host)) {
+            $parts = self::strict_parts((string) $uri);
+            if ($parts === null) {
+                $verified = false;
+                $hosts[] = __('an address that cannot be checked', 'concierge');
+                continue;
+            }
+            $host = strtolower((string) ($parts['host'] ?? ''));
+            $scheme = strtolower((string) $parts['scheme']);
+            if ($scheme === 'http' && self::is_loopback($host)) {
                 $local = true;
                 $hosts[] = __('an app on this computer', 'concierge');
                 continue;
             }
             $hosts[] = $host !== '' ? $host : $scheme . '://';
-            $match = self::trusted_vendor($host, $trusted);
+            // Only https to a trusted host is verified: a custom scheme can be claimed by any app.
+            $match = $scheme === 'https' ? self::trusted_vendor($host, $trusted) : null;
             if ($match === null) {
                 $verified = false;
             } else {

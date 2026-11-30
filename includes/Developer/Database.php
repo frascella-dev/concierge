@@ -87,8 +87,25 @@ final class Database
         if (preg_match('/\binto\s+(outfile|dumpfile|@)|\b(load_file|sleep|benchmark|get_lock|release_lock|sys_exec|sys_eval|pg_sleep)\s*\(|\bfor\s+update\b|\block\s+in\s+share\s+mode\b/', $bare, $m)) {
             return sprintf('"%s" is not allowed.', trim($m[0]));
         }
-        if (preg_match('/\b(mysql|performance_schema|sys)\s*\.\s*\w/', $bare)) {
+        $raw = strtolower(str_replace('`', '', $sql));
+        if (preg_match('/\b(mysql|performance_schema|sys)\s*\.\s*\w/', $raw)) {
             return 'Only this site\'s tables and information_schema can be queried.';
+        }
+        // Credentials are never queried, under any alias.
+        if (preg_match('/\b(user_pass|user_activation_key|session_tokens|_?application_passwords|recovery_keys)\b/', $raw, $m)) {
+            return sprintf('"%s" holds credentials and is never queried.', $m[1]);
+        }
+        // Functions that would disguise a secret so masking cannot recognise it.
+        if (preg_match('/\b(hex|unhex|to_base64|from_base64|aes_encrypt|aes_decrypt|des_encrypt|des_decrypt|encode|decode|compress|uncompress|reverse|conv|bin|oct|char|ord|ascii|soundex|weight_string|quote|elt|make_set|export_set|insert|lpad|rpad|translate|regexp_replace|replace)\s*\(/', $bare, $m)) {
+            return sprintf('%s() is not allowed in these queries.', strtoupper($m[1]));
+        }
+        // Looking up secret options or meta by name ("…_api_key", "%secret%").
+        preg_match_all("/'((?:[^'\\\\]|\\\\.|'')*)'/s", $sql, $literals);
+        foreach ($literals[1] as $literal) {
+            $name = trim(str_replace(['%', '_\\', '\\_'], ['', '_', '_'], strtolower($literal)), '_ ');
+            if ($name !== '' && preg_match('/^[a-z0-9_\-]+$/', $name) && Redactor::is_secret_key($name)) {
+                return sprintf('"%s" looks like the name of a secret (key, token, password): such values are never queried.', $literal);
+            }
         }
         return null;
     }
@@ -143,13 +160,86 @@ final class Database
         $rows = is_array($rows) ? $rows : [];
         $truncated = count($rows) > $max_rows;
         $rows = array_slice($rows, 0, $max_rows);
+        $secrets = self::secret_values();
         return [
             'query' => $sql,
-            'rows' => array_map([self::class, 'redact_row'], $rows),
+            'rows' => array_map(static fn (array $row): array => self::redact_values(self::redact_row($row), $secrets), $rows),
             'count' => count($rows),
             'truncated' => $truncated ? sprintf('More than %d rows: add a narrower WHERE or a LIMIT/OFFSET.', $max_rows) : null,
             'ms' => (int) round((microtime(true) - $started) * 1000),
         ];
+    }
+
+    /**
+     * The values of secret options and meta (keys, tokens, passwords), to mask them in
+     * results whatever the query called the column.
+     *
+     * @return array<string,true>
+     */
+    public static function secret_values(): array
+    {
+        global $wpdb;
+        $out = [];
+        $add = static function (mixed $value) use (&$out, &$add): void {
+            if (is_array($value) || is_object($value)) {
+                foreach ((array) $value as $v) {
+                    $add($v);
+                }
+                return;
+            }
+            if (is_string($value) && strlen($value) >= 8) {
+                $out[$value] = true;
+            }
+        };
+        $sources = [
+            [$wpdb->options, 'option_name', 'option_value'],
+            [$wpdb->usermeta, 'meta_key', 'meta_value'],
+            [$wpdb->postmeta, 'meta_key', 'meta_value'],
+        ];
+        foreach ($sources as [$table, $key_column, $value_column]) {
+            // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core table and column names
+            $names = $wpdb->get_col("SELECT DISTINCT {$key_column} FROM {$table} LIMIT 20000") ?: [];
+            $secret = array_values(array_filter($names, static fn ($n) => is_string($n) && Redactor::is_secret_key($n)));
+            foreach (array_chunk($secret, 100) as $chunk) {
+                $placeholders = implode(',', array_fill(0, count($chunk), '%s'));
+                foreach ($wpdb->get_col($wpdb->prepare("SELECT {$value_column} FROM {$table} WHERE {$key_column} IN ({$placeholders}) LIMIT 2000", $chunk)) ?: [] as $value) {
+                    $add($value);
+                    $add(maybe_unserialize($value));
+                }
+            }
+            // phpcs:enable
+        }
+        return $out;
+    }
+
+    /**
+     * Masks cells that hold a secret value, or a piece of one.
+     *
+     * @param array<string,mixed> $row
+     * @param array<string,true> $secrets
+     * @return array<string,mixed>
+     */
+    public static function redact_values(array $row, array $secrets): array
+    {
+        if ($secrets === []) {
+            return $row;
+        }
+        foreach ($row as $column => $value) {
+            if (!is_string($value) || strlen($value) < 8 || $value === '[redacted]') {
+                continue;
+            }
+            if (isset($secrets[$value])) {
+                $row[$column] = '[redacted]';
+                continue;
+            }
+            foreach ($secrets as $secret => $_) {
+                if (str_contains($value, (string) $secret) || str_contains((string) $secret, $value)) {
+                    $row[$column] = '[redacted]';
+                    break;
+                }
+            }
+        }
+        return $row;
     }
 
     /**

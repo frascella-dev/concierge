@@ -4,10 +4,7 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.6**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site,
-> integrations with WooCommerce, Yoast SEO, Rank Math, Elementor, ACF, Polylang and WPML, and an
-> admin screen for the rules, the activity log with one-click undo, and proposals to review.
-> See the [roadmap](#roadmap).
+> Status: **1.0**, stable. Free, GPL, updates from GitHub Releases.
 
 ## What it does
 
@@ -125,9 +122,36 @@ wp concierge serve --user=admin          # MCP over STDIO
 wp concierge pause | resume              # the kill switch
 ```
 
+## Security
+
+- **Sign-in** is OAuth 2.1 with PKCE (S256 only), exact redirect URIs, single-use codes, short
+  access tokens, rotating refresh tokens (a reused one revokes the connection), tokens bound
+  to this endpoint (RFC 8707) and stored only as keyed hashes. Login is WordPress's own (2FA
+  and security plugins apply); the consent screen cannot be framed.
+- **Permissions** are the intersection of the connection's scopes, the person's WordPress
+  capabilities and the site's rules; per-object checks run on every call.
+- **Data**: secrets (passwords, keys, tokens, salts, application passwords) are never
+  returned or logged; visitor-written text (comments, form entries) is marked untrusted;
+  customer data needs its own permission.
+- **Network**: one outgoing call to a third party, GitHub, for updates (no site data sent).
+  Client metadata documents and media URLs are fetched with WordPress's SSRF-safe HTTP API.
+- **Developer tools** are off by default and their dangerous parts need constants in
+  wp-config.php that no one can set from the admin.
+
+Report vulnerabilities privately through
+[GitHub security advisories](https://github.com/frascella-dev/concierge/security/advisories/new).
+
+## Translations
+
+Concierge's screens are in English and Italian. Tool names and descriptions stay in English:
+they are read by the AI, not by people. `bin/make-i18n.sh` regenerates `languages/`.
+
 ## Roadmap
 
-- **1.0** Hardening, documentation, translations.
+- MCP Apps: post previews, media grid and diff approval inside Claude and ChatGPT.
+- Long-running tasks (MCP Tasks) for big bulk operations.
+- Multisite network tools.
+- More integrations: Gravity Forms, Contact Form 7, WPForms, The Events Calendar, LearnDash.
 
 ## Development
 
@@ -137,7 +161,11 @@ bin/test              # PHPUnit inside the workspace's dev Docker
 bin/test-integrations # the integration tests, with WooCommerce, Elementor, SEO, ACF, Polylang
 vendor/bin/phpcs      # WordPress security rules
 vendor/bin/phpstan analyse
+npm run test:e2e      # HTTP and OAuth flows against the dev site (WP_APP_PASSWORD=user:pass)
+bin/docs              # regenerate docs/tools.md with every integration loaded
+bin/make-i18n.sh      # regenerate the translation files
 bin/build-zip.sh      # dist/concierge-<version>.zip
+bin/release.sh        # checks, zip, tag, GitHub release
 ```
 
 ## License

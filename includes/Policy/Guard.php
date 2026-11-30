@@ -59,6 +59,26 @@ final class Guard
         return true;
     }
 
+    /**
+     * Whether an AI may change this item directly: not protected, an allowed type, and, in
+     * drafts-only mode, not published (published content changes only through proposals).
+     */
+    public static function check_write(WP_Post $post): bool|WP_Error
+    {
+        $writable = self::writable($post);
+        if (is_wp_error($writable)) {
+            return $writable;
+        }
+        if (self::draft_only() && in_array($post->post_status, ['publish', 'future', 'private'], true)) {
+            return new WP_Error('concierge_draft_only', sprintf(
+                /* translators: %s: post title */
+                __('This site only lets AI work on drafts: "%s" is published, so it cannot be changed this way.', 'concierge'),
+                $post->post_title
+            ), ['status' => 403]);
+        }
+        return true;
+    }
+
     public static function draft_only(): bool
     {
         return (bool) Settings::get('draft_only') && !self::exempt();

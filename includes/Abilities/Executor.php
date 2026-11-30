@@ -52,6 +52,11 @@ final class Executor
         } catch (\Throwable $e) {
             $result = new WP_Error('tool_exception', $e->getMessage());
         } finally {
+            // Internal failures (exceptions, PHP errors) can reveal paths and queries: the
+            // client gets a plain message, the activity log keeps the detail.
+            if (isset($result) && is_wp_error($result) && ($result->get_error_code() === 'tool_exception' || str_contains($result->get_error_message(), 'threw an exception'))) {
+                $result = new WP_Error('tool_exception', 'The tool failed unexpectedly. The site owner can see the details in Concierge → Activity.', ['detail' => $result->get_error_message()]);
+            }
             Connection::set_current($previous);
             if ($connection->user_id !== $previous_user) {
                 wp_set_current_user($previous_user);

@@ -247,12 +247,14 @@ final class RestAdmin
         if ($out === false) {
             exit;
         }
+        // Cells starting with = + - @ would run as formulas in spreadsheets: quote them.
+        $cell = static fn ($v): string => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : (string) $v;
         fputcsv($out, ['id', 'time_utc', 'user', 'client', 'channel', 'tool', 'status', 'message', 'objects', 'duration_ms', 'ip']);
         for ($page = 1; $page <= 50; $page++) {
             $request->set_param('page', $page);
             $rows = self::activity($request)['items'];
             foreach ($rows as $row) {
-                fputcsv($out, [$row['id'], $row['created_at'], $row['user'], $row['client'], $row['channel'], $row['tool'], $row['status'], $row['message'], implode(' ', $row['objects']), $row['duration_ms'], $row['ip']]);
+                fputcsv($out, array_map($cell, [$row['id'], $row['created_at'], $row['user'], $row['client'], $row['channel'], $row['tool'], $row['status'], $row['message'], implode(' ', $row['objects']), $row['duration_ms'], $row['ip']]));
             }
             if (count($rows) < 200) {
                 break;

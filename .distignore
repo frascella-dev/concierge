@@ -21,3 +21,4 @@ phpunit.xml.dist
 CHANGELOG.md
 *.zip
 .DS_Store
+SECURITY.md

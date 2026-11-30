@@ -37,7 +37,7 @@ final class Logger
             'tool' => $tool->mcp_name(),
             'status' => $status,
             'arguments' => $arguments,
-            'message' => $error ? mb_substr($error->get_error_code() . ': ' . $error->get_error_message(), 0, 1000) : null,
+            'message' => $error ? mb_substr($error->get_error_code() . ': ' . $error->get_error_message() . (is_array($error->get_error_data()) && isset($error->get_error_data()['detail']) ? ' — ' . (string) $error->get_error_data()['detail'] : ''), 0, 1000) : null,
             'objects' => $objects === [] ? null : implode(',', array_slice($objects, 0, 100)),
             'duration_ms' => $duration_ms,
             'ip' => $connection->channel === 'cli' ? '' : Access::client_ip(),

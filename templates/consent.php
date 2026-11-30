@@ -64,6 +64,7 @@ defined('ABSPATH') || exit;
 
         <fieldset>
             <legend><?php esc_html_e('Allow it to', 'concierge'); ?></legend>
+            <p class="muted"><?php esc_html_e('Permissions marked sensitive are off until you tick them.', 'concierge'); ?></p>
             <?php foreach ($requested as $scope) :
                 if (!isset($all[$scope])) {
                     continue;
@@ -72,7 +73,7 @@ defined('ABSPATH') || exit;
                 $id = 'scope-' . sanitize_html_class(str_replace(':', '-', $scope));
                 ?>
                 <label class="scope<?php echo $can ? '' : ' disabled'; ?>" for="<?php echo esc_attr($id); ?>">
-                    <input type="checkbox" id="<?php echo esc_attr($id); ?>" name="scopes[]" value="<?php echo esc_attr($scope); ?>" <?php checked($can); ?> <?php disabled(!$can); ?>>
+                    <input type="checkbox" id="<?php echo esc_attr($id); ?>" name="scopes[]" value="<?php echo esc_attr($scope); ?>" <?php checked($can && !$all[$scope]['sensitive']); ?> <?php disabled(!$can); ?>>
                     <span>
                         <strong><?php echo esc_html($all[$scope]['label']); ?><?php if ($all[$scope]['sensitive']) : ?><span class="sensitive"><?php esc_html_e('sensitive', 'concierge'); ?></span><?php endif; ?></strong>
                         <span class="muted"><?php echo esc_html($can ? $all[$scope]['description'] : __('Your account cannot do this, so the app cannot either.', 'concierge')); ?></span>

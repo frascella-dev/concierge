@@ -103,7 +103,7 @@ final class DeveloperTest extends TestCase
         $this->unlock();
         $this->assertSame('outside_root', $this->error_code('fs_write', ['path' => 'wp-content/uploads/shell.php', 'content' => '<?php']));
         $this->assertSame('outside_root', $this->error_code('fs_write', ['path' => 'index.php', 'content' => '<?php']));
-        $this->assertSame('forbidden', $this->error_code('fs_write', ['path' => 'wp-content/plugins/concierge/concierge.php', 'content' => '<?php']));
+        $this->assertSame('forbidden', $this->error_code('fs_write', ['path' => CONCIERGE_DIR . 'concierge.php', 'content' => '<?php']));
         $this->assertSame('invalid_type', $this->error_code('fs_write', ['path' => 'wp-content/plugins/concierge-dev-test/x.phar', 'content' => 'x']));
         $this->assertSame('secret_file', $this->error_code('fs_write', ['path' => 'wp-content/plugins/concierge-dev-test/.env', 'content' => 'x']));
     }

@@ -63,7 +63,7 @@ final class Files
         if ($path === '' || $path === '.' || $path === '/') {
             return rtrim(ABSPATH, '/');
         }
-        if (str_starts_with($path, '/') && (str_starts_with($path, rtrim(ABSPATH, '/')) || str_starts_with($path, WP_CONTENT_DIR))) {
+        if (str_starts_with($path, '/') && (str_starts_with($path, rtrim(ABSPATH, '/')) || str_starts_with($path, WP_CONTENT_DIR) || is_dir(dirname($path)))) {
             return $path;
         }
         return rtrim(ABSPATH, '/') . '/' . ltrim($path, '/');
@@ -108,6 +108,10 @@ final class Files
     /** An existing path that may be read, resolved (symlinks included) → real path. */
     public static function readable_path(string $path): string|WP_Error
     {
+        // Secret names are refused before anything else: whether they exist is not told either.
+        if (self::is_secret($path)) {
+            return new WP_Error('secret_file', 'That file may hold secrets (configuration, keys, backups, logs) and is never read. For the debug log use debug_log_read.', ['status' => 403]);
+        }
         $real = realpath(self::absolute($path));
         if ($real === false) {
             return new WP_Error('not_found', sprintf('"%s" does not exist.', $path), ['status' => 404]);
@@ -131,12 +135,12 @@ final class Files
         }
         $target = $dir . '/' . basename($absolute);
         $real = file_exists($target) ? (string) realpath($target) : $target;
-        if (!self::inside($real, self::write_roots())) {
-            return new WP_Error('outside_root', 'Files can only be written in plugins, themes and must-use plugins.', ['status' => 403]);
-        }
         $own = realpath(CONCIERGE_DIR);
         if ($own !== false && self::inside($real, [$own])) {
             return new WP_Error('forbidden', 'Concierge does not let AI change Concierge itself.', ['status' => 403]);
+        }
+        if (!self::inside($real, self::write_roots())) {
+            return new WP_Error('outside_root', 'Files can only be written in plugins, themes and must-use plugins.', ['status' => 403]);
         }
         if (self::is_secret($real)) {
             return new WP_Error('secret_file', 'That kind of file is never written.', ['status' => 403]);

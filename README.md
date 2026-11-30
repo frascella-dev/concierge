@@ -4,7 +4,7 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.5**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site,
+> Status: **0.6**. OAuth sign-in for Claude and ChatGPT, about 80 tools over the whole site,
 > integrations with WooCommerce, Yoast SEO, Rank Math, Elementor, ACF, Polylang and WPML, and an
 > admin screen for the rules, the activity log with one-click undo, and proposals to review.
 > See the [roadmap](#roadmap).
@@ -82,6 +82,23 @@ The full reference, with every argument, is in [docs/tools.md](docs/tools.md). R
 (`concierge://site/overview`, `concierge://content/{id}`) and prompts (write a post, SEO audit,
 translate, editorial calendar, accessibility review) are included.
 
+### Developer tools
+
+Off by default, for administrators only, and never given to a connection without the
+`developer` permission:
+
+- **Read** (once the module is on): list, read and search files of the install; the debug
+  log; database tables and read-only queries (one SELECT/SHOW/DESCRIBE/EXPLAIN, on a separate
+  connection in a read-only transaction, row and time limits, secrets masked); raw options.
+  Secrets are never read: `wp-config.php`, `.env`, keys, dumps, backups, logs, `.git`.
+- **Write** (also needs `define( 'CONCIERGE_DEVELOPER', true );` in `wp-config.php`): write
+  and edit files of plugins, themes and mu-plugins — syntax-checked, health-checked with
+  automatic rollback, undoable; change raw options (never site address, roles, active
+  plugins or Concierge's own settings); run WP-CLI commands (no shell, no `eval`, `db`,
+  `config`, credentials or Concierge).
+- **Run PHP** (also needs `define( 'CONCIERGE_ALLOW_PHP_EVAL', true );`): for development
+  copies only.
+
 ## Admin
 
 **Concierge** in the WordPress menu:
@@ -110,7 +127,6 @@ wp concierge pause | resume              # the kill switch
 
 ## Roadmap
 
-- **0.6** Developer tools (files, database, debug log, WP-CLI), off by default.
 - **1.0** Hardening, documentation, translations.
 
 ## Development

@@ -27,6 +27,8 @@ final class Plugin
         Site\Maintenance::boot();
         // WooCommerce, SEO, Elementor, ACF, languages: content_get sections and undo.
         Integrations\Integrations::boot();
+        // Undo for files written by the developer tools.
+        Developer\Files::boot();
 
         // Housekeeping: old log rows, expired tokens, forgotten clients.
         add_action('concierge_daily', [Audit\Logger::class, 'prune']);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+- **The icon**: a service bell that has just rung, in a wine red, drawn like Agenda's, Chiaro's,
+  Postino's and Voci's (the family's tile, a 512 grid, a drawing per size). It is the admin menu
+  glyph, the 44 px mark in the dashboard header, and the icon on the Updates and Plugins screens
+  (served by the site, not by GitHub). The case study is in `docs/icon.md`.
+- **Banners** for the README, light and dark.
+
 ## 1.0.0 — 2026-11-30
 
 The first stable release: everything from the 0.x series, reviewed for security, translated,

@@ -116,7 +116,21 @@ final class GitHub
             'requires' => $release['requires'],
             'requires_php' => $release['requires_php'],
             'tested' => $release['tested'],
-            'icons' => [],
+            'icons' => self::icons(),
+        ];
+    }
+
+    /**
+     * The icon for the Updates and Plugins screens, served by the site itself (no third party).
+     *
+     * @return array<string,string>
+     */
+    public static function icons(): array
+    {
+        return [
+            '1x' => CONCIERGE_URL . 'assets/icon-128x128.png',
+            '2x' => CONCIERGE_URL . 'assets/icon-256x256.png',
+            'svg' => CONCIERGE_URL . 'assets/icon.svg',
         ];
     }
 
@@ -141,6 +155,7 @@ final class GitHub
             'tested' => $release['tested'],
             'last_updated' => $release['published'],
             'download_link' => $release['package'],
+            'icons' => self::icons(),
             'sections' => [
                 'description' => esc_html__('The MCP server for WordPress: connect Claude and ChatGPT to your site, within the rules you set, with every change logged and reversible.', 'concierge'),
                 'changelog' => wp_kses_post(\Concierge\Content\Markdown::to_html($release['notes'])),

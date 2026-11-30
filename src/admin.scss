@@ -64,6 +64,22 @@
 	margin: 16px 0 20px;
 }
 
+.concierge__brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+
+	img {
+		border-radius: 10px;
+		box-shadow: 0 4px 12px rgba(165, 22, 79, 0.25);
+		display: block;
+		flex: none;
+		height: 44px;
+		width: 44px;
+	}
+}
+
 .concierge__muted {
 	color: var(--concierge-muted);
 	margin: 0;

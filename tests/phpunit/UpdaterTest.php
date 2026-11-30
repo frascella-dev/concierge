@@ -41,6 +41,10 @@ final class UpdaterTest extends TestCase
         $update = GitHub::check(false, ['Version' => '1.0.0'], $file);
         $this->assertSame('9.1.0', $update['new_version']);
         $this->assertStringEndsWith('concierge-9.1.0.zip', $update['package']);
+        $this->assertStringStartsWith(CONCIERGE_URL, $update['icons']['2x'], 'the icon comes from the site, not GitHub');
+        foreach ($update['icons'] as $url) {
+            $this->assertFileExists(CONCIERGE_DIR . substr($url, strlen(CONCIERGE_URL)));
+        }
         GitHub::check(false, ['Version' => '1.0.0'], $file);
         $this->assertSame(1, $this->requests, 'cached');
         $this->assertSame('', GitHub::check(false, ['Version' => '9.1.0'], $file)['package'], 'nothing to download when current');

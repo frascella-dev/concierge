@@ -56,9 +56,12 @@ function App() {
 	return (
 		<div className="concierge">
 			<header className="concierge__header">
-				<div>
-					<h1>Concierge</h1>
-					<p className="concierge__muted">{ __( 'The MCP server for this site. AI clients act as the person who connected them, within these rules.', 'concierge' ) }</p>
+				<div className="concierge__brand">
+					<img src={ window.conciergeAdmin?.icon } alt="" width="44" height="44" />
+					<div>
+						<h1>Concierge</h1>
+						<p className="concierge__muted">{ __( 'The MCP server for this site. AI clients act as the person who connected them, within these rules.', 'concierge' ) }</p>
+					</div>
 				</div>
 				<div className={ `concierge__switch ${ settings.enabled ? 'is-on' : 'is-off' }` }>
 					<ToggleControl

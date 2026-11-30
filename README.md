@@ -1,3 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+  <img alt="Concierge — the MCP server for WordPress" src=".github/assets/banner-light.png">
+</picture>
+
+<p align="center">
+  <a href="https://github.com/frascella-dev/concierge/releases"><img alt="Release 1.0.1" src="https://img.shields.io/badge/release-1.0.1-a5164f"></a>
+  <img alt="WordPress 6.9+" src="https://img.shields.io/badge/WordPress-6.9%2B-a5164f">
+  <img alt="PHP 8.1+" src="https://img.shields.io/badge/PHP-8.1%2B-a5164f">
+  <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-a5164f">
+</p>
+
 # Concierge
 
 **The MCP server for WordPress.** Connect Claude and ChatGPT to your site: they read and
@@ -152,6 +164,14 @@ they are read by the AI, not by people. `bin/make-i18n.sh` regenerates `language
 - Long-running tasks (MCP Tasks) for big bulk operations.
 - Multisite network tools.
 - More integrations: Gravity Forms, Contact Form 7, WPForms, The Events Calendar, LearnDash.
+
+## Design
+
+The icon and the banners come from [`design/concierge-icon.sketch`](design/concierge-icon.sketch),
+drawn from the measures in [`design/mark.mjs`](design/mark.mjs) (`node design/build.mjs`
+regenerates every file); the icon's case study is in [`docs/icon.md`](docs/icon.md).
+
+<p align="center"><img alt="Icon construction" src="docs/case-study/04-construction.png" width="420"></p>
 
 ## Development
 

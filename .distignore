@@ -4,6 +4,7 @@
 .gitignore
 .distignore
 bin
+design
 dist
 docs
 node_modules

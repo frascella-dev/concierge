@@ -24,10 +24,10 @@ final class Admin
         });
     }
 
-    /** A concierge bell, as WordPress wants menu icons: an SVG it can recolour. */
+    /** The service bell, as WordPress wants menu icons: an SVG of shapes it can recolour (assets/menu-icon.svg). */
     private static function icon(): string
     {
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" d="M10 3a1.25 1.25 0 0 0-1.25 1.25v.33A6.5 6.5 0 0 0 3.5 11v1h13v-1a6.5 6.5 0 0 0-5.25-6.42v-.33A1.25 1.25 0 0 0 10 3zM2 13.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h16a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/></svg>';
+        $svg = (string) file_get_contents(CONCIERGE_DIR . 'assets/menu-icon.svg'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- our own icon.
         return 'data:image/svg+xml;base64,' . base64_encode($svg);
     }
 
@@ -64,6 +64,7 @@ final class Admin
         wp_add_inline_script('concierge-admin', 'window.conciergeAdmin = ' . wp_json_encode([
             'restRoot' => esc_url_raw(rest_url()),
             'nonce' => wp_create_nonce('wp_rest'),
+            'icon' => CONCIERGE_URL . 'assets/icon.svg',
         ]) . ';', 'before');
         wp_enqueue_style('wp-components');
         if (is_readable(CONCIERGE_DIR . 'build/admin.css')) {

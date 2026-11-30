@@ -20,19 +20,19 @@ final class Plugin
         // The MCP endpoint (Streamable HTTP) and OAuth discovery.
         Mcp\Endpoint::boot();
         OAuth\Discovery::boot();
-        if (class_exists(OAuth\Server::class)) {
-            // The authorization server: consent, tokens, registration, revocation.
-            OAuth\Server::boot();
-        }
+        // The authorization server: consent, tokens, registration, revocation.
+        OAuth\Server::boot();
 
-        // Housekeeping: old log rows, expired tokens.
+        // Housekeeping: old log rows, expired tokens, forgotten clients.
         add_action('concierge_daily', [Audit\Logger::class, 'prune']);
-        if (class_exists(OAuth\Tokens::class)) {
-            add_action('concierge_daily', [OAuth\Tokens::class, 'prune']);
-        }
+        add_action('concierge_daily', [OAuth\Tokens::class, 'prune']);
 
-        if (is_admin() && class_exists(Admin\Admin::class)) {
-            Admin\Admin::boot();
+        if (is_admin()) {
+            // "AI connections" on the profile screen.
+            Admin\Profile::boot();
+            if (class_exists(Admin\Admin::class)) {
+                Admin\Admin::boot();
+            }
         }
         if (class_exists(Updater\GitHub::class)) {
             Updater\GitHub::boot();

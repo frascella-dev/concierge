@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+Connect with a URL and a click.
+
+- OAuth 2.1 authorization server built in: authorization code with PKCE (S256), refresh
+  tokens that rotate (a quick retry is forgiven, a late reuse ends the connection), token
+  revocation (RFC 7009), resource-bound tokens (RFC 8707), `iss` in the response (RFC 9207).
+- Clients register themselves with Client ID Metadata Documents (fetched safely: https,
+  public hosts, no redirects, 10 KB, 5 s) or Dynamic Client Registration (RFC 7591);
+  redirect URIs match exactly, loopback ones on any port.
+- Consent screen: who connects (verified for Claude, ChatGPT and apps on this computer),
+  where it sends you back, permissions narrowed to what your role can do, connection
+  lifetime. Cannot be framed; light and dark.
+- Connections reuse themselves when you reconnect; scopes live on the connection.
+- "AI connections" on the profile: see, disconnect, create personal tokens (shown once).
+- WP-CLI: `connections`, `revoke`, `token`.
+- Tokens are stored as HMACs keyed with the site's salts.
+- Option to accept verified clients only.
+
 ## 0.1.0 — 2026-11-30
 
 Foundations.

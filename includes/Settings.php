@@ -44,6 +44,7 @@ final class Settings
             'refresh_ttl' => 30 * DAY_IN_SECONDS,
             'dcr' => true,
             'cimd' => true,
+            'trusted_clients_only' => false,
             'log_retention' => 90,
             'log_arguments' => true,
             'expose_abilities' => false,

@@ -32,8 +32,9 @@
         </properties>
     </rule>
     <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
-        <!-- Module files are required from inside Registry::load(): their variables are not globals. -->
+        <!-- Module files and templates are required from inside methods: their variables are not globals. -->
         <exclude-pattern>/modules/*</exclude-pattern>
+        <exclude-pattern>/templates/*</exclude-pattern>
         <properties>
             <property name="prefixes" type="array">
                 <element value="concierge"/>

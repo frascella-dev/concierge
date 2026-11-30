@@ -4,9 +4,8 @@
 write content as a WordPress user, within the rules you set, and every change is logged and
 can be undone.
 
-> Status: **0.1 — foundations**. The MCP endpoint, content tools, the audit log and undo work
-> today with Application Passwords (Claude Code, Claude Desktop, Cursor, scripts). OAuth for
-> Claude.ai and ChatGPT arrives in 0.2. See the [roadmap](#roadmap).
+> Status: **0.2**. The MCP endpoint, OAuth sign-in for Claude and ChatGPT, content tools, the
+> audit log and undo work today. See the [roadmap](#roadmap).
 
 ## What it does
 
@@ -34,23 +33,22 @@ WordPress 6.9 or later, PHP 8.1 or later.
 Download `concierge-x.y.z.zip` from the [releases](https://github.com/frascella-dev/concierge/releases)
 and upload it in **Plugins → Add New → Upload Plugin**. Updates then arrive like any other plugin's.
 
-## Connect (0.1: Application Passwords)
+## Connect
 
-1. In **Users → Profile → Application Passwords**, create one named after the client.
-2. Add the server to your client with the endpoint URL and Basic authentication:
+Paste your site's MCP address in the client and sign in:
 
-**Claude Code**
-
-```sh
-claude mcp add --transport http wordpress https://example.com/wp-json/concierge/v1/mcp \
-  --header "Authorization: Basic $(printf 'user:xxxx xxxx xxxx xxxx xxxx xxxx' | base64)"
+```
+https://example.com/wp-json/concierge/v1/mcp
 ```
 
-**Local development (STDIO through WP-CLI)**
+- **Claude** (claude.ai, Desktop, mobile): Settings → Connectors → Add custom connector.
+- **ChatGPT**: Settings → Apps & Connectors → Advanced → Developer mode → Create.
+- **Claude Code**: `claude mcp add --transport http wordpress <address>`, then `/mcp` → Authenticate.
+- **Cursor, VS Code**: add it as a remote MCP server.
 
-```sh
-claude mcp add wordpress -- wp concierge serve --user=admin --path=/path/to/wordpress
-```
+A WordPress sign-in and Concierge's consent screen follow: choose what the app may do and for
+how long. Clients without OAuth use a personal token (your profile → AI connections) or an
+Application Password. Details and troubleshooting: [docs/connecting.md](docs/connecting.md).
 
 ## Tools in 0.1
 
@@ -73,7 +71,6 @@ wp concierge pause | resume              # the kill switch
 
 ## Roadmap
 
-- **0.2** OAuth 2.1 authorization server: paste the URL in Claude.ai or ChatGPT, sign in, approve.
 - **0.3** Media, taxonomies, comments, users, menus and templates, settings, plugins and themes
   with safe activation, block-level editing, maintenance.
 - **0.4** Governance: admin app, policies, activity with one-click undo, site brief.

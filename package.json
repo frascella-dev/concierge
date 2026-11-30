@@ -1,0 +1,8 @@
+{
+  "name": "concierge",
+  "private": true,
+  "description": "Concierge's end-to-end tests (and, from 0.4, its admin app).",
+  "scripts": {
+    "test:e2e": "node tests/e2e/mcp-http.mjs && node tests/e2e/oauth.mjs"
+  }
+}

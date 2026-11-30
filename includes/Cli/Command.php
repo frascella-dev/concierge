@@ -7,6 +7,8 @@
  *     wp concierge call <tool> [--input=<json>]
  *     wp concierge serve --user=<admin>
  *     wp concierge pause | resume
+ *     wp concierge connections | revoke --all | --user=<id>
+ *     wp concierge token <name> --user=<login> [--preset=writer] [--expires=90d]
  */
 
 declare(strict_types=1);
@@ -146,5 +148,90 @@ final class Command
     {
         Settings::update(['enabled' => true]);
         WP_CLI::success('AI access resumed.');
+    }
+
+    /**
+     * Revokes connections.
+     *
+     * ## OPTIONS
+     *
+     * [--all]
+     * : Every connection of every user.
+     *
+     * [--user=<id>]
+     * : The connections of one user (a user id).
+     *
+     * @param list<string> $args
+     * @param array<string,string> $assoc
+     */
+    public function revoke(array $args, array $assoc): void
+    {
+        if (isset($assoc['all'])) {
+            $count = \Concierge\OAuth\Grants::revoke_all();
+        } elseif (isset($assoc['user'])) {
+            $count = \Concierge\OAuth\Grants::revoke_all((int) $assoc['user']);
+        } else {
+            WP_CLI::error('Pass --all or --user=<id>.');
+            return;
+        }
+        WP_CLI::success(sprintf('%d connections revoked.', $count));
+    }
+
+    /**
+     * Lists active connections.
+     *
+     * [--format=<format>]
+     * : table, json, csv.
+     * ---
+     * default: table
+     * ---
+     *
+     * @param list<string> $args
+     * @param array<string,string> $assoc
+     */
+    public function connections(array $args, array $assoc): void
+    {
+        $rows = array_map(static fn (array $g) => [
+            'id' => $g['id'],
+            'user' => $g['user_id'],
+            'app' => $g['client_name'],
+            'type' => $g['type'],
+            'scopes' => implode(' ', $g['scopes']),
+            'last_used' => $g['last_used_at'] ?? '',
+            'expires' => $g['expires_at'] ?? 'never',
+        ], \Concierge\OAuth\Grants::for_user());
+        WP_CLI\Utils\format_items($assoc['format'] ?? 'table', $rows, ['id', 'user', 'app', 'type', 'scopes', 'last_used', 'expires']);
+    }
+
+    /**
+     * Creates a personal token for the --user and prints it once.
+     *
+     * ## OPTIONS
+     *
+     * <name>
+     * : What the token is for.
+     *
+     * [--preset=<preset>]
+     * : read, writer, manager or admin.
+     * ---
+     * default: writer
+     * ---
+     *
+     * [--expires=<lifetime>]
+     * : 30d, 90d, 1y or never.
+     * ---
+     * default: 90d
+     * ---
+     *
+     * @param list<string> $args
+     * @param array<string,string> $assoc
+     */
+    public function token(array $args, array $assoc): void
+    {
+        $user = get_current_user_id();
+        if ($user === 0) {
+            WP_CLI::error('Pass --user=<login>.');
+        }
+        WP_CLI::line(\Concierge\Admin\Profile::create_token($user, $args[0], $assoc['preset'] ?? 'writer', $assoc['expires'] ?? '90d'));
     }
 }

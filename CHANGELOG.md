@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-06
+
+- **Phones**: the admin pages no longer get wider than the screen: tables scroll inside their
+  card, and settings sections wrap instead of scrolling sideways (Banco 0.2.1).
+
 ## 1.2.0 — 2026-12-06
 
 - **Banco**: the admin pages are drawn by Banco, the UI kit the frascella.dev plugins share

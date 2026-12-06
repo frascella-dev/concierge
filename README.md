@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/frascella-dev/concierge/releases"><img alt="Release 1.2.0" src="https://img.shields.io/badge/release-1.2.0-a5164f"></a>
+  <a href="https://github.com/frascella-dev/concierge/releases"><img alt="Release 1.2.1" src="https://img.shields.io/badge/release-1.2.1-a5164f"></a>
   <img alt="WordPress 6.9+" src="https://img.shields.io/badge/WordPress-6.9%2B-a5164f">
   <img alt="PHP 8.1+" src="https://img.shields.io/badge/PHP-8.1%2B-a5164f">
   <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-a5164f">

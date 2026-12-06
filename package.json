@@ -12,6 +12,6 @@
     "@wordpress/scripts": "^30.0.0"
   },
   "dependencies": {
-    "@frascella-dev/banco-wp-ui-kit": "github:frascella-dev/banco-wp-ui-kit#v0.2.0"
+    "@frascella-dev/banco-wp-ui-kit": "github:frascella-dev/banco-wp-ui-kit#v0.2.1"
   }
 }

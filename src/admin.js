@@ -2,8 +2,8 @@
  * The Concierge dashboard: one view per menu item, chosen by `data-view`, as in Chiaro,
  * Agenda and Postino. Data comes from the `concierge/v1/admin` API.
  */
-import { createRoot } from '@wordpress/element';
 import domReady from '@wordpress/dom-ready';
+import { mount as bancoMount } from '@frascella-dev/banco-wp-ui-kit';
 
 import Overview from './views/Overview';
 import Connect from './views/Connect';
@@ -20,6 +20,6 @@ domReady( () => {
 	const mount = document.getElementById( 'concierge-app' );
 	if ( mount ) {
 		const View = VIEWS[ mount.dataset.view ] || Overview;
-		createRoot( mount ).render( <View /> );
+		bancoMount( mount.id, View, { appClass: false } );
 	}
 } );

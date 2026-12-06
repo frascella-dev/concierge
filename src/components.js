@@ -32,7 +32,7 @@ function Paused() {
 		post( '/settings', { enabled: true } ).then( () => window.location.reload(), () => setBusy( false ) );
 	};
 	return (
-		<Notice status="warning" isDismissible={ false } className="concierge-notice concierge-paused">
+		<Notice status="warning" isDismissible={ false } className="banco-notice concierge-paused">
 			<span>{ __( 'AI access is paused: every call from AI apps is refused until you resume it.', 'concierge' ) }</span>
 			<Button variant="primary" size="compact" onClick={ resume } isBusy={ busy } disabled={ busy }>{ __( 'Resume AI access', 'concierge' ) }</Button>
 		</Notice>
@@ -43,29 +43,29 @@ function Paused() {
 export function Header( { view, title, actions } ) {
 	return (
 		<>
-			<header className="concierge-header">
-				<div className="concierge-header__top">
-					<div className="concierge-brand">
+			<header className="banco-header">
+				<div className="banco-header__top">
+					<div className="banco-brand">
 						<img src={ config.icon } alt="" width="44" height="44" />
 						<div>
-							<span className="concierge-brand__kicker">
+							<span className="banco-brand__kicker">
 								{ sprintf(
 									/* translators: %s: site name. */
 									__( 'Concierge · %s', 'concierge' ),
 									config.site
 								) }
 							</span>
-							<h1 className="concierge-brand__title">{ title }</h1>
+							<h1 className="banco-brand__title">{ title }</h1>
 						</div>
 					</div>
-					{ actions && <div className="concierge-header__actions">{ actions }</div> }
+					{ actions && <div className="banco-header__actions">{ actions }</div> }
 				</div>
-				<nav className="concierge-tabs" aria-label={ __( 'Concierge sections', 'concierge' ) }>
+				<nav className="banco-tabs" aria-label={ __( 'Concierge sections', 'concierge' ) }>
 					{ tabList().map( ( [ key, label ] ) => (
 						<a
 							key={ key }
 							href={ pageUrl( key ) }
-							className={ 'concierge-tab' + ( key === view ? ' is-active' : '' ) }
+							className={ 'banco-tab' + ( key === view ? ' is-active' : '' ) }
 							aria-current={ key === view ? 'page' : undefined }
 						>
 							{ label }
@@ -80,18 +80,18 @@ export function Header( { view, title, actions } ) {
 
 export function Card( { title, subtitle, actions, children, className = '', flush = false } ) {
 	return (
-		<section className={ `concierge-card ${ className }` }>
+		<section className={ `banco-card ${ className }` }>
 			{ ( title || actions ) && (
-				<div className="concierge-card__head">
+				<div className="banco-card__head">
 					<div>
-						{ title && <h2 className="concierge-card__title">{ title }</h2> }
-						{ subtitle && <p className="concierge-card__subtitle">{ subtitle }</p> }
+						{ title && <h2 className="banco-card__title">{ title }</h2> }
+						{ subtitle && <p className="banco-card__subtitle">{ subtitle }</p> }
 					</div>
-					{ actions && <div className="concierge-card__actions">{ actions }</div> }
+					{ actions && <div className="banco-card__actions">{ actions }</div> }
 				</div>
 			) }
 			{ Children.toArray( children ).length > 0 && (
-				<div className={ flush ? 'concierge-card__body is-flush' : 'concierge-card__body' }>{ children }</div>
+				<div className={ flush ? 'banco-card__body is-flush' : 'banco-card__body' }>{ children }</div>
 			) }
 		</section>
 	);
@@ -99,7 +99,7 @@ export function Card( { title, subtitle, actions, children, className = '', flus
 
 export function Loading( { label = __( 'Loading…', 'concierge' ) } ) {
 	return (
-		<div className="concierge-loading">
+		<div className="banco-loading">
 			<Spinner />
 			<span>{ label }</span>
 		</div>
@@ -108,9 +108,9 @@ export function Loading( { label = __( 'Loading…', 'concierge' ) } ) {
 
 export function Empty( { title, children, action } ) {
 	return (
-		<div className="concierge-empty">
-			<p className="concierge-empty__title">{ title }</p>
-			{ children && <p className="concierge-empty__text">{ children }</p> }
+		<div className="banco-empty">
+			<p className="banco-empty__title">{ title }</p>
+			{ children && <p className="banco-empty__text">{ children }</p> }
 			{ action }
 		</div>
 	);
@@ -118,7 +118,7 @@ export function Empty( { title, children, action } ) {
 
 /** A pill: `tone` is one of neutral, good, warn, bad, brand. */
 export function Badge( { tone = 'neutral', children, title } ) {
-	return <span className={ `concierge-badge is-${ tone }` } title={ title }>{ children }</span>;
+	return <span className={ `banco-badge is-${ tone }` } title={ title }>{ children }</span>;
 }
 
 /** What a logged call ended as. */
@@ -148,7 +148,7 @@ export function Pager( { page, pages, onChange } ) {
 		return null;
 	}
 	return (
-		<div className="concierge-pager">
+		<div className="banco-pager">
 			<span>{ sprintf( /* translators: 1: page, 2: pages. */ __( 'Page %1$d of %2$d', 'concierge' ), page, pages ) }</span>
 			<div>
 				<Button variant="secondary" size="small" disabled={ page <= 1 } onClick={ () => onChange( page - 1 ) }>{ __( 'Newer', 'concierge' ) }</Button>
@@ -167,13 +167,13 @@ export function Sections( { sections, label, children } ) {
 		window.history.replaceState( {}, '', `#${ section }` );
 	}, [ section ] );
 	return (
-		<div className="concierge-settings">
-			<nav className="concierge-side" aria-label={ label }>
+		<div className="banco-settings">
+			<nav className="banco-side" aria-label={ label }>
 				{ sections.map( ( [ key, name ] ) => (
-					<button key={ key } type="button" className={ 'concierge-side__item' + ( section === key ? ' is-active' : '' ) } aria-current={ section === key ? 'true' : undefined } onClick={ () => setSection( key ) }>{ name }</button>
+					<button key={ key } type="button" className={ 'banco-side__item' + ( section === key ? ' is-active' : '' ) } aria-current={ section === key ? 'true' : undefined } onClick={ () => setSection( key ) }>{ name }</button>
 				) ) }
 			</nav>
-			<div className="concierge-settings__main">{ children( section ) }</div>
+			<div className="banco-settings__main">{ children( section ) }</div>
 		</div>
 	);
 }
@@ -238,5 +238,5 @@ export function PageNotice( { notice, onRemove } ) {
 	if ( ! notice ) {
 		return null;
 	}
-	return <Notice status={ notice.status } onRemove={ onRemove } className="concierge-notice">{ notice.text }</Notice>;
+	return <Notice status={ notice.status } onRemove={ onRemove } className="banco-notice">{ notice.text }</Notice>;
 }

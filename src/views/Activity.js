@@ -36,7 +36,7 @@ function Proposals( { setNotice } ) {
 	return (
 		<Card
 			flush
-			className="concierge-card--attention"
+			className="banco-card--attention"
 			title={ sprintf( /* translators: %d: number of proposals. */ _n( '%d proposed change to review', '%d proposed changes to review', items.length, 'concierge' ), items.length ) }
 			subtitle={ __( 'With “Drafts only” on, edits to published content wait here. Apply one to publish it; it can be undone like any change.', 'concierge' ) }
 		>
@@ -45,10 +45,10 @@ function Proposals( { setNotice } ) {
 					<li key={ p.id }>
 						<div className="concierge-proposals__row">
 							<div>
-								<span className="concierge-table__primary">{ p.original_title }</span>
-								<span className="concierge-table__secondary">{ sprintf( /* translators: %s: when. */ __( 'Proposed %s', 'concierge' ), formatAgo( p.modified ) ) }</span>
+								<span className="banco-table__primary">{ p.original_title }</span>
+								<span className="banco-table__secondary">{ sprintf( /* translators: %s: when. */ __( 'Proposed %s', 'concierge' ), formatAgo( p.modified ) ) }</span>
 							</div>
-							<div className="concierge-buttons">
+							<div className="banco-buttons">
 								<Button variant="tertiary" size="compact" onClick={ () => setOpen( open === p.id ? null : p.id ) } aria-expanded={ open === p.id }>{ open === p.id ? __( 'Hide changes', 'concierge' ) : __( 'See changes', 'concierge' ) }</Button>
 								<Button variant="tertiary" size="compact" href={ p.preview } target="_blank">{ __( 'Preview', 'concierge' ) }</Button>
 								<Button variant="tertiary" size="compact" href={ p.edit }>{ __( 'Edit', 'concierge' ) }</Button>
@@ -59,7 +59,7 @@ function Proposals( { setNotice } ) {
 						{ open === p.id && (
 							p.diff
 								? <div className="concierge-diff" dangerouslySetInnerHTML={ { __html: p.diff } } />
-								: <p className="concierge-hint">{ __( 'The text is the same; only the title or settings differ.', 'concierge' ) }</p>
+								: <p className="banco-hint">{ __( 'The text is the same; only the title or settings differ.', 'concierge' ) }</p>
 						) }
 					</li>
 				) ) }
@@ -116,20 +116,20 @@ export default function Activity() {
 	const enter = ( e ) => e.key === 'Enter' && filter();
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="activity" title={ __( 'Activity', 'concierge' ) } actions={ <Button variant="secondary" href={ exportUrl( applied ) }>{ __( 'Export CSV', 'concierge' ) }</Button> } />
 			<PageNotice notice={ notice } onRemove={ () => setNotice( null ) } />
 			<Proposals setNotice={ setNotice } />
 
-			<div className="concierge-toolbar">
-				<div className="concierge-filters" role="tablist" aria-label={ __( 'Result', 'concierge' ) }>
+			<div className="banco-toolbar">
+				<div className="banco-filters" role="tablist" aria-label={ __( 'Result', 'concierge' ) }>
 					{ statusFilters().map( ( [ key, label ] ) => (
 						<button
 							key={ key || 'all' }
 							type="button"
 							role="tab"
 							aria-selected={ applied.status === key }
-							className={ 'concierge-filter' + ( applied.status === key ? ' is-active' : '' ) }
+							className={ 'banco-filter' + ( applied.status === key ? ' is-active' : '' ) }
 							onClick={ () => {
 								const next = { ...filters, status: key };
 								setFilters( next );
@@ -153,7 +153,7 @@ export default function Activity() {
 					<Empty title={ __( 'Nothing here yet', 'concierge' ) }>{ __( 'Every call an AI client makes shows up here, with what it changed and a button to undo it.', 'concierge' ) }</Empty>
 				) }
 				{ data && data.items.length > 0 && (
-					<table className="concierge-table concierge-log">
+					<table className="banco-table concierge-log">
 						<thead>
 							<tr>
 								<th>{ __( 'Tool', 'concierge' ) }</th>
@@ -171,7 +171,7 @@ export default function Activity() {
 										<tr className={ open[ row.id ] ? 'is-open' : '' }>
 											<td>
 												<code>{ row.tool }</code>
-												<span className="concierge-table__secondary">
+												<span className="banco-table__secondary">
 													{ row.changes.length > 0
 														? sprintf( /* translators: %d: number of changes. */ _n( '%d change', '%d changes', row.changes.length, 'concierge' ), row.changes.length ) + ( undoable.length < row.changes.length ? ' · ' + __( 'undone', 'concierge' ) : '' )
 														: ( row.status !== 'ok' && row.message ) || __( 'No changes', 'concierge' ) }
@@ -179,12 +179,12 @@ export default function Activity() {
 											</td>
 											<td>
 												{ row.user }
-												<span className="concierge-table__secondary">{ row.client || row.channel }</span>
+												<span className="banco-table__secondary">{ row.client || row.channel }</span>
 											</td>
 											<td title={ formatDate( row.created_at ) }>{ formatAgo( row.created_at ) }</td>
 											<td><StatusBadge status={ row.status } /></td>
 											<td className="is-actions">
-												<div className="concierge-buttons">
+												<div className="banco-buttons">
 													<Button variant="tertiary" size="small" onClick={ () => setOpen( { ...open, [ row.id ]: ! open[ row.id ] } ) } aria-expanded={ !! open[ row.id ] }>
 														{ open[ row.id ] ? __( 'Less', 'concierge' ) : __( 'Details', 'concierge' ) }
 													</Button>
@@ -213,7 +213,7 @@ export default function Activity() {
 														</ul>
 													) }
 													{ row.arguments && <pre className="concierge-code">{ JSON.stringify( row.arguments, null, 2 ) }</pre> }
-													<p className="concierge-hint">
+													<p className="banco-hint">
 														{ sprintf( /* translators: 1: duration, 2: channel, 3: IP address. */ __( '%1$d ms · %2$s · IP %3$s', 'concierge' ), row.duration_ms, row.channel, row.ip || '—' ) }
 														{ row.objects.length > 0 && ' · ' + row.objects.join( ', ' ) }
 													</p>
@@ -231,9 +231,9 @@ export default function Activity() {
 
 			{ conflict && (
 				<Modal title={ __( 'Changed since', 'concierge' ) } onRequestClose={ () => setConflict( null ) } size="small">
-					<p className="concierge-modal-lead">{ conflict.message }</p>
+					<p className="banco-modal-lead">{ conflict.message }</p>
 					<p>{ __( 'Undo anyway, overwriting the later changes?', 'concierge' ) }</p>
-					<div className="concierge-modal-actions">
+					<div className="banco-modal-actions">
 						<Button variant="tertiary" onClick={ () => setConflict( null ) }>{ __( 'Cancel', 'concierge' ) }</Button>
 						<Button variant="primary" isDestructive onClick={ () => revert( conflict.body, true ) } isBusy={ !! busy } disabled={ !! busy }>{ __( 'Undo anyway', 'concierge' ) }</Button>
 					</div>

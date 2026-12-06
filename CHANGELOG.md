@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-06
+
+- **Banco**: the admin pages are drawn by Banco, the UI kit the frascella.dev plugins share
+  (`@frascella-dev/banco-wp-ui-kit` 0.2.0), instead of a copy of it kept in the plugin. The same
+  pages, with the kit's fixes: WordPress's menu stays in place on long pages, fields with a
+  clearer border, the main button in Concierge's colour, help text aligned under switches.
+- Nothing changes in the settings, the data or what visitors see.
+
 ## 1.1.0 — 2026-11-30
 
 - **The dashboard looks like the other frascella.dev plugins** (Chiaro, Agenda, Postino): one

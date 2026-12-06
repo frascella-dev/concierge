@@ -98,7 +98,7 @@ function Protected( { state, draft, set } ) {
 						const p = known.find( ( k ) => k.id === id ) || { id, title: `#${ id }`, type: '' };
 						return (
 							<li key={ id }>
-								<span>{ p.title || `#${ id }` } <span className="concierge-hint">{ p.type }</span></span>
+								<span>{ p.title || `#${ id }` } <span className="banco-hint">{ p.type }</span></span>
 								<Button size="small" icon="no-alt" label={ __( 'Remove', 'concierge' ) } onClick={ () => set( { protected_posts: ids.filter( ( x ) => x !== id ) } ) } />
 							</li>
 						);
@@ -123,7 +123,7 @@ export default function Rules() {
 	};
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="rules" title={ __( 'Rules', 'concierge' ) } actions={ saveButton } />
 			<PageNotice notice={ notice } onRemove={ () => setNotice( null ) } />
 			{ ! draft ? <Loading /> : (
@@ -143,7 +143,7 @@ export default function Rules() {
 
 							{ section === 'content' && (
 								<Card title={ __( 'Content', 'concierge' ) } subtitle={ __( 'What AI clients may change, and how.', 'concierge' ) }>
-									<div className="concierge-fields">
+									<div className="banco-fields">
 										<ToggleControl
 											__nextHasNoMarginBottom
 											label={ __( 'Drafts only', 'concierge' ) }
@@ -159,9 +159,9 @@ export default function Rules() {
 											onChange={ ( confirm_destructive ) => set( { confirm_destructive } ) }
 										/>
 										<Protected state={ state } draft={ draft } set={ set } />
-										<fieldset className="concierge-checklist">
-											<legend className="concierge-field__label">{ __( 'Content types AI clients can work on', 'concierge' ) }</legend>
-											<p className="concierge-hint">{ __( 'None ticked means all of them.', 'concierge' ) }</p>
+										<fieldset className="banco-checklist">
+											<legend className="banco-field__label">{ __( 'Content types AI clients can work on', 'concierge' ) }</legend>
+											<p className="banco-hint">{ __( 'None ticked means all of them.', 'concierge' ) }</p>
 											{ state.post_types.map( ( t ) => (
 												<CheckboxControl __nextHasNoMarginBottom key={ t.value } label={ t.label } checked={ draft.post_types.includes( t.value ) } onChange={ ( on ) => toggleIn( 'post_types', t.value, on ) } />
 											) ) }
@@ -172,14 +172,14 @@ export default function Rules() {
 
 							{ section === 'people' && (
 								<Card title={ __( 'People and limits', 'concierge' ) } subtitle={ __( 'A client never gets more than its person could do in WordPress.', 'concierge' ) }>
-									<div className="concierge-fields">
-										<fieldset className="concierge-checklist">
-											<legend className="concierge-field__label">{ __( 'Roles that can connect AI clients', 'concierge' ) }</legend>
+									<div className="banco-fields">
+										<fieldset className="banco-checklist">
+											<legend className="banco-field__label">{ __( 'Roles that can connect AI clients', 'concierge' ) }</legend>
 											{ state.roles.map( ( r ) => (
 												<CheckboxControl __nextHasNoMarginBottom key={ r.value } label={ r.label } checked={ draft.roles.includes( r.value ) } onChange={ ( on ) => toggleIn( 'roles', r.value, on ) } />
 											) ) }
 										</fieldset>
-										<div className="concierge-fields concierge-fields--grid">
+										<div className="banco-fields banco-fields--grid">
 											<NumberField label={ __( 'Calls per minute, per connection', 'concierge' ) } help={ __( '0 means no limit.', 'concierge' ) } min={ 0 } max={ 10000 } value={ draft.rate_limit } onChange={ ( rate_limit ) => set( { rate_limit } ) } />
 											<NumberField label={ __( 'Items in one bulk action', 'concierge' ) } min={ 1 } max={ 500 } value={ draft.bulk_limit } onChange={ ( bulk_limit ) => set( { bulk_limit } ) } />
 										</div>
@@ -189,21 +189,21 @@ export default function Rules() {
 
 							{ section === 'network' && (
 								<Card title={ __( 'Network', 'concierge' ) } subtitle={ __( 'Where calls may come from.', 'concierge' ) }>
-									<div className="concierge-fields">
+									<div className="banco-fields">
 										<LinesField
 											label={ __( 'Allowed IP addresses', 'concierge' ) }
 											help={ __( 'One address or range (CIDR) per line. Empty means any address.', 'concierge' ) }
 											value={ draft.ip_allowlist }
 											onChange={ ( ip_allowlist ) => set( { ip_allowlist } ) }
 										/>
-										<div className="concierge-buttons">
+										<div className="banco-buttons">
 											{ Object.entries( state.ip_presets ).map( ( [ id, preset ] ) => (
 												<Button key={ id } variant="secondary" size="compact" onClick={ () => set( { ip_allowlist: [ ...new Set( [ ...draft.ip_allowlist, ...preset.ranges ] ) ] } ) }>
 													{ sprintf( /* translators: %s: a provider's name. */ __( 'Add %s', 'concierge' ), preset.label ) }
 												</Button>
 											) ) }
 										</div>
-										<p className="concierge-hint">{ __( 'Claude.ai calls from Anthropic’s published ranges. ChatGPT does not publish fixed ranges, and local tools call from your own address: add those too, or they will be refused.', 'concierge' ) }</p>
+										<p className="banco-hint">{ __( 'Claude.ai calls from Anthropic’s published ranges. ChatGPT does not publish fixed ranges, and local tools call from your own address: add those too, or they will be refused.', 'concierge' ) }</p>
 										<LinesField
 											label={ __( 'Extra allowed origins', 'concierge' ) }
 											help={ __( 'Browsers that call the endpoint send an Origin, and unknown ones are refused. Add the origin of a web-based client here (https://app.example.com).', 'concierge' ) }
@@ -217,7 +217,7 @@ export default function Rules() {
 
 							{ section === 'signin' && (
 								<Card title={ __( 'Sign-in', 'concierge' ) } subtitle={ __( 'Which apps may sign in, and for how long.', 'concierge' ) }>
-									<div className="concierge-fields">
+									<div className="banco-fields">
 										<ToggleControl
 											__nextHasNoMarginBottom
 											label={ __( 'Clients identified by URL (CIMD)', 'concierge' ) }
@@ -239,7 +239,7 @@ export default function Rules() {
 											checked={ draft.trusted_clients_only }
 											onChange={ ( trusted_clients_only ) => set( { trusted_clients_only } ) }
 										/>
-										<div className="concierge-fields concierge-fields--grid">
+										<div className="banco-fields banco-fields--grid">
 											<SelectControl
 												{ ...common }
 												label={ __( 'Access tokens last', 'concierge' ) }

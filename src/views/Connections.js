@@ -43,7 +43,7 @@ export default function Connections() {
 	const actions = items?.length > 0 && <Button variant="secondary" isDestructive onClick={ () => setEnding( 'all' ) }>{ __( 'Disconnect all', 'concierge' ) }</Button>;
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="connections" title={ __( 'Connections', 'concierge' ) } actions={ actions } />
 			<PageNotice notice={ notice } onRemove={ () => setNotice( null ) } />
 			{ ( ! items || ! state ) && ! notice && <Loading /> }
@@ -57,7 +57,7 @@ export default function Connections() {
 					{ items.length === 0 ? (
 						<Empty title={ __( 'No AI apps are connected yet', 'concierge' ) }>{ __( 'When someone connects Claude, ChatGPT or another app, it shows up here with what it may do.', 'concierge' ) }</Empty>
 					) : (
-						<table className="concierge-table">
+						<table className="banco-table">
 							<thead>
 								<tr>
 									<th>{ __( 'App', 'concierge' ) }</th>
@@ -71,20 +71,20 @@ export default function Connections() {
 								{ items.map( ( c ) => (
 									<tr key={ c.id }>
 										<td>
-											<span className="concierge-table__primary">
+											<span className="banco-table__primary">
 												{ c.client }{ ' ' }
 												{ c.type === 'pat'
 													? <Badge>{ __( 'Personal token', 'concierge' ) }</Badge>
 													: c.verified ? <Badge tone="good">{ __( 'Verified app', 'concierge' ) }</Badge> : <Badge tone="warn">{ __( 'Not verified', 'concierge' ) }</Badge> }
 											</span>
-											<span className="concierge-tags">
-												{ c.scopes.map( ( s ) => <span key={ s } className="concierge-tag">{ state.scopes[ s ]?.label ?? s }</span> ) }
+											<span className="banco-tags">
+												{ c.scopes.map( ( s ) => <span key={ s } className="banco-tag">{ state.scopes[ s ]?.label ?? s }</span> ) }
 											</span>
 										</td>
 										<td>{ c.user }</td>
 										<td>
 											{ c.last_used ? <span title={ formatDate( c.last_used ) }>{ formatAgo( c.last_used ) }</span> : '—' }
-											{ c.last_ip && <span className="concierge-table__secondary">{ c.last_ip }</span> }
+											{ c.last_ip && <span className="banco-table__secondary">{ c.last_ip }</span> }
 										</td>
 										<td>{ c.expires ? formatDate( c.expires, false ) : __( 'Never', 'concierge' ) }</td>
 										<td className="is-actions">
@@ -99,12 +99,12 @@ export default function Connections() {
 			) }
 			{ ending && (
 				<Modal title={ ending === 'all' ? __( 'Disconnect every app?', 'concierge' ) : __( 'Disconnect this app?', 'concierge' ) } onRequestClose={ () => setEnding( null ) } size="small">
-					<p className="concierge-modal-lead">
+					<p className="banco-modal-lead">
 						{ ending === 'all'
 							? __( 'Every AI app and personal token of every user stops working now. Apps will have to sign in again.', 'concierge' )
 							: sprintf( /* translators: 1: app, 2: user. */ __( '%1$s stops working for %2$s now. The app will have to sign in again.', 'concierge' ), ending.client, ending.user ) }
 					</p>
-					<div className="concierge-modal-actions">
+					<div className="banco-modal-actions">
 						<Button variant="tertiary" onClick={ () => setEnding( null ) }>{ __( 'Cancel', 'concierge' ) }</Button>
 						<Button variant="primary" isDestructive onClick={ end } isBusy={ busy } disabled={ busy }>{ __( 'Disconnect', 'concierge' ) }</Button>
 					</div>

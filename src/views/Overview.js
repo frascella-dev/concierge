@@ -29,32 +29,32 @@ export default function Overview() {
 	const actions = data?.enabled && <Button variant="secondary" isDestructive onClick={ toggle } isBusy={ busy } disabled={ busy }>{ __( 'Pause AI access', 'concierge' ) }</Button>;
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="overview" title={ __( 'Overview', 'concierge' ) } actions={ actions } />
-			{ error && <Notice status="error" isDismissible={ false } className="concierge-notice">{ error }</Notice> }
+			{ error && <Notice status="error" isDismissible={ false } className="banco-notice">{ error }</Notice> }
 			{ ! data && ! error && <Loading /> }
 			{ data && (
-				<div className="concierge-dashboard">
-					<a className={ 'concierge-stat is-accent' + ( data.enabled ? '' : ' is-paused' ) } href={ pageUrl( 'tools' ) }>
-						<span className="concierge-stat__label">{ __( 'AI access', 'concierge' ) }</span>
-						<span className="concierge-stat__value">{ data.enabled ? __( 'On', 'concierge' ) : __( 'Paused', 'concierge' ) }</span>
-						<span className="concierge-stat__note">
+				<div className="banco-dashboard">
+					<a className={ 'banco-stat is-accent' + ( data.enabled ? '' : ' is-paused' ) } href={ pageUrl( 'tools' ) }>
+						<span className="banco-stat__label">{ __( 'AI access', 'concierge' ) }</span>
+						<span className="banco-stat__value">{ data.enabled ? __( 'On', 'concierge' ) : __( 'Paused', 'concierge' ) }</span>
+						<span className="banco-stat__note">
 							{ sprintf( /* translators: %s: number of tools. */ _n( '%s tool offered', '%s tools offered', data.tools, 'concierge' ), formatNumber( data.tools ) ) }
 						</span>
 					</a>
-					<a className="concierge-stat" href={ pageUrl( 'connections' ) }>
-						<span className="concierge-stat__label">{ __( 'Connections', 'concierge' ) }</span>
-						<span className="concierge-stat__value">{ formatNumber( data.connections.total ) }</span>
-						<span className="concierge-stat__note">
+					<a className="banco-stat" href={ pageUrl( 'connections' ) }>
+						<span className="banco-stat__label">{ __( 'Connections', 'concierge' ) }</span>
+						<span className="banco-stat__value">{ formatNumber( data.connections.total ) }</span>
+						<span className="banco-stat__note">
 							{ data.connections.total
 								? sprintf( /* translators: 1: people, 2: when a connection was last used. */ _n( '%1$s person · last used %2$s', '%1$s people · last used %2$s', data.connections.people, 'concierge' ), formatNumber( data.connections.people ), data.connections.last_used ? formatAgo( data.connections.last_used ) : __( 'never', 'concierge' ) )
 								: __( 'No AI app connected yet', 'concierge' ) }
 						</span>
 					</a>
-					<a className="concierge-stat" href={ pageUrl( 'activity' ) }>
-						<span className="concierge-stat__label">{ __( 'Calls in the last 7 days', 'concierge' ) }</span>
-						<span className="concierge-stat__value">{ formatNumber( data.week.calls ) }</span>
-						<span className="concierge-stat__note">
+					<a className="banco-stat" href={ pageUrl( 'activity' ) }>
+						<span className="banco-stat__label">{ __( 'Calls in the last 7 days', 'concierge' ) }</span>
+						<span className="banco-stat__value">{ formatNumber( data.week.calls ) }</span>
+						<span className="banco-stat__note">
 							{ sprintf(
 								/* translators: 1: changes made, 2: calls refused or failed. */
 								__( '%1$s changes · %2$s refused or failed', 'concierge' ),
@@ -66,28 +66,28 @@ export default function Overview() {
 
 					{ data.proposals > 0 && (
 						<Card
-							className="concierge-dashboard__full concierge-card--attention"
+							className="banco-dashboard__full banco-card--attention"
 							title={ sprintf( /* translators: %s: number of proposals. */ _n( '%s proposed change to review', '%s proposed changes to review', data.proposals, 'concierge' ), formatNumber( data.proposals ) ) }
 							subtitle={ __( 'With “Drafts only” on, edits to published content wait for you as proposals.', 'concierge' ) }
 							actions={ <Button variant="primary" href={ pageUrl( 'activity' ) }>{ __( 'Review', 'concierge' ) }</Button> }
 						/>
 					) }
 
-					<Card title={ __( 'Latest calls', 'concierge' ) } flush className="concierge-dashboard__wide concierge-dashboard__tall" actions={ <Button variant="link" href={ pageUrl( 'activity' ) }>{ __( 'All', 'concierge' ) }</Button> }>
+					<Card title={ __( 'Latest calls', 'concierge' ) } flush className="banco-dashboard__wide banco-dashboard__tall" actions={ <Button variant="link" href={ pageUrl( 'activity' ) }>{ __( 'All', 'concierge' ) }</Button> }>
 						{ data.recent.length === 0 ? (
 							<Empty title={ __( 'Nothing yet', 'concierge' ) } action={ <Button variant="secondary" href={ pageUrl( 'connect' ) }>{ __( 'Connect an app', 'concierge' ) }</Button> }>
 								{ __( 'Every call an AI app makes on this site shows up here, with what it changed and a button to undo it.', 'concierge' ) }
 							</Empty>
 						) : (
-							<ul className="concierge-mini-list">
+							<ul className="banco-mini-list">
 								{ data.recent.map( ( row ) => (
 									<li key={ row.id }>
 										<a href={ pageUrl( 'activity' ) }>
-											<span className="concierge-mini-list__title">
+											<span className="banco-mini-list__title">
 												<code>{ row.tool }</code>
 												<StatusBadge status={ row.status } />
 											</span>
-											<span className="concierge-mini-list__meta">
+											<span className="banco-mini-list__meta">
 												{ [ row.client || row.channel, row.user, formatAgo( row.created_at ) ].filter( Boolean ).join( ' · ' ) }
 												{ row.changes.length > 0 && ` · ${ sprintf( /* translators: %d: number of changes. */ _n( '%d change', '%d changes', row.changes.length, 'concierge' ), row.changes.length ) }` }
 											</span>
@@ -102,7 +102,7 @@ export default function Overview() {
 						<div className="concierge-endpoint">
 							<code>{ data.endpoint }</code>
 						</div>
-						<div className="concierge-buttons">
+						<div className="banco-buttons">
 							<Copy text={ data.endpoint } variant="primary" />
 							<Button variant="secondary" href={ pageUrl( 'connect' ) }>{ __( 'How to connect', 'concierge' ) }</Button>
 						</div>

@@ -17,7 +17,7 @@ export default function Settings() {
 	const { state, draft, set, notice, setNotice, saveButton } = useSettings();
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="settings" title={ __( 'Settings', 'concierge' ) } actions={ saveButton } />
 			<PageNotice notice={ notice } onRemove={ () => setNotice( null ) } />
 			{ ! draft ? <Loading /> : (
@@ -26,7 +26,7 @@ export default function Settings() {
 						<>
 							{ section === 'log' && (
 								<Card title={ __( 'Activity log', 'concierge' ) } subtitle={ __( 'Every call is logged, with what it changed and how to undo it.', 'concierge' ) }>
-									<div className="concierge-fields">
+									<div className="banco-fields">
 										<SelectControl
 											{ ...common }
 											label={ __( 'Keep the log and undo history for', 'concierge' ) }
@@ -53,7 +53,7 @@ export default function Settings() {
 
 							{ section === 'abilities' && (
 								<Card title={ __( 'Abilities and data', 'concierge' ) }>
-									<div className="concierge-fields">
+									<div className="banco-fields">
 										<ToggleControl
 											__nextHasNoMarginBottom
 											label={ __( 'Publish Concierge’s tools as WordPress abilities', 'concierge' ) }
@@ -74,7 +74,7 @@ export default function Settings() {
 
 							{ section === 'status' && (
 								<Card flush title={ __( 'Switches in wp-config.php', 'concierge' ) } subtitle={ __( 'The most powerful tools need a line in wp-config.php as well as the switch here, so that nobody who gets into this screen can turn them on alone.', 'concierge' ) }>
-									<table className="concierge-table">
+									<table className="banco-table">
 										<tbody>
 											{ [
 												[ 'CONCIERGE_DEVELOPER', __( 'Writing files, raw options, WP-CLI.', 'concierge' ) ],
@@ -83,7 +83,7 @@ export default function Settings() {
 												<tr key={ name }>
 													<td>
 														<code>{ `define( '${ name }', true );` }</code>
-														<span className="concierge-table__secondary">{ what }</span>
+														<span className="banco-table__secondary">{ what }</span>
 													</td>
 													<td className="is-actions">
 														{ state.developer_constants[ name ] ? <Badge tone="bad">{ __( 'set', 'concierge' ) }</Badge> : <Badge>{ __( 'not set', 'concierge' ) }</Badge> }

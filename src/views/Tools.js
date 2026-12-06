@@ -42,7 +42,7 @@ function Runner( { tools } ) {
 
 	return (
 		<Card title={ __( 'Try a tool', 'concierge' ) } subtitle={ __( 'Runs as you, through the same rules and log as an AI client (scopes do not apply here).', 'concierge' ) }>
-			<div className="concierge-fields">
+			<div className="banco-fields">
 				<SelectControl
 					{ ...common }
 					label={ __( 'Tool', 'concierge' ) }
@@ -63,7 +63,7 @@ function Runner( { tools } ) {
 					<div className="concierge-result">
 						{ ! result.ok && <Notice status="error" isDismissible={ false }>{ result.error }</Notice> }
 						{ result.ok && <pre className="concierge-code">{ JSON.stringify( result.result, null, 2 ) }</pre> }
-						{ result.changes?.length > 0 && <p className="concierge-hint">{ sprintf( /* translators: %s: change ids. */ __( 'Recorded as change %s in Activity.', 'concierge' ), result.changes.join( ', ' ) ) }</p> }
+						{ result.changes?.length > 0 && <p className="banco-hint">{ sprintf( /* translators: %s: change ids. */ __( 'Recorded as change %s in Activity.', 'concierge' ), result.changes.join( ', ' ) ) }</p> }
 					</div>
 				) }
 			</div>
@@ -126,7 +126,7 @@ export default function Tools() {
 	const enabled = ready ? catalog.tools.filter( ( t ) => t.enabled ).length : 0;
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="tools" title={ __( 'Tools', 'concierge' ) } />
 			<PageNotice notice={ notice } onRemove={ () => setNotice( null ) } />
 			{ ! ready && <Loading /> }
@@ -164,7 +164,7 @@ export default function Tools() {
 								subtitle={ m.description }
 								actions={
 									<div className="concierge-module__actions">
-										<span className="concierge-hint">{ sprintf( /* translators: 1: tools on, 2: tools in the module. */ __( '%1$d of %2$d on', 'concierge' ), count, tools.length ) }</span>
+										<span className="banco-hint">{ sprintf( /* translators: 1: tools on, 2: tools in the module. */ __( '%1$d of %2$d on', 'concierge' ), count, tools.length ) }</span>
 										<Button variant="tertiary" size="small" onClick={ () => setOpen( { ...open, [ m.id ]: ! open[ m.id ] } ) } disabled={ tools.length === 0 } aria-expanded={ !! open[ m.id ] }>
 											{ open[ m.id ] ? __( 'Hide tools', 'concierge' ) : __( 'Show tools', 'concierge' ) }
 										</Button>
@@ -186,7 +186,7 @@ export default function Tools() {
 													{ t.readonly && <Badge tone="good">{ __( 'read-only', 'concierge' ) }</Badge> }
 													{ t.destructive && <Badge tone="bad">{ __( 'destructive', 'concierge' ) }</Badge> }
 													<Badge>{ t.scope }</Badge>
-													<span className="concierge-hint">{ t.description }</span>
+													<span className="banco-hint">{ t.description }</span>
 												</div>
 											</li>
 										) ) }

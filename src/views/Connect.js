@@ -55,10 +55,10 @@ export function Checks( { compact = false, reload = 0 } ) {
 		return <Loading label={ __( 'Checking…', 'concierge' ) } />;
 	}
 	return (
-		<ul className={ 'concierge-checks' + ( compact ? ' is-compact' : '' ) }>
+		<ul className={ 'banco-checks' + ( compact ? ' is-compact' : '' ) }>
 			{ checks.map( ( c ) => (
 				<li key={ c.id } className={ `is-${ c.status }` }>
-					<span className="concierge-checks__icon" aria-hidden="true">{ ICON[ c.status ] }</span>
+					<span className="banco-checks__icon" aria-hidden="true">{ ICON[ c.status ] }</span>
 					<div>
 						<strong>{ c.label }</strong>
 						{ ! compact && <p>{ c.detail }</p> }
@@ -78,7 +78,7 @@ export default function Connect() {
 	}, [] );
 
 	return (
-		<div className="concierge-app">
+		<div className="banco-app">
 			<Header view="connect" title={ __( 'Connect', 'concierge' ) } />
 			{ ! state ? <Loading /> : (
 				<>
@@ -89,7 +89,7 @@ export default function Connect() {
 						</div>
 					</Card>
 
-					<div className="concierge-grid">
+					<div className="banco-grid">
 						{ CLIENTS( state.endpoint ).map( ( client ) => (
 							<Card key={ client.name } title={ client.name } subtitle={ client.where }>
 								{ client.code && (
@@ -109,7 +109,7 @@ export default function Connect() {
 						actions={ <Button variant="secondary" onClick={ () => setReload( reload + 1 ) }>{ __( 'Check again', 'concierge' ) }</Button> }
 					>
 						<Checks reload={ reload } />
-						<p className="concierge-hint">
+						<p className="banco-hint">
 							<ExternalLink href="https://github.com/frascella-dev/concierge/blob/main/docs/connecting.md">{ __( 'Troubleshooting', 'concierge' ) }</ExternalLink>
 						</p>
 					</Card>

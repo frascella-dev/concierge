@@ -80,7 +80,7 @@ final class Admin
     public static function render(): void
     {
         $page = sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which menu page is open; nothing is changed.
-        printf('<div class="wrap concierge-wrap"><div id="concierge-app" data-view="%s"></div></div>', esc_attr(self::views()[$page][0] ?? 'overview'));
+        printf('<div class="wrap banco-wrap concierge-wrap"><div id="concierge-app" data-view="%s"></div></div>', esc_attr(self::views()[$page][0] ?? 'overview'));
     }
 
     public static function assets(): void
@@ -112,7 +112,7 @@ final class Admin
             }
         });
 
-        add_filter('admin_body_class', static fn (string $classes): string => "$classes concierge-screen");
+        add_filter('admin_body_class', static fn (string $classes): string => "$classes banco-screen concierge-screen");
     }
 
     /** On a proposal's edit screen: what it is, and how to apply it. */

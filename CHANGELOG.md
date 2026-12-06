@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — 2026-12-06
+
+- **Checkboxes**: the tick sits in the middle of the box again, and the row checkboxes of the
+  tables look like the others: 18px, in the plugin's colour when ticked (Banco 0.2.2).
+
 ## 1.2.1 — 2026-12-06
 
 - **Phones**: the admin pages no longer get wider than the screen: tables scroll inside their

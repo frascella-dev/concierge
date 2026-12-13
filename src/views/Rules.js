@@ -3,9 +3,10 @@
  * sign in. Sections on the side, one Save, like the siblings' Settings.
  */
 import { useEffect, useState } from '@wordpress/element';
-import { Button, CheckboxControl, ComboboxControl, SelectControl, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import { Button, CheckboxControl, ComboboxControl, TextareaControl, ToggleControl } from '@wordpress/components';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
+import { NumberField as BancoNumberField, SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { Card, Header, Loading, PageNotice, Sections, common, useSettings } from '../components';
 
@@ -45,9 +46,8 @@ function LinesField( { label, help, value, onChange, rows = 4 } ) {
 
 function NumberField( { label, help, value, min = 0, max, onChange } ) {
 	return (
-		<TextControl
+		<BancoNumberField
 			{ ...common }
-			type="number"
 			min={ min }
 			max={ max }
 			label={ label }
@@ -240,7 +240,7 @@ export default function Rules() {
 											onChange={ ( trusted_clients_only ) => set( { trusted_clients_only } ) }
 										/>
 										<div className="banco-fields banco-fields--grid">
-											<SelectControl
+											<SelectField
 												{ ...common }
 												label={ __( 'Access tokens last', 'concierge' ) }
 												value={ String( draft.access_ttl ) }
@@ -252,7 +252,7 @@ export default function Rules() {
 												] }
 												onChange={ ( v ) => set( { access_ttl: Number( v ) } ) }
 											/>
-											<SelectControl
+											<SelectField
 												{ ...common }
 												label={ __( 'A connection unused for this long signs out', 'concierge' ) }
 												value={ String( draft.refresh_ttl ) }

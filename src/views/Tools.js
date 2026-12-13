@@ -3,8 +3,9 @@
  * one from here (logged like any other call). Switches save as you flip them.
  */
 import { useEffect, useMemo, useState } from '@wordpress/element';
-import { Button, Notice, SelectControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import { Button, Notice, TextareaControl, ToggleControl } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { errorMessage, formatNumber, get, post } from '../api';
 import { Badge, Card, Header, Loading, PageNotice, common } from '../components';
@@ -43,7 +44,7 @@ function Runner( { tools } ) {
 	return (
 		<Card title={ __( 'Try a tool', 'concierge' ) } subtitle={ __( 'Runs as you, through the same rules and log as an AI client (scopes do not apply here).', 'concierge' ) }>
 			<div className="banco-fields">
-				<SelectControl
+				<SelectField
 					{ ...common }
 					label={ __( 'Tool', 'concierge' ) }
 					value={ name }
@@ -136,7 +137,7 @@ export default function Tools() {
 						title={ __( 'How tools are offered', 'concierge' ) }
 						subtitle={ sprintf( /* translators: %s: number of tools. */ _n( '%s tool is on.', '%s tools are on.', enabled, 'concierge' ), formatNumber( enabled ) ) }
 					>
-						<SelectControl
+						<SelectField
 							{ ...common }
 							hideLabelFromVision
 							label={ __( 'How tools are offered', 'concierge' ) }

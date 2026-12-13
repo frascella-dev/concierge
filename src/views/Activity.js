@@ -3,8 +3,9 @@
  * Proposals (edits to published content made in drafts-only mode) wait here for review.
  */
 import { Fragment, useEffect, useState } from '@wordpress/element';
-import { Button, Modal, TextControl } from '@wordpress/components';
+import { Button, TextControl } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { Modal } from '@frascella-dev/banco-wp-ui-kit';
 
 import { del, errorMessage, exportUrl, formatAgo, formatDate, get, post } from '../api';
 import { Card, Empty, Header, Loading, PageNotice, Pager, StatusBadge, common } from '../components';

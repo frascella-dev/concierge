@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.3 — 2026-12-14
+
+- **Every field drawn by Banco** (Banco 0.3.0): the selects in Rules, Settings and Tools open
+  Banco's list, with the keys of a select; the limits have − and +.
+- **Dialogs** are Banco's: their content looks as on the page.
+- **Empty lists**: the button under «Nothing yet» has its space and sits centred.
+
 ## 1.2.2 — 2026-12-06
 
 - **Checkboxes**: the tick sits in the middle of the box again, and the row checkboxes of the

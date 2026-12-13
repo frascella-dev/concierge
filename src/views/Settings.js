@@ -2,8 +2,9 @@
  * Settings: the log, other plugins' abilities, data on uninstall, and the wp-config switches.
  * Sections on the side, one Save, like the siblings' Settings.
  */
-import { SelectControl, ToggleControl } from '@wordpress/components';
+import { ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { Badge, Card, Header, Loading, PageNotice, Sections, common, useSettings } from '../components';
 
@@ -27,7 +28,7 @@ export default function Settings() {
 							{ section === 'log' && (
 								<Card title={ __( 'Activity log', 'concierge' ) } subtitle={ __( 'Every call is logged, with what it changed and how to undo it.', 'concierge' ) }>
 									<div className="banco-fields">
-										<SelectControl
+										<SelectField
 											{ ...common }
 											label={ __( 'Keep the log and undo history for', 'concierge' ) }
 											value={ String( draft.log_retention ) }

@@ -2,8 +2,9 @@
  * Connections: every AI app and personal token connected to the site, by whom, with what.
  */
 import { useEffect, useState } from '@wordpress/element';
-import { Button, Modal } from '@wordpress/components';
+import { Button } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { Modal } from '@frascella-dev/banco-wp-ui-kit';
 
 import { del, errorMessage, formatAgo, formatDate, get, post } from '../api';
 import { Badge, Card, Empty, Header, Loading, PageNotice } from '../components';

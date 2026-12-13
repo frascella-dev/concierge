@@ -111,7 +111,7 @@ export function Empty( { title, children, action } ) {
 		<div className="banco-empty">
 			<p className="banco-empty__title">{ title }</p>
 			{ children && <p className="banco-empty__text">{ children }</p> }
-			{ action }
+			{ action && <div className="banco-empty__actions">{ action }</div> }
 		</div>
 	);
 }
